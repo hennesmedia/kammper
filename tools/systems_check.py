@@ -10,6 +10,7 @@ def build(p):
     def b(n,g,*q): B[n]=(g,[round(v,2) for v in q])
     def run(n,g,r,pts,ends=""): N[n]=(g,r,pts,set(ends.split("|")))
     g=it("galley")["x"]; G0,G1=g; wc=it("wc")["x"]; tx=wc[1]-12; a0,a1=ax
+    belly=lambda x:I(list(zip(p["base_xs"],[-10,-18,-18,-18,-7,3])),x)
     # frame
     for n,y in (("door side",20),("road side",72)): b(f"Frame rail, {n}","frame",4,L-4,y,y+4,-10,-4)
     for x in [4,30,57,a0-19,a1+(11 if f else 7.4),L-54 if f else L-50,L-27]: b(f"Crossmember {round(x)}","frame",x,x+2,24,72,-10,-4)
@@ -18,7 +19,10 @@ def build(p):
         for sd,y,q in (("door",7.3,(15.6,19.9)),("road",80.7,(76.1,80.4))): b(f"Tire {i+1} {sd} side","tire",x-14,x+14,y,y+8,-28,0); b(f"Axle arm {i+1} {sd} side","axle",x-9,x+9,*q,-16,-10.2)
     for sd,y in (("door",(5.6,16.8)),("road",(79.2,90.4))): b(f"Tire cover {sd} side","well",a0-17,a1+17,*y,0,6)
     for sd,y in (("door",19.5),("road",71.5)):
-        for w,x in (("back",12),("front",a1+34)): b(f"Jack {w} {sd} side","jack",x,x+26,y,y+5,-13.2,-10.1)
+        # scissor jacks, 4 1/4 in tall when folded, all above the flat belly. Back pair bolts to the inside of the frame rails, front pair under the rails
+        for w,x0,x1,yy,zt in (("back",32.4,56.9,24.15 if sd=="door" else 66.85,-9),("front",*((144,169.9) if f else (a1+40,a1+65.9)),y,-10.1)):
+            b(f"Jack {w} {sd} side","jack",x0,x1,yy,yy+5,zt-4.25,zt)
+            for k,gx in (("back",(x0-3.1,x0-.3)),("front",(x1+.3,x1+2.8))): zb=max(belly(gx[0]),belly(gx[1])); b(f"Jack guard, {w} {sd} side, {k}","guard",*gx,yy-.6,yy+5.6,zb-.75,zb+1)
     # tanks: gray and black side by side right under the bathroom, fresh between the axles
     bx=tx-2; b("Black tank","black",bx,bx+17,24.6,71.4,-15,-4.1); b("Gray tank","gray",bx-15.5,bx-.5,24.6,71.4,-15,-4.1); fx=a0+10; b("Fresh tank","fresh",fx,fx+22,32,64,-15,-4.1)
     sx=[62,90] if f else [L-44,L-16]; sz=(-16,-9.5) if f else (-14.6,-8.1)
@@ -34,6 +38,8 @@ def build(p):
     if f: b("Battery","elec",12,33,74,84,.5,9.5); b("Inverter-charger","elec",36,59,52,67,.5,7)
     else: b("Battery","elec",G0+9,G0+30,79.6,89.6,6.4,15.4); b("Inverter-charger","elec",G0+.4,G0+7,75,90,8,29.8)
     b("Breaker panel","elec",G1-9,G1-1,88,90.4,60,74)
+    # car charger (32 amp, 240 volt) and the 50 amp plug, flush in the road-side wall by the power gear, far from the propane
+    b("Car charger","elec",G0+9.5,G0+19.5,86.6,90.2,17,28.5)
     # furnace 20.1 x 17.7 x 7.8: under the queen (fixed) or under the sofa, ahead of the tire cover
     fy=(72.5,90.2) if f else (6.8 if p["id"]=="U" else 6.8,24.5); fx0=38 if f else 37.5
     b("Furnace","heat",fx0,fx0+20.1,*((71.8,89.5) if f else (6.8,24.5)),1.2,9)
@@ -59,10 +65,10 @@ def build(p):
     run("City water inlet","fresh",.4,[(G1-15,92,24),(G1-15,87.5,24),(G1-15,87.5,7),(G1-15,79,7),(P[0]+2,78.7,6.8),(P[0]+2,78.5,5)],"Water pump|Tire cover road side|Cold to water heater|Kitchen sink drain|Water heater")
     # gas, in its own sealed bay up front, runs under the floor
     b("AC outside unit","ac",L+4,L+16,46,76.1,-8,13.9); b("Propane tank 1","gas",L+3.9,L+16.1,18.6,30.8,-8,8); b("Propane tank 2","gas",L+3.9,L+16.1,30.9,43.1,-8,8); b("Sealed gas wall","frame",L+1,L+22.2,43.2,44.2,-8.5,5.7)
-    gy=18.6; run("Gas main","gas",.4,[(L+6,20,-8.5),(L-6,gy,-10.6),(a1+62,gy,-13.8),(a1+30,16.5,-14.6),(a1+20,22,-16.6),(a1+12,22,-16.6),(a1+12,77.8,-16.6),(a1+12,77.8,-3)],"Propane tank 1|Jack front door side|Black outlet|Gray outlet|Gray tank|Black tank")
+    gy=18.6; run("Gas main","gas",.4,[(L+6,20,-8.5),(L-6,gy,-10.6),(a1+62,gy,-13.8),(a1+30,16.5,-14.6)]+([(a1+18,17.3,-16.6),(a1+9.8,17.3,-16.6),(a1+9.8,77.8,-16.6),(a1+12,77.8,-15)] if f else [(a1+20,22,-16.6),(a1+12,22,-16.6),(a1+12,77.8,-16.6)])+[(a1+12,77.8,-3)],"Propane tank 1|Black outlet|Gray outlet|Gray tank|Black tank")
     run("Gas to water heater","gas",.4,[(a1+12,77.8,-3),(a1+12,77.8,-1),(G1-1,77,-.8),(G1-1,77,10),(G1-3,78,10)],"Gas main|Water heater|Tire cover road side|Shower drain|Hot to shower|Cold to shower|Fridge")
     run("Gas to cooktop","gas",.4,[(G1-1,77,10),(G1-1,77,30),(G1-6,80,33.5)],"Gas to water heater|Cooktop|Water heater")
-    fe=(fx0+18,73) if f else (fx0+18,22); run("Gas to furnace","gas",.4,[(a1+12,22,-16.6),(a0-22,22.4,-16.8),(fx0+20.8,22,-14.6),(fx0+20.8,22,3),(fx0+18,22,4)] if not f else [(a1+12,74,-16.6),(a0-22,74,-16.6),(fx0+21,74,-14.6),(fx0+21,74,3),(fx0+18,75,4)],"Gas main|Furnace|Black outlet|Frame rail, door side|Frame rail, road side|Battery")
+    fe=(fx0+18,73) if f else (fx0+18,22); run("Gas to furnace","gas",.4,[(a1+12,22,-16.6),(a0-22,22.4,-16.8),(fx0+20.8,22,-14.6),(fx0+20.8,22,3),(fx0+18,22,4)] if not f else [(a1+9.8,74,-16.6),(a0-22,74,-16.6),(fx0+21,74,-14.6),(fx0+21,74,3),(fx0+18,75,4)],"Gas main|Furnace|Black outlet|Frame rail, door side|Frame rail, road side|Battery")
     fw=(fx0+10,89.4,92.5) if f else (fx0+10,7,3.5); run("Furnace air in and exhaust","heat",1.6,[(fw[0],fw[1],5),(fw[0],fw[2],5)],"Furnace")
     run("Warm air to the tanks","heat",1.4,[(fx0+2.5,30 if not f else 66,5),(fx0+2.5,31 if not f else 65,-7),(a0+10,48,-8)] if f else [(fx0+3,24.6,5),(fx0+3,27.5,4),(fx0+3,28,-7),(a0-2,40,-7.5),(a0+10,40,-7.5)],"Furnace|Sofa base, door side|Fresh tank|Inverter-charger|Spare tire|"+"|".join(n for n in B if "Crossmember" in n))
     # split AC: head on the door-side wall, lines in the ceiling cove to the nose
@@ -73,6 +79,7 @@ def build(p):
     # electric
     if f: run("Battery cables","elec",.6,[(30,74,6),(38,66,6)],"Battery|Inverter-charger"); run("Main wire run","elec",.7,[(50,66,6),(60.5,89.6,8),(63,89.8,10),(63,89.8,58),(G1-6,89.8,58),(G1-6,89.6,62)],"Inverter-charger|Breaker panel|Gas to furnace|Fridge|Furnace"); ix=61
     else: run("Battery cables","elec",.6,[(G0+10,84,14),(G0+6.5,84,14)],"Battery|Inverter-charger"); run("Main wire run","elec",.7,[(G0+4,89.6,29),(G0+4,89.6,42),(G1-6,89.6,42),(G1-6,89.6,62)],"Inverter-charger|Breaker panel|Sink")
+    run("Wire to car charger","elec",.45,[(G1-5,89.7,61),(G1-5,89.8,40.2),(G0+21.2,89.8,40.2),(G0+21.2,89.8,25),(G0+19,89.4,25)],"Breaker panel|Car charger|Main wire run")
     run("Solar wire","elec",.4,[(G1-12,60,77),(G1-12,96-ye(G1),76.3),(G1-7,89,72.5)],"Breaker panel"); run("Wire to AC outside unit","elec",.4,[(G1-3,89,72.5),(G1-2,96-ye(G1),75.4),(L-60,96-ye(L-60),75.4)]+[(x,96-ye(x),top(x)-.3) for x in range(L-54,L-8,6)]+[(L-3.4,66,22),(L+6,70,10)],"Breaker panel|AC outside unit|Solar wire")
     if p["id"]!="R":
         Y0,Y1=p["slide"]["y"]; b("Slide-out bed, parked","slide",.2,84,Y0,Y1,12.5,54)
@@ -105,6 +112,14 @@ if __name__=="__main__":
                 if c in N[a][3] or a in N[c][3]: continue
                 d,at=min((math.dist(t,u),t) for t in S[a] for u in S[c][::2])
                 if d<N[a][1]+N[c][1]: bad.append((a,c,round(N[a][1]+N[c][1]-d,2),[round(v,1) for v in at]))
+        bl=lambda x:I(list(zip(p["base_xs"],[-10,-18,-18,-18,-7,3])),x)
+        for j in [k for k in B if k.startswith("Jack ") and "guard" not in k]:      # folded jacks stay above the belly, and nothing is in the way when they open
+            q=B[j][1]; lo=min(-bl(q[0]),-bl(q[1])); 
+            if q[4]<-lo+.3: bad.append((j,"BELOW THE BELLY",round(-lo+.3-q[4],2)))
+            for a in nm:
+                if any(q[0]<=t[0]<=q[1] and q[2]-N[a][1]<t[1]<q[3]+N[a][1] and t[2]<q[5] for t in S[a]): bad.append((j,"CANNOT OPEN PAST",a))
+            for c,(h,w) in B.items():
+                if h not in("jack","guard") and min(q[1],w[1])-max(q[0],w[0])>0 and min(q[3],w[3])-max(q[2],w[2])>0 and w[4]<q[4]: bad.append((j,"CANNOT OPEN PAST",c))
         hf=lambda x:I(p["outline"],x)-1.2; tp=lambda x:I(p["top"],x)+1.3; cz=lambda x:I(list(zip(p["base_xs"],[8,6,6,6,9,10])),x)      # nothing may poke through a wall, corner panel or the roof
         for a in nm:
             for t in S[a]:

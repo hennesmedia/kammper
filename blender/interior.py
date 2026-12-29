@@ -53,6 +53,28 @@ mp=t.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(3,60,1); 
 mx=t.nodes.new("ShaderNodeMix"); mx.data_type="RGBA"; mx.blend_type="MULTIPLY"; mx.inputs["Factor"].default_value=.55
 t.links.new(g.outputs["Position"],br.inputs["Vector"]); t.links.new(g.outputs["Position"],mp.inputs[0]); t.links.new(mp.outputs[0],nz.inputs["Vector"])
 t.links.new(br.outputs["Color"],mx.inputs["A"]); t.links.new(nz.outputs["Color"],mx.inputs["B"]); t.links.new(mx.outputs["Result"],b.inputs["Base Color"]); M["floor"]=pf
+# real cloth and wood (Poly Haven, CC0), tinted to our colors. Without the files the plain colors above stay
+import os as os_
+from pathlib import Path as Pa_
+TX=Pa_(os_.environ.get("KAM_ASSETS","S:/kammper-work"))/"tex"
+def cloth_(k,tex,size,tint=None,bump=.5,gain=1.):
+    """tex laid over the part from three sides, one repeat every size inches. tint colors a gray version of it."""
+    p=TX/tex/"diff.jpg"
+    if not p.exists(): return
+    t=M[k].node_tree; b=t.nodes["Principled BSDF"]; ge=t.nodes.new("ShaderNodeNewGeometry"); mp=t.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(1/(size*IN),)*3; t.links.new(ge.outputs["Position"],mp.inputs[0])
+    def im(q,cs): i=t.nodes.new("ShaderNodeTexImage"); i.image=bpy.data.images.load(str(q),check_existing=True); i.image.colorspace_settings.name=cs; i.projection="BOX"; i.projection_blend=.15; t.links.new(mp.outputs[0],i.inputs[0]); return i
+    c=im(p,"sRGB"); o=c.outputs[0]
+    if tint:
+        import numpy as np
+        v=np.empty(len(c.image.pixels),dtype=np.float32); c.image.pixels.foreach_get(v); m=float((v.reshape(-1,4)[::97,:3].mean())**2.2); bw=t.nodes.new("ShaderNodeRGBToBW"); t.links.new(o,bw.inputs[0]); mr=t.nodes.new("ShaderNodeMath"); mr.operation="MULTIPLY"; mr.inputs[1].default_value=gain/max(m,.01); t.links.new(bw.outputs[0],mr.inputs[0]); mx_=t.nodes.new("ShaderNodeVectorMath"); mx_.operation="SCALE"; mx_.inputs[0].default_value=tint; t.links.new(mr.outputs[0],mx_.inputs["Scale"]); o=mx_.outputs[0]
+    for l in list(b.inputs["Base Color"].links): t.links.remove(l)
+    t.links.new(o,b.inputs["Base Color"])
+    if (TX/tex/"disp.jpg").exists():
+        bp=t.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value=bump; bp.inputs["Distance"].default_value=.003; t.links.new(im(TX/tex/"disp.jpg","Non-Color").outputs[0],bp.inputs["Height"])
+        for l in b.inputs["Normal"].links: t.links.new(l.from_socket,bp.inputs["Normal"]); break
+        t.links.new(bp.outputs[0],b.inputs["Normal"])
+cloth_("cush","poly_wool_herringbone",11,(.15,.175,.19)); cloth_("rust","rough_linen",9,(.40,.125,.04),.7); cloth_("blank","waffle_pique_cotton",8,(.075,.125,.135),.8); cloth_("linen","rough_linen",16,(.80,.775,.73),.45); cloth_("pillow","rough_linen",14,(.86,.845,.81),.4)
+cloth_("floor","laminate_floor_02",46,(.36,.245,.155)); cloth_("ply","oak_veneer_01",40,(.60,.42,.25)); cloth_("ply2","oak_veneer_01",40,(.62,.44,.265))
 # ---- geometry (inches, z from the floor surface)
 def add(n,me,m,bev=0,sm=False,seg=3):
     o=bpy.data.objects.new(n,me); sc.collection.objects.link(o); me.materials.append(M[m])
@@ -130,7 +152,7 @@ prism("Floor",floorpts,-4,0,"floor")
 wz=lambda x:min(CUT,top(x)+2.5)
 UB=next((i for i in P["items"] if i["k"]=="ubench"),None); DN=bool(UB) and MODE=="night" and not ELL      # U sofa; DN = table down, made up as a bed
 BIKES=MODE=="bikes" or (PID=="T" and MODE=="road")      # both bunks folded up, bikes inside
-WIN={"R":[("curb",18,54),("road",18,54),("curb",97,147),("road",90,112),("curb",*P["bunk_window"][:2]),("road",*P["bunk_window"][:2])],"T":[("curb",36,66),("road",36,66),("road",88,108),("curb",*P["bunk_window"][:2]),("road",*P["bunk_window"][:2])],"N":[("curb",18,54),("road",18,54),("curb",134,182),("road",108,130),("curb",214,238),("road",214,238)],"F":[("curb",18,54),("road",18,54),("curb",138,186),("road",112,150),("curb",212,238),("road",212,238)],"S":[("curb",20,72),("road",20,72),("road",92,128),("curb",163,188),("road",163,188)]}[PID]
+WIN=[(w[0],w[1],w[2]) for w in P["windows"] if w[4]>40]
 def wall(side):
     s=-1 if side=="curb" else 1; br_=sorted(set(xs+[NF]+[q for w in WIN if w[0]==side for q in w[1:]]+(P["door"]+P.get("cargo",[]) if side=="curb" else [])))
     for a,b_ in zip(br_,br_[1:]):
@@ -177,7 +199,7 @@ for s in (-1,1): prism("Tongue",[(L-10,48+s*30),(L-10,48+s*26),(hx-6,48+s*1),(hx
 box("Coupler",hx-9,hx+3,45,51,-13,-6,"dark",1); cyl("Tongue jack",hx-14,48,-14,8,1.4,"dark")
 kW=max(h for _,h in o)/48; PID in "RT" or prism("Front cover",[(x,48+(y-48)*kW) for x,y in [(L+1,10.5),(L+22,13.5),(L+27,32),(L+27,64),(L+22,82.5),(L+1,85.5)]],-10,lambda x:19-(x-L)*.12,"skin_",2.5,seg=4)
 for i in range(0 if PID in "RT" else 7): box("AC vent slot",L+13+i*1.8,L+13.9+i*1.8,54,76-i*1.2,14,18.2,"dark")
-d0,d1=P["door"]; box("Entry door",d0-.5,d0+1.2,48-half(d0)-26,48-half(d0),2,75 if FULL else 60,"skin_",.3); FULL and prism("Wall over door",[(d0,48-half(d0)),(d1,48-half(d1)),(d1,48-inner(d1)),(d0,48-inner(d0))],75,wz,"skin_")
+d0,d1=P["door"]; box("Entry door",d0-.5,d0+1.2,48-half(d0)-26,48-half(d0),2,P["door_z"][1] if FULL else 60,"skin_",.3); FULL and prism("Wall over door",[(d0,48-half(d0)),(d1,48-half(d1)),(d1,48-inner(d1)),(d0,48-inner(d0))],P["door_z"][1],wz,"skin_")
 box("Step",d0+2,d1-2,48-half(d0)-11,48-half(d0)-1,-12,-11,"alu",.3); box("Step low",d0+2,d1-2,48-half(d0)-21,48-half(d0)-11,-20,-19,"alu",.3)
 # ---- furniture
 def pulls(x0,x1,y,z,n):

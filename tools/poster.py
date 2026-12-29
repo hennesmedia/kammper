@@ -6,7 +6,7 @@ S = json.loads((H / "plans/savings.json").read_text(encoding="utf8")); M = S["mo
 P = {p["id"]: p["name"] for p in json.loads((H / "plans/plans.json").read_text(encoding="utf8"))["plans"]}
 CH = os.environ.get("CHROME_PATH", "C:/Program Files/Google/Chrome/Application/chrome.exe")
 U = lambda p: (H / p).as_uri()
-hero = "media/U-desert-tow-rear.png" if (H / "media/U-desert-tow-rear.png").exists() else "media/U-dusk-front-wide.png"
+hero = next(p for p in ("media/final/tow-desert.png", "media/final/home-wide.png", "media/base/tow-desert.png") if (H / p).exists())
 lo = min(m["saves"]["fuel_pct"] for m in M.values()); mx = max(m["ordinary"]["gal_per_1000"] for m in M.values()); u = M["U"]
 rows = ""
 for k in "RULS":

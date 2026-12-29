@@ -23,14 +23,14 @@ M=G["M"]
 def P_(m): return M[m].node_tree.nodes["Principled BSDF"].inputs
 P_("white")["Base Color"].default_value=(.78,.78,.765,1); P_("white")["Roughness"].default_value=.32; P_("white")["Coat Weight"].default_value=.5; P_("white")["Coat Roughness"].default_value=.08
 P_("roof")["Base Color"].default_value=(.7,.7,.69,1); P_("roof")["Roughness"].default_value=.6
-P_("grey")["Base Color"].default_value=(.045,.048,.052,1); P_("grey")["Roughness"].default_value=.38; P_("grey")["Coat Weight"].default_value=.3
+P_("grey")["Base Color"].default_value=(.02,.03,.055,1) if SITE=="lake" else (.045,.048,.052,1); P_("grey")["Roughness"].default_value=.75; P_("grey")["Coat Weight"].default_value=0; P_("grey")["Specular IOR Level"].default_value=.2
 P_("glass")["Roughness"].default_value=.02; P_("sol")["Coat Weight"].default_value=1.
 P_("amb")["Emission Strength"].default_value=.4; P_("red")["Emission Strength"].default_value=.25; P_("redm")["Emission Strength"].default_value=.25
 b=[o for o in camp if o.name.startswith("Body")][0]; bv=b.modifiers.new("b","BEVEL"); bv.width=.9*IN; bv.segments=4; bv.limit_method="ANGLE"; bv.angle_limit=math.radians(9); bv.harden_normals=True
 for f in b.data.polygons: f.use_smooth=True
 LIT=S.get("dark") or "lit" in A
 if LIT:
-    g=M["glass"].node_tree; t=g.nodes; pb=t["Principled BSDF"]; pb.inputs["Emission Color"].default_value=(1,.62,.3,1)
+    g=M["glass"].node_tree; t=g.nodes; pb=t["Principled BSDF"]; pb.inputs["Emission Color"].default_value=(1,.47,.16,1)
     tc=t.new("ShaderNodeNewGeometry"); n=t.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value=2.2; n.inputs["Detail"].default_value=1; mr=t.new("ShaderNodeMapRange"); mr.inputs[1].default_value=.3; mr.inputs[2].default_value=.7; mr.inputs[3].default_value=.35; mr.inputs[4].default_value=1.5
     g.links.new(tc.outputs["Position"],n.inputs["Vector"]); g.links.new(n.outputs[0],mr.inputs[0]); g.links.new(mr.outputs[0],pb.inputs["Emission Strength"])
     P_("amb")["Emission Strength"].default_value=4; P_("pod")["Emission Strength"].default_value=14
@@ -50,20 +50,26 @@ if "noawn" not in A:
     c=G["mesh"]("Cloth",[(x,48+(y-4.05-48+4)/G["KY"] if 0 else 48+(y+0-48)/G["KY"],z) for x,y,z in v],f,"cloth"); [setattr(q,"use_smooth",True) for q in c.data.polygons]
     G["box"]("Front bar",aw0+.6,aw1-.6,48+(-pr-1.6-48)/G["KY"],48+(-pr-48)/G["KY"],zf,zf+3.6,"white",.4)
     for x,s_ in ((aw0+6,1),(aw1-6,-1)):
-        rod((x,-pr-.8,zf+.5),(x,-pr-.8,-28),.6); e=(x+s_*18,-pr*.5,(az0+zf)/2+1.2); rod((x,4,az0+1.5),e,.7); rod(e,(x,-pr,zf+1.4),.7)
+        rod((x,-pr-.8,zf+.5),(x,-pr-.8,-33),.6); e=(x+s_*18,-pr*.5,(az0+zf)/2+1.2); rod((x,4,az0+1.5),e,.7); rod(e,(x,-pr,zf+1.4),.7)
     if LIT:
-        d=bpy.data.lights.new("Awning LED","AREA"); d.shape="RECTANGLE"; d.size=(aw1-aw0)*IN*.9; d.size_y=.03; d.energy=38; d.color=(1,.68,.4); o=bpy.data.objects.new("Awning LED",d); sc.collection.objects.link(o); o.location=((aw0+aw1)/2*IN,1.5*IN,(az0-1)*IN); o.rotation_euler=(math.radians(-22),0,0)
+        d=bpy.data.lights.new("Awning LED","AREA"); d.shape="RECTANGLE"; d.size=(aw1-aw0)*IN*.9; d.size_y=.03; d.energy=34; d.color=(1,.56,.26); o=bpy.data.objects.new("Awning LED",d); sc.collection.objects.link(o); o.location=((aw0+aw1)/2*IN,1.5*IN,(az0-1)*IN); o.rotation_euler=(math.radians(-22),0,0)
 # ---- corner jacks down, tongue jack is in the body script
-for x in (18,G["NF"]-16):
-    for y in (22,74): rod((x,y,-12),(x+(7 if x<50 else -7),y,-27.3),.9,"blk"); G["box"]("Jack foot",x+(3 if x<50 else -11),x+(11 if x<50 else -3),48+(y-4-48)/G["KY"],48+(y+4-48)/G["KY"],-28,-27.2,"blk",.2)
+G["open_jacks"]()
+KEEP={o.name for o in sc.objects}
 # ---- world
 w=bpy.data.worlds.new("W"); sc.world=w; w.use_nodes=True; t=w.node_tree; e=t.nodes.new("ShaderNodeTexEnvironment"); e.image=bpy.data.images.load(str(AS/f"hdri/{S['h']}_8k.hdr")); mp=t.nodes.new("ShaderNodeMapping"); co=t.nodes.new("ShaderNodeTexCoord")
 ROT=next((float(a[4:]) for a in A if a.startswith("rot=")),S["rot"]); mp.inputs["Rotation"].default_value=(0,0,math.radians(ROT)); t.links.new(co.outputs["Generated"],mp.inputs[0]); t.links.new(mp.outputs[0],e.inputs[0]); t.links.new(e.outputs[0],t.nodes["Background"].inputs[0]); t.nodes["Background"].inputs[1].default_value=S["ev"]
 # ---- ground that fades into the sky picture's own ground
-Z=-28*IN; C=Vector((L*IN/2,48*IN,Z)); n=160; R_=34
+Z=-28*IN; C=Vector((L*IN/2,48*IN,Z)); n=300; R_=34
 bpy.ops.mesh.primitive_grid_add(x_subdivisions=n,y_subdivisions=n,size=2*R_,location=C); gr=bpy.context.object; gr.name="Ground"
 from mathutils import noise
-def gz(x,y):       # camper stands on a level pad, the land rolls a little further out
+PAVED='paved' in A; PX0,PX1,PY0,PY1=-95,L+100,-26,122      # old asphalt parking pad, inches
+def gz(x,y):       # no campsite is level: it slopes a few inches, with lumps and old tire ruts. The camper is leveled with boards.
+    xi,yi=x/IN,y/IN; slope=-(.5+2.4*min(max((xi+70)/(L+130),0),1.3)+.9*min(max(-yi/120,0),1.5)); flat=PAVED and PX0<xi<PX1 and PY0<yi<PY1
+    if flat: return min(slope,-.15)*IN
+    lump=noise.noise(Vector((x*.9,y*.9,5)))*1.1+noise.noise(Vector((x*2.6,y*2.6,8)))*.55
+    rut=-1.5*sum(math.exp(-((yi-c-5*math.sin(x*.5))/8)**2) for c in (10,86,-150,-86))*(.55+.6*noise.noise(Vector((x*.5,0,2)))); return min(slope+lump+rut,-.15)*IN+roll(x,y)
+def roll(x,y):
     dx=max(abs(x-C.x)-5.5,0); dy=max(-(y-C.y)-4.5,(y-C.y)-2.5,0); d=min(math.hypot(dx,dy)/6,1); return d*(noise.noise(Vector((x*.13,y*.13,3)))*.35+noise.noise(Vector((x*.5,y*.5,9)))*.06)
 for v in gr.data.vertices: v.co.z=gz(v.co.x+C.x,v.co.y+C.y)
 for f in gr.data.polygons: f.use_smooth=True
@@ -72,9 +78,41 @@ def img(k,cs="Non-Color"):
     p=next(T.glob(k+".*"),None); i=t.nodes.new("ShaderNodeTexImage"); i.image=bpy.data.images.load(str(p)); i.image.colorspace_settings.name=cs; t.links.new(mp.outputs[0],i.inputs[0]); return i
 cl=img("diff","sRGB"); mx=t.nodes.new("ShaderNodeMix"); mx.data_type="RGBA"; mx.blend_type="MULTIPLY"; mx.inputs["Factor"].default_value=1; mx.inputs["B"].default_value=(*S["tint"],1); t.links.new(cl.outputs[0],mx.inputs["A"])
 nz=t.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value=.35; nz.inputs["Detail"].default_value=4; rp=t.nodes.new("ShaderNodeMapRange"); rp.inputs[1].default_value=.3; rp.inputs[2].default_value=.7; rp.inputs[3].default_value=.72; rp.inputs[4].default_value=1.15; t.links.new(geo.outputs["Position"],nz.inputs[0]); t.links.new(nz.outputs[0],rp.inputs[0]); hs=t.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value=S["sat"]; t.links.new(rp.outputs[0],hs.inputs["Value"]); t.links.new(mx.outputs["Result"],hs.inputs["Color"]); t.links.new(hs.outputs[0],pb.inputs["Base Color"])
+if PAVED:       # worn asphalt with a crumbling edge
+    def nd(k,**v):
+        q=t.nodes.new(k); [setattr(q,a,b) for a,b in v.items()]; return q
+    def mt(op,a,b=0):
+        q=nd("ShaderNodeMath",operation=op)
+        for i,x in enumerate((a,b)):
+            if isinstance(x,(int,float)): q.inputs[i].default_value=x
+            else: t.links.new(x,q.inputs[i])
+        return q.outputs[0]
+    sx=nd("ShaderNodeSeparateXYZ"); t.links.new(geo.outputs["Position"],sx.inputs[0]); dx=mt("SUBTRACT",mt("ABSOLUTE",mt("SUBTRACT",sx.outputs[0],(PX0+PX1)/2*IN)),(PX1-PX0)/2*IN); dy=mt("SUBTRACT",mt("ABSOLUTE",mt("SUBTRACT",sx.outputs[1],(PY0+PY1)/2*IN)),(PY1-PY0)/2*IN)
+    wn=nd("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value=2.2; wn.inputs["Detail"].default_value=8; t.links.new(geo.outputs["Position"],wn.inputs["Vector"]); fc=nd("ShaderNodeMapRange"); fc.inputs[1].default_value=.03; fc.inputs[2].default_value=-.03; t.links.new(mt("ADD",mt("MAXIMUM",dx,dy),mt("MULTIPLY",mt("SUBTRACT",wn.outputs[0],.5),.7)),fc.inputs[0])
+    at=nd("ShaderNodeTexImage"); at.image=bpy.data.images.load(str(next((AS/"tex/asphalt_02").glob("diff.*")))); at.image.colorspace_settings.name="sRGB"; t.links.new(mp.outputs[0],at.inputs[0]); mk=nd("ShaderNodeMix",data_type="RGBA"); t.links.new(fc.outputs[0],mk.inputs["Factor"]); t.links.new(hs.outputs[0],mk.inputs["A"]); t.links.new(at.outputs[0],mk.inputs["B"]); t.links.new(mk.outputs["Result"],pb.inputs["Base Color"])
 t.links.new(img("rough").outputs[0],pb.inputs["Roughness"]); bp=t.nodes.new("ShaderNodeBump"); bp.inputs["Distance"].default_value=.05; bp.inputs["Strength"].default_value=.9; t.links.new(img("disp").outputs[0],bp.inputs["Height"]); t.links.new(bp.outputs[0],pb.inputs["Normal"])
 sep=t.nodes.new("ShaderNodeVectorMath"); sep.operation="DISTANCE"; sep.inputs[1].default_value=C; t.links.new(geo.outputs["Position"],sep.inputs[0]); n2=t.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value=.5; t.links.new(geo.outputs["Position"],n2.inputs[0]); ad=t.nodes.new("ShaderNodeMath"); ad.operation="MULTIPLY_ADD"; ad.inputs[1].default_value=8; t.links.new(n2.outputs[0],ad.inputs[0]); t.links.new(sep.outputs["Value"],ad.inputs[2])
 fr=t.nodes.new("ShaderNodeMapRange"); fr.inputs[1].default_value=S.get("fade",18); fr.inputs[2].default_value=S.get("fade",18)+16; fr.inputs[3].default_value=1; fr.inputs[4].default_value=0; t.links.new(ad.outputs[0],fr.inputs[0]); t.links.new(fr.outputs[0],pb.inputs["Alpha"]); gr.data.materials.append(m)
+# ---- boards under the wheels and jacks, loose stones where people walk and drive
+wd=bpy.data.materials.new("Leveling board"); wd.use_nodes=True; t_=wd.node_tree; b_=t_.nodes["Principled BSDF"]; b_.inputs["Roughness"].default_value=.9; n_=t_.nodes.new("ShaderNodeTexNoise"); n_.inputs["Scale"].default_value=14; n_.inputs["Detail"].default_value=8; r_=t_.nodes.new("ShaderNodeValToRGB"); r_.color_ramp.elements[0].color=(.12,.08,.05,1); r_.color_ramp.elements[1].color=(.34,.25,.16,1); t_.links.new(n_.outputs[0],r_.inputs[0]); t_.links.new(r_.outputs[0],b_.inputs["Base Color"])
+def boards(xc,yc,lx,ly,top):
+    low=min(gz((xc+i*lx)*IN,(yc+j*ly)*IN) for i in (-1,0,1) for j in (-1,0,1))/IN-28.3; z=top; k=0
+    while z>low+.1 and k<7:
+        g_=1.5*k*.9; bpy.ops.mesh.primitive_cube_add(size=1,location=((xc+random.uniform(-.6,.6))*IN,(yc+random.uniform(-.5,.5))*IN,(z-.72)*IN),rotation=(0,0,random.uniform(-.05,.05))); o=bpy.context.object; o.scale=((2*lx+2*g_)*IN,2*ly*IN,1.42*IN); o.data.materials.append(wd); bv_=o.modifiers.new("b","BEVEL"); bv_.width=.12*IN; z-=1.5; k+=1
+for ax_ in G["P"]["axles"]:
+    for y_ in (10.5,85.5): boards(ax_,y_,8.5,5.2,-28)
+for q_,_ in G["JK"]: boards((q_[0]+q_[1])/2,(q_[2]+q_[3])/2,5.5,4.2,-28)
+boards(hx-13.5,48,5,5,-24.4)
+PB=[]
+for i in range(6):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=(0,0,-60)); o=bpy.context.object
+    for v in o.data.vertices: v.co*=random.uniform(.78,1.15); v.co.z*=.6
+    k=random.uniform(.6,1.4); q_=bpy.data.materials.new("Pebble"); q_.use_nodes=True; q_.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.3*k,.27*k,.23*k,1); q_.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value=.95; o.data.materials.append(q_); PB.append(o)
+for i in range(2500 if Q else 7000):
+    x,y=random.uniform(-3,L*IN+4),random.gauss(-1.2,2.2) if random.random()<.75 else random.uniform(-7,5); rr=min(.05,.005+random.expovariate(1/.008))
+    if noise.noise(Vector((x*.8,y*.8,4)))<-.1 and random.random()<.8: continue
+    if PAVED and PX0<x/IN<PX1 and PY0<y/IN<PY1 and random.random()<.8: continue
+    q=bpy.data.objects.new("pebble",random.choice(PB).data); sc.collection.objects.link(q); q.location=(x,y,Z+gz(x,y)+rr*.2); q.scale=(rr,)*3; q.rotation_euler=(0,0,random.random()*6)
 # ---- plants, rocks, camp things (all Poly Haven, CC0)
 LIB={}
 def lib(n,want=lambda k:True):
@@ -87,7 +125,7 @@ def lib(n,want=lambda k:True):
     return r
 def put(o,x,y,z=None,rot=None,s=1):
     q=bpy.data.objects.new(o.name,o.data); sc.collection.objects.link(q); q.location=(x,y,(Z+gz(x,y)) if z is None else z); q.rotation_euler=(0,0,random.random()*6.28 if rot is None else rot); q.scale=(s,)*3; return q
-def clearpad(x,y,mg=0): return -1.6-mg<x<hx*IN+1.2+mg and -.1-mg<y<96*IN+.1+mg
+def clearpad(x,y,mg=0): return PAVED and PX0*IN-mg*.3<x<PX1*IN+mg*.3 and PY0*IN-mg*.3<y<PY1*IN+mg*.3 or -1.6-mg<x<hx*IN+1.2+mg and -.1-mg<y<96*IN+.1+mg
 def onmat(x,y): return .6<x<5.2 and -2.6<y<0
 gs=[o for n_ in ("grass_medium_01","grass_medium_02") for o in lib(n_,lambda k:"LOD" not in k or k.endswith("LOD1"))]
 gs=[o for o in gs if o.dimensions.z>.05 or 1]
@@ -125,6 +163,8 @@ for n_ in S["trees"] if not {"wide","tall"}&set(A) else ():   # no tree behind t
     ts=[o for o in ts if o.dimensions.z>4]
     for i in range(7 if "sapling" not in n_ else 5):
         a=math.radians(random.uniform(15,165)); d=random.uniform(9,19); x,y=C.x+math.cos(a)*d*1.5,C.y+math.sin(a)*d; put(random.choice(ts),x,y,s=random.uniform(.8,1.1))
+if SITE in("lake","forest"):
+    for i in range(26): x,y=random.uniform(-4,L*IN+5),random.uniform(-6,-.4); put(random.choice(lib("dry_branches_medium_01",lambda k:"LOD0" in k or "LOD" not in k)),x,y,s=random.uniform(.12,.4))
 if "noprops" not in A:
     fx,fy=L*IN*.45,-4.3; put(lib("stone_fire_pit")[0],fx,fy,s=.72)
     st=lib("folding_wooden_stool")[0]
@@ -144,7 +184,19 @@ if "noprops" not in A:
             for v in q.data.vertices: k=(v.co.z+1)/2; v.co.x*=(1-k)**.7*1.5; v.co.y*=(1-k)**.7*1.5; v.co.x+=.5*math.sin(k*5+i)*k
             q.data.materials.append(fm); [setattr(f,"use_smooth",True) for f in q.data.polygons]
 # ---- cameras (inches around the camper)
-CAM=dict(front=((L+215,-265,18),(L*.52,20,14),32),hero=((L+150,-330,4),(L*.5,10,22),30),rear=((-250,-250,30),(L*.36,40,14),32),side=((L*.5,-460,14),(L*.5,40,22),32),high=((L+190,-300,210),(L*.45,20,0),32),low=((L+130,-190,-14),(L*.55,30,24),24),road=((L+230,330,20),(L*.5,60,14),32))
+if SHOT=="charge":      # an electric SUV parked behind the corner, plugged in to the camper
+    import car
+    from mathutils import Matrix
+    had=set(bpy.data.objects); car.build(0,lights=False); new=[o for o in bpy.data.objects if o not in had]; bpy.context.view_layer.update()
+    bx=[(o.matrix_world@Vector(c)) for o in new if o.type=="MESH" for c in o.bound_box]; lo=[min(q[k] for q in bx) for k in range(3)]; hi=[max(q[k] for q in bx) for k in range(3)]; print("CAR",[round(v/IN) for v in lo+hi])
+    T_=Matrix.Translation(Vector((-28*IN-hi[0],166*IN-(lo[1]+hi[1])/2,-28*IN-lo[2])))
+    for o in new:
+        if o.parent is None: o.matrix_world=T_@o.matrix_world
+    g0_=next(i_ for i_ in G["P"]["items"] if i_["k"]=="galley")["x"][0]; pts=[(g0_+14.5,48+44,23.5),(g0_+14.2,102,21),(g0_+8,107,-8),(g0_-4,112,-27),(g0_-40,124,-27.2),(10,136,-26.8),(-38,143,-18),(-62,133,4),(-66,129.5,9.5)]
+    cu=bpy.data.curves.new("Cable","CURVE"); cu.dimensions="3D"; cu.bevel_depth=.42*IN; cu.bevel_resolution=6; sp_=cu.splines.new("NURBS"); sp_.points.add(len(pts)-1); sp_.use_endpoint_u=True; sp_.order_u=4
+    for q,w_ in zip(sp_.points,pts): q.co=(*[v*IN for v in w_],1)
+    co_=bpy.data.objects.new("Charge cable",cu); sc.collection.objects.link(co_); cu.materials.append(M["blk"]); G["box"]("Charge plug",g0_+13.3,g0_+15.7,48+43.8,48+48.4,22,25,"blk",.8)
+CAM=dict(front=((L+215,-265,18),(L*.52,20,14),32),hero=((L+150,-330,4),(L*.5,10,22),30),rear=((-250,-250,30),(L*.36,40,14),32),side=((L*.5,-460,14),(L*.5,40,22),32),high=((L+190,-300,210),(L*.45,20,0),32),low=((L+130,-190,-14),(L*.55,30,24),24),road=((L+230,330,20),(L*.5,60,14),32),charge=((L-60,400,22),(L*.5-92,80,8),29))
 p,q,lens=CAM[SHOT.split("_")[0]]; cd=bpy.data.cameras.new("C"); cd.lens=lens; cd.clip_end=500; cam=bpy.data.objects.new("C",cd); sc.collection.objects.link(cam); sc.camera=cam; cam.location=Vector(p)*IN; cam.rotation_euler=(Vector(q)*IN-cam.location).to_track_quat("-Z","Y").to_euler(); cd.dof.use_dof=True; cd.dof.aperture_fstop=5.6; cd.dof.focus_distance=(Vector((L*.7,0,20))*IN-cam.location).length
 kam.gpu(40 if Q else 220,*((1200,675) if Q else (2880,1620))); sc.view_settings.exposure=S.get("exp",0)
 TOP="wide" if "wide" in A else "tall" if "tall" in A else ""      # pictures for the top of a page: the camper sits low, sky above for the words
@@ -169,4 +221,10 @@ if "film" in A:      # film <slide|orbit> <seconds>
         cam.location=k*IN; cam.rotation_euler=(aim*IN-cam.location).to_track_quat("-Z","Y").to_euler("XYZ",cam.rotation_euler); cam.keyframe_insert("location",frame=f_); cam.keyframe_insert("rotation_euler",frame=f_)
     cd.dof.use_dof=False; kam.gpu(24 if Q else 64,*((960,540) if Q else (1920,1080))); sc.frame_step=N//5 if Q else 1; d=AS/f"frames/{'q-' if Q else ''}{ID}-{SITE}-{KIND}"; d.mkdir(parents=True,exist_ok=True); sc.render.filepath=str(d/"f"); sc.render.image_settings.file_format="JPEG"; sc.render.image_settings.quality=95; bpy.ops.render.render(animation=True); print("DONE film",ID,SITE,KIND)
 elif __name__=="__main__" and "nor" not in A:
-    sc.render.filepath=str(OUT/f"{'q-' if Q else ''}{ID}-{SITE}-{SHOT}{"-"+TOP if TOP else ""}.png"); bpy.ops.render.render(write_still=True); print("DONE",ID,SITE,SHOT)
+    sc.render.filepath=str(OUT/f"{'q-' if Q else ''}{next((a[4:] for a in A if a.startswith("out=")),f"{ID}-{SITE}-{SHOT}"+("-"+TOP if TOP else ""))}.png"); bpy.ops.render.render(write_still=True)
+    if "mask" in A:
+        # the camper alone, so the photo step knows which pixels are the design and must stay
+        for o in sc.objects:
+            if o.name not in KEEP: o.hide_render=True
+        sc.render.film_transparent=True; sc.cycles.samples=24; sc.cycles.use_denoising=False; f_=Path(sc.render.filepath); sc.render.filepath=str(f_.with_name(f_.stem+"-mask.png")); sc.render.image_settings.color_mode="RGBA"; bpy.ops.render.render(write_still=True)
+    print("DONE",ID,SITE,SHOT)

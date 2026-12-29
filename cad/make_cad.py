@@ -22,10 +22,8 @@ def make(p):
     def ring(x,t):       # outside skin, or the inside face when t is the panel thickness
         h,b,z,c=half(x)-t,bot(x),top(x)-t,ch(x); s=[(h,4.4),(h,z-c+t*.4),(h-c*1.3+t*.4,z)]; return [(x,48-y,q) for y,q in s]+[(x,48+y,q) for y,q in s[::-1]]
     names=["wall","corner panel","roof panel","corner panel","wall"]; side=["door side","door side","","road side","road side"]; T=p["panel"]["walls"]; cuts=[]
-    bw=p["bunk_window"]; fx=p["id"]=="R"
-    W=[("curb",20,54,33,53),("road",20,54,33,53),("curb",100,143,38,60),("road",91,111,44,56),("road",200,218,14,26)] if fx else [("curb",36,66,33,53),("road",36,66,33,53),("road",88,108,44,56),("road",179,197,14,26)]
-    W+=[("curb",*bw),("road",*bw)]
-    D=[("Entry door",*p["door"],0,75),("Bike door",*p["cargo"],0,46)]
+    fx=p["id"]=="R"; W=p["windows"]
+    D=[("Entry door",*p["door"],*p["door_z"]),("Bike door",*p["cargo"],*p["cargo_z"])]
     for s_,a,b,c,d in W: cuts.append((box(a,b,*((-2,8) if s_=="curb" else (88,98)),c,d),s_))
     for n,a,b,c,d in D: cuts.append((box(a,b,-2,8,c,d),"curb"))
     for i,(a,b) in enumerate(zip(xs,xs[1:])):
@@ -44,7 +42,7 @@ def make(p):
             if bot(b)+2>=4.4 or bot(a)+2>=4.4: continue
             y=lambda x,t:48+sd*(half(x)-t); v=[(a,y(a,0),bot(a)+2),(b,y(b,0),bot(b)+2),(b,y(b,0),4.4),(a,y(a,0),4.4)]; v+=[(q[0],q[1]-sd*T,q[2]) for q in v]
             if a>=min(p["axles"])-20 and b<=max(p["axles"])+20: pass
-            s=poly(v,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]); s=s-box(min(p["axles"])-14.7,max(p["axles"])+14.7,-2,98,-30,2); add(f"Skirt {i+1} {'door' if sd<0 else 'road'} side",s if not isinstance(s,(list,ShapeList)) else Compound(children=list(s)),"skirt")
+            s=poly(v,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]); s=s-box(min(p["axles"])-14.7,max(p["axles"])+14.7,-2,98,-30,p["tire_panel_z"][1]); add(f"Skirt {i+1} {'door' if sd<0 else 'road'} side",s if not isinstance(s,(list,ShapeList)) else Compound(children=list(s)),"skirt")
     fl=Face(Wire(Polyline(*[(x,48-half(x)+T,0) for x in xs],*[(x,48+half(x)-T,0) for x in xs[::-1]],close=True).edges())); add("Floor panel, 2 in honeycomb",extrude(fl,-p["panel"]["floor"]),"shell")
     r0=ring(0,T); rear=extrude(Face(Wire(Polyline(*[(0,q[1],q[2]) for q in r0],(0,r0[-1][1],bot(0)+2),(0,r0[0][1],bot(0)+2),close=True).edges())),amount=T,dir=(1,0,0))
     if not fx:
@@ -68,7 +66,7 @@ def make(p):
         elif k in ("fridge","pass"): pass
         elif hw: add(f"{i.get('label',k)}".capitalize(),box(x0,x1,y0,y1,*hw),"soft" if k in ("sofa","bench","ubench") else "wood")
     # every tank, box and pipe from the systems check
-    CM=dict(axle="frame",jack="frame",rail="frame",appl="steel",bath="steel",well="shell",tire="tire",steel="steel")
+    CM=dict(axle="frame",jack="frame",guard="steel",rail="frame",appl="steel",bath="steel",well="shell",tire="tire",steel="steel")
     for n,q in SY[p["id"]]["boxes"].items():
         if q["g"] in ("slide","sofa"): continue
         x0,x1,y0,y1,z0,z1=q["q"]

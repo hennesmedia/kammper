@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-29",
+ "note": "Published tow limits and weights, rounded. They change with trim, wheels and options. Always read the sticker in your own door and the hitch label.",
+ "vehicles": [
+  {"id": "silverado", "name": "Chevrolet Silverado EV", "kind": "ev", "type": "Electric pickup", "curb": 8460, "tow": 8500, "towtxt": "8,500 to 12,500 lb, by trim", "kwh": 205, "note": "Max Range battery"},
+  {"id": "r1s", "name": "Rivian R1S", "kind": "ev", "type": "Large electric SUV", "curb": 6820, "tow": 7700, "towtxt": "7,700 lb, less with 22 in wheels", "kwh": 140, "note": "Max battery"},
+  {"id": "ioniq9", "name": "Hyundai Ioniq 9", "kind": "ev", "type": "Large electric SUV", "curb": 5900, "tow": 5000, "towtxt": "5,000 lb with all-wheel drive", "kwh": 110, "note": "All-wheel drive"},
+  {"id": "ev9", "name": "Kia EV9", "kind": "ev", "type": "Large electric SUV", "curb": 5780, "tow": 5000, "towtxt": "5,000 lb with all-wheel drive", "kwh": 100, "note": "Long range, all-wheel drive"},
+  {"id": "modelx", "name": "Tesla Model X", "kind": "ev", "type": "Electric SUV", "curb": 5180, "tow": 5000, "towtxt": "About 5,000 lb", "kwh": 100, "note": ""},
+  {"id": "iq", "name": "Cadillac Escalade IQ", "kind": "ev", "type": "Full-size electric SUV", "curb": 9050, "tow": 8000, "towtxt": "8,000 lb", "kwh": 200, "note": ""},
+  {"id": "gcv8", "name": "Jeep Grand Cherokee V8", "kind": "gas", "type": "SUV, 2011 to 2021", "curb": 5100, "tow": 7200, "towtxt": "7,200 lb with the tow package", "note": ""},
+  {"id": "gcv6", "name": "Jeep Grand Cherokee L V6", "kind": "gas", "type": "SUV, 2026", "curb": 4690, "tow": 6200, "towtxt": "6,200 lb", "note": ""},
+  {"id": "tacoma", "name": "Toyota Tacoma", "kind": "gas", "type": "Midsize pickup", "curb": 4600, "tow": 6500, "towtxt": "Up to 6,500 lb", "note": ""},
+  {"id": "ranger", "name": "Ford Ranger", "kind": "gas", "type": "Midsize pickup", "curb": 4500, "tow": 7500, "towtxt": "Up to 7,500 lb", "note": ""},
+  {"id": "colorado", "name": "Chevrolet Colorado", "kind": "gas", "type": "Midsize pickup", "curb": 4500, "tow": 7700, "towtxt": "Up to 7,700 lb", "note": ""},
+  {"id": "ridgeline", "name": "Honda Ridgeline", "kind": "gas", "type": "Midsize pickup", "curb": 4500, "tow": 5000, "towtxt": "5,000 lb", "note": ""}
+ ],
+ "coming": {"name": "Scout Traveler", "text": "Not on sale yet. Scout plans to start building it in 2027, and says the all-electric one will tow over 7,000 lb and go up to 350 miles on its own."},
+ "light": {"empty": 4340, "loaded": 4850, "hitch": 515, "cuts": [["Lighter cabinets and trim", 190], ["Lighter slide-out box", 120], ["Lighter bunks and sofas", 105], ["Smaller battery and inverter", 120], ["Smaller fridge", 70]], "travel": [["Leave home with the fresh tank empty", 167], ["Pack less", 160]]}
+}

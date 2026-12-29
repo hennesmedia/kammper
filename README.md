@@ -2,7 +2,7 @@
 
 **Four family travel trailers shaped for the wind. Plans, 3D models, tests and mistakes, free for noncommercial use.**
 
-![The U sofa Kammper at dusk](site/pictures/U-dusk-front.jpg)
+![The slide-out Kammper at dusk. The camper comes from our 3D model. The people, dog and place are computer made](site/pictures/home.jpg)
 
 Most travel trailers are boxes. At highway speed, most of your gas goes to pushing that box through the air. Kammper asks how far a family camper can go if the shape comes first, using simple changes any builder could make. The name comes from the Kamm tail, a back end that narrows and then stops.
 
@@ -32,6 +32,16 @@ All of them are 7 ft 4 in wide, with a kitchen, shower, toilet and two real bunk
 
 ![The four layouts with the roof off](site/pictures/layouts.jpg)
 
+## What the design does
+
+- **Goes farther on a charge.** The savings page compares electric and gas vehicles, with gas prices for every state.
+- **Jacks that don't scrape.** They fold up inside the flat belly, behind a metal ramp.
+- **An off-road option.** Air suspension rides level on the highway, lifts 3 in for trails and levels itself at camp. Adds about 275 lb.
+- **Charges the car at camp.** A 7.7 kW charger shares the 50 amp plug. About 70 towing miles in a night, where the campground allows it.
+- **Pipes and wires that fit.** Every plan was checked by computer: no clashes, and every drain runs downhill.
+
+![Air suspension, with the skirt and near wheels see-through](site/pictures/suspension.jpg)
+
 ## Read this before you build
 
 This is a concept. **Nobody has built it, and no engineer has checked it.** It was designed by one person working with an AI. The frame, welds, slide-out, propane, wiring, brakes and hitch all need a qualified person first. See [docs/SAFETY.md](docs/SAFETY.md).
@@ -57,9 +67,12 @@ Edit a size in `plans/plans.json` (inches), then:
 ```
 python -X utf8 tools/systems_check.py     # do pipes, wires and tanks still miss each other?
 python -X utf8 tools/person_test.py       # do people still fit?
+python -X utf8 tools/openings_check.py    # are doors and windows far enough apart to seal?
+python -X utf8 tools/offroad_check.py     # does the air suspension clear everything?
 python cad/make_cad.py                    # new STEP files (needs build123d)
 python cad/make_drawings.py               # new PDF and DXF (needs reportlab, ezdxf)
 bash blender/all.sh                       # new pictures (needs Blender 5.3 and a good graphics card)
+python tools/photos.py                    # realistic photos (needs ComfyUI, optional)
 python -X utf8 site/build.py              # new website, in site/dist
 ```
 
@@ -69,4 +82,4 @@ Help is welcome, most of all from trailer builders, engineers and people who hav
 
 ## License
 
-Free for personal and noncommercial use. **Commercial use needs signed permission.** Details in [LICENSE.md](LICENSE.md).
+Free for personal and noncommercial use. **Commercial use needs written permission.** Companies: we would like to hear from you about licensing or buying the design. Details in [LICENSE.md](LICENSE.md).

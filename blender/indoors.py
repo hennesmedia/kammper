@@ -29,7 +29,7 @@ if EYE:
         cd.type="PANO"; cd.panorama_type="EQUIRECTANGULAR"; cam.location=Vector(p)*IN; cam.rotation_euler=(math.pi/2,0,math.pi/2); kam.gpu(60 if Q else 384,*((1600,800) if Q else (5120,2560))); sc.view_settings.exposure=.55; sc.cycles.max_bounces=10; sc.cycles.diffuse_bounces=6
         sc.render.image_settings.file_format="JPEG"; sc.render.image_settings.quality=90; sc.render.filepath=str(OUT/f"{'q-' if Q else ''}{ID}-{SHOT}.jpg"); bpy.ops.render.render(write_still=True); print("DONE pano",ID,SHOT); sys.exit()
     C=dict(R=dict(back=((151,58,57),(20,44,34),16),front=((66,49,56),(200,50,36),17),kitchen=((128,46,54),(92,88,38),20),table=((78,56,52),(128,18,30),20),bath=((172,64,58),(172,8,26),16),bunks=((160,60,54),(214,40,38),18)),
-     U=dict(back=((131,59,57),(-10,46,28),16),front=((40,49,56),(190,50,36),17),kitchen=((134,50,54),(90,88,36),20),table=((100,60,58),(44,36,20),18),bath=((126,64,58),(126,8,26),16),bunks=((142,60,54),(192,40,38),18)),
+     U=dict(back=((131,59,57),(-10,46,28),16),front=((40,49,56),(190,50,36),17),kitchen=((134,50,54),(90,88,36),20),table=((100,60,58),(44,36,20),18),bath=((131,47,74),(122,11,24),21),bunks=((142,60,54),(192,40,38),18)),
      L=dict(back=((131,59,57),(-10,46,28),16),front=((40,64,56),(190,48,36),17),kitchen=((134,50,54),(90,88,36),20),table=((92,68,56),(48,28,22),18),bath=((126,64,58),(126,8,26),16),bunks=((142,60,54),(192,40,38),18)),
      S=dict(back=((131,59,57),(-10,46,28),16),front=((36,58,56),(190,48,36),17),kitchen=((128,46,54),(92,88,36),20),table=((112,66,56),(56,20,22),18),bath=((126,64,58),(126,8,26),16),bunks=((142,58,54),(192,40,38),18)))[ID][SHOT]
     aim(*C[:2]); cd.lens=C[2]; kam.gpu(60 if Q else 400,*((1200,750) if Q else (2400,1500))); sc.view_settings.exposure=.55; sc.cycles.max_bounces=10; sc.cycles.diffuse_bounces=6
@@ -43,5 +43,5 @@ else:
     x0=0 if R_ else -53; hx=L+60; mx=(x0+hx)/2
     if c=="top": cd.type="ORTHO"; cd.ortho_scale=400*IN; cam.location=((L+74-200)*IN,40*IN,12)
     else: aim((mx+55,-170,400),(mx+2,40,0)); cd.lens=41
-    kam.gpu(48 if Q else 256,*((1400,630) if c=="top" else (1200,750)) if Q else ((3200,1440) if c=="top" else (2400,1500))); sc.view_settings.exposure=.25
+    kam.gpu(48 if Q else 256,*((1400,630) if c=="top" else (1200,750)) if Q else ((4800,2160) if c=="top" else (2400,1500))); sc.view_settings.exposure=.25
 sc.render.filepath=str(OUT/f"{'q-' if Q else ''}{ID}-in-{SHOT}{'-top' if 'top' in A else ''}.png"); bpy.ops.render.render(write_still=True); print("DONE in",ID,SHOT)

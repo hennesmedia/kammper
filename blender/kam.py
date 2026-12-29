@@ -10,8 +10,10 @@ def outside(i,*a): return _run("exterior.py",P=PLANS[i],PID="R" if i=="R" else "
 def inside(i,mode="empty",cut=60): return _run("interior.py",P=PLANS[i],PID="R" if i=="R" else "T",MODE=mode,ELL=i in "LS",ELL2=i=="S",CUT=cut)
 def gpu(samples=160,w=1920,h=1080):
     sc=bpy.context.scene; sc.render.engine="CYCLES"; pr=bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type="OPTIX"; pr.get_devices()
-    for d in pr.devices: d.use=d.type=="OPTIX" and "4070" in d.name
+    G_=__import__("os").environ.get("KAM_GPU","4070")      # which card
+    for d in pr.devices: d.use=d.type=="OPTIX" and G_ in d.name
     if not any(d.use for d in pr.devices):
         for d in pr.devices: d.use=True
     c=sc.cycles; c.device="GPU"; c.samples=samples; c.use_denoising=True; c.use_adaptive_sampling=True; c.adaptive_threshold=.02; sc.render.resolution_x=w; sc.render.resolution_y=h; sc.render.use_persistent_data=True
     sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; return sc
+

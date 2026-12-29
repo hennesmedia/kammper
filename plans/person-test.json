@@ -46,10 +46,10 @@
    },
    {
     "test": "Entry door height",
-    "have": 75,
-    "comfortable": 74.5,
-    "minimum": 72,
-    "result": "good"
+    "have": 70,
+    "comfortable": 72,
+    "minimum": 68,
+    "result": "tight"
    },
    {
     "test": "Headroom at the kitchen",
@@ -151,7 +151,7 @@
    },
    {
     "test": "Top bunk escape window, short side",
-    "have": 17,
+    "have": 17.0,
     "comfortable": 17,
     "minimum": 17,
     "result": "good"
@@ -185,8 +185,8 @@
     "result": "good"
    }
   ],
-  "good": 21,
-  "tight": 5,
+  "good": 20,
+  "tight": 6,
   "fail": []
  },
  "U": {
@@ -236,10 +236,10 @@
    },
    {
     "test": "Entry door height",
-    "have": 75,
-    "comfortable": 74.5,
-    "minimum": 72,
-    "result": "good"
+    "have": 70,
+    "comfortable": 72,
+    "minimum": 68,
+    "result": "tight"
    },
    {
     "test": "Headroom at the kitchen",
@@ -341,14 +341,14 @@
    },
    {
     "test": "Top bunk escape window, short side",
-    "have": 17,
+    "have": 17.0,
     "comfortable": 17,
     "minimum": 17,
     "result": "good"
    },
    {
     "test": "Bottom bunk escape through the bike door",
-    "have": 32,
+    "have": 28.0,
     "comfortable": 24,
     "minimum": 17,
     "result": "good"
@@ -382,8 +382,8 @@
     "result": "good"
    }
   ],
-  "good": 21,
-  "tight": 6,
+  "good": 20,
+  "tight": 7,
   "fail": []
  },
  "L": {
@@ -440,10 +440,10 @@
    },
    {
     "test": "Entry door height",
-    "have": 75,
-    "comfortable": 74.5,
-    "minimum": 72,
-    "result": "good"
+    "have": 70,
+    "comfortable": 72,
+    "minimum": 68,
+    "result": "tight"
    },
    {
     "test": "Headroom at the kitchen",
@@ -545,14 +545,14 @@
    },
    {
     "test": "Top bunk escape window, short side",
-    "have": 17,
+    "have": 17.0,
     "comfortable": 17,
     "minimum": 17,
     "result": "good"
    },
    {
     "test": "Bottom bunk escape through the bike door",
-    "have": 32,
+    "have": 28.0,
     "comfortable": 24,
     "minimum": 17,
     "result": "good"
@@ -593,8 +593,8 @@
     "result": "good"
    }
   ],
-  "good": 22,
-  "tight": 7,
+  "good": 21,
+  "tight": 8,
   "fail": []
  },
  "S": {
@@ -651,10 +651,10 @@
    },
    {
     "test": "Entry door height",
-    "have": 75,
-    "comfortable": 74.5,
-    "minimum": 72,
-    "result": "good"
+    "have": 70,
+    "comfortable": 72,
+    "minimum": 68,
+    "result": "tight"
    },
    {
     "test": "Headroom at the kitchen",
@@ -742,14 +742,14 @@
    },
    {
     "test": "Top bunk escape window, short side",
-    "have": 17,
+    "have": 17.0,
     "comfortable": 17,
     "minimum": 17,
     "result": "good"
    },
    {
     "test": "Bottom bunk escape through the bike door",
-    "have": 32,
+    "have": 28.0,
     "comfortable": 24,
     "minimum": 17,
     "result": "good"
@@ -804,8 +804,8 @@
     "result": "good"
    }
   ],
-  "good": 23,
-  "tight": 6,
+  "good": 22,
+  "tight": 7,
   "fail": []
  }
 }

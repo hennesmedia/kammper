@@ -32,7 +32,7 @@ for p in PL:
         return lo
     door=(sum(p["door"])/2,24); W={k:path(door,g) for k,g in p["goals"].items()}
     for k,w in W.items(): t(f"Walk from the door: {k.lower()}",w,22.5,16)
-    t("Entry door width",p["door"][1]-p["door"][0],24,22); t("Entry door height",75,74.5,72)
+    t("Entry door width",p["door"][1]-p["door"][0],24,22); t("Entry door height",p["door_z"][1],72,68)
     ks=[x for a in it["galley"] for x in a["x"]]; t("Headroom at the kitchen",min(I(p["top"],x) for x in ks),76,74.5)
     wc=it["wc"][0]; t("Headroom in the bathroom",min(I(p["top"],x) for x in wc["x"]),76,74.5)
     t("Bathroom, inside width",wc["x"][1]-wc["x"][0]-2,30,24); t("Floor in front of the toilet, door shut",wc["y"][1]-1-(wc["y"][0]+19.2),21,14); t("Toilet center to the wall",11,15,10.5)

@@ -48,7 +48,8 @@ The slow air behind our trailer is not shorter in the pictures. It is calmer, an
 ## Weight
 
 - Estimates put it at about 4,900 lb empty and 5,700 to 5,800 lb loaded. Walls, frame and cabinets are the biggest guesses.
-- Powered leveling jacks, air suspension and big overhead cabinets added hundreds of pounds, so they came out.
+- Powered leveling jacks, air suspension and big overhead cabinets added hundreds of pounds, so they came out. Air suspension is still there as an off-road option.
+- A lighter build only adds a few miles of range. What it really does is let smaller vehicles tow it.
 - Mileage follows shape at highway speed. Weight matters more in hills and towns.
 
 ## Layout

@@ -33,7 +33,7 @@ V=[q for x in xs for q in ring(x)]; n=12; F_=[]; mi=[]
 band=[1,1,2,0,0,3,0,0,2,1,1,1]
 for i in range(len(xs)-1):
     for j in range(n): F_.append((i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j)); mi.append(band[j])
-F_+= [tuple(range(n)),tuple(range((len(xs)-1)*n,len(xs)*n))]; mi+=[0,0]
+F_+= [(0,1,2,9,10,11),(2,3,8,9),(3,4,5,6,7,8),tuple(range((len(xs)-1)*n,len(xs)*n))]; mi+=[1,2,0,0]      # the skirt color and the line go around the back
 b=mesh("Body",V,F_,["white","grey","org","roof"])
 for f,k in zip(b.data.polygons,mi): f.material_index=k
 def panel(side,x0,x1,z0,z1,m,r=3,off=.35,th=.5):
@@ -49,14 +49,15 @@ def wrap(side,x0,x1,z0,z1,m,r,off):      # like panel, but bends with the body w
     for i in range(len(X)-1): f+=[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for j in range(4)]
     k=4*(len(X)-1); return mesh("Panel",v,f+[(0,1,2,3),(k,k+1,k+2,k+3)],m)
 def win(side,x0,x1,z0,z1):
-    if any(x0<x<x1 for x in xs): wrap(side,x0-.8,x1+.8,z0-.8,z1+.8,"blk",3.6,.3); wrap(side,x0,x1,z0,z1,"glass",3,.5); return
-    panel(side,x0-.8,x1+.8,z0-.8,z1+.8,"blk",3.6,.3); panel(side,x0,x1,z0,z1,"glass",3,.5)
-BW=P["bunk_window"]
-W={"T":[("curb",36,66,33,53),("road",36,66,33,53),("road",88,108,44,56),("curb",*BW),("road",*BW),("road",179,197,14,26)],"R":[("curb",20,54,33,53),("road",20,54,33,53),("curb",100,143,38,60),("road",91,111,44,56),("curb",*BW),("road",*BW),("road",200,218,14,26)],"F":[("curb",20,54,33,53),("road",20,54,33,53),("curb",143,179,38,60),("road",112,147,44,56),("road",78,92,57,67),("curb",211,231,14,26),("curb",211,231,48,60),("road",211,231,14,26),("road",211,231,48,60)],
-   "S":[("curb",20,54,33,53),("road",20,54,33,53),("curb",99,113,57,67),("road",92,127,44,56),("curb",161,181,14,26),("curb",161,181,48,60),("road",161,181,14,26),("road",161,181,48,60)]}[PID]
+    if any(x0<x<x1 for x in xs): raise ValueError("window over a bend in the wall")
+    panel(side,x0-.8,x1+.8,z0-.8,z1+.8,"blk",3.6,.14); panel(side,x0,x1,z0,z1,"glass",3,.22)
+W=P["windows"]      # doors and windows sit on flat wall, at least 3 in from a bend and 5 in from each other, so the seals can work
 for w in W: win(*w)
-d0,d1=P["door"]; panel("curb",d0-.5,d1+.5,-.5,75.5,"blk",2.5,.3); panel("curb",d0,d1,0,75,"white",2.2,.7); panel("curb",d0+6,d1-6,44,66,"glass",3,1); box("Handle",d1-4,d1-2.5,48-half(d1)-2,48-half(d1),32,40,"blk",.3)
+d0,d1=P["door"]; dz=P["door_z"][1]; panel("curb",d0-.4,d1+.4,-.4,dz+.4,"blk",2.6,.12); panel("curb",d0,d1,0,dz,"white",2.2,.3); panel("curb",d0,d1,.05,4.4,"grey",.6,.36); panel("curb",d0,d1,4.4,5.3,"org",.1,.38); panel("curb",d0+5.6,d1-5.6,43.6,62.4,"blk",3.2,.38); panel("curb",d0+6,d1-6,44,62,"glass",3,.44); box("Handle",d1-4,d1-2.5,48-half(d1)-1.6,48-half(d1),32,40,"blk",.3)
 box("Step",d0+2,d1-2,-11,0,-14,-13,"alu",.2)
+M["chg"]=mat("Charge ring",(.05,.75,.6),.3,0,3); g0_=next(i_ for i_ in P["items"] if i_["k"]=="galley")["x"][0]      # car charger door and the 50 amp plug, road side
+panel("road",g0_+9.1,g0_+19.9,16.6,28.9,"blk",2.2,.1); panel("road",g0_+9.4,g0_+19.6,16.9,28.6,"white",2,.24); panel("road",g0_+11.6,g0_+17.4,20.6,26.4,"blk",2.89,.34); panel("road",g0_+12.1,g0_+16.9,21.1,25.9,"chg",2.39,.4); panel("road",g0_+12.7,g0_+16.3,21.7,25.3,"blk",1.79,.46)
+panel("road",g0_+22.5,g0_+27.5,17,22,"blk",2.49,.3)
 a,c=P["axles"]
 def lathe(n,prof,x,y,side,m,seg=72,ang=360):
     """prof = [(out, radius)] turned around the axle; out is toward the outside of the camper"""
@@ -66,6 +67,14 @@ def wheel(x,y,side):
     t=[lathe("Tire",[(-4,8.2),(-4,12.6),(-3.3,13.7),(-2,14),(2,14),(3.3,13.7),(4,12.6),(4.15,10.5),(3.7,8.2)],x,y,side,"rub"),lathe("Rim",[(3.7,8.3),(3.9,7.9),(2.6,7.3),(-3.5,7.2)],x,y,side,"alu"),lathe("Rim back",[(.2,7.3),(.2,0.05)],x,y,side,"blk"),lathe("Hub",[(2.3,2.3),(2.6,1.9),(2.8,0.05)],x,y,side,"alu")]
     for o in t:
         for f in o.data.polygons: f.use_smooth=True
+    if __import__("os").environ.get("KAM_OFFROAD"):      # off-road option: same size tire with a chunky tread
+        for k in range(30):
+            for row,(o0,o1) in enumerate(((-4.1,-1.5),(-1.1,1.1),(1.5,4.1))):
+                an=2*math.pi*(k+(.5 if row==1 else 0))/30; hw=.062; q=[]
+                for rr in (13.2,14.45):
+                    for da,oo in ((-hw,o0),(hw,o0),(hw,o1),(-hw,o1)):
+                        r_=rr-(.75 if row!=1 and abs(oo)>3 and rr>14 else 0); q.append((x+math.cos(an+da)*r_,48+(y+side*oo-48)/KY,-14+math.sin(an+da)*r_))
+                t.append(mesh("Tread",q,[(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],"rub"))
     for k in range(10):
         an=2*math.pi*k/10+.15; u=(math.cos(an),math.sin(an)); w=(-u[1],u[0]); q=[]
         for rr,hw,o in ((1.6,.75,2.5),(7.5,.55,3.0)):
@@ -74,8 +83,12 @@ def wheel(x,y,side):
     e=bpy.data.objects.new("Wheel spin",None); sc.collection.objects.link(e); e.location=(x*IN,y*IN,-14*IN)
     for o in t: o.parent=e; o.matrix_parent_inverse=Vector((0,0,0)) and None or e.matrix_world.inverted() if 0 else __import__("mathutils").Matrix.Translation(-e.location)
 for s in ("curb","road"):
-    panel(s,a-15.2,c+15.2,-17.6,2.6,"blk",3,.3); panel(s,a-14.7,c+14.7,-17.2,2,"grey",2.6,.8)
-    for x in (a-11,(a+c)/2,c+11): panel(s,x-1.2,x+1.2,-1.6,.8,"alu",1.1,1.1)
+    e_=-1 if s=="curb" else 1; T0,T1=a-15,c+15; tz=P["tire_panel_z"][1]; g_=.38      # tire panel: flush with the skirt, you only see the seam and three flat locks
+    q_=lambda x,z,o:(x,48+e_*(half(x)-max(0,-15-z)*.5+o),z)
+    def strip(x0,x1,z0,z1): v_=[q_(x,z,o) for o in (-.4,.03) for x,z in ((x0,z0),(x1,z0),(x1,z1),(x0,z1))]; mesh("Tire panel seam",v_,[(0,1,2,3),(4,5,6,7)]+[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)],"blk")
+    strip(T0,T1,tz-g_,tz)
+    for x in (T0,T1-g_): strip(x,x+g_,-15,tz); strip(x,x+g_,-17.9,-15)
+    for x in (a-10,(a+c)/2,c+10): panel(s,x-.9,x+.9,tz-3.4,tz-1.6,"blk",.89,.04); panel(s,x-.7,x+.7,tz-3.2,tz-1.8,"alu",.69,.07)
     for x in (a,c):
         wheel(x,48+(-1 if s=="curb" else 1)*40*KY,-1 if s=="curb" else 1)
 # roof: three real 200 W panels (Renogy 58.7 x 27.5 x 1.38) 1 in above the roof, two fans, sewer vent caps, stove vent on the road side
@@ -99,16 +112,15 @@ for x0,x1 in ((aw0,aw0-3),(aw1,aw1+(2 if PID=="S" else 6))):      # angled end p
 tl=-3.3 if SLD else 0
 # storage doors: front bay both sides, plus under the bed (F) or the sofa corners (S)
 def store(side,x0,x1,z0,z1):
-    wrap(side,x0-.5,x1+.5,z0-.5,z1+.5,"blk",1.9,.3); wrap(side,x0,x1,z0,z1,"white",1.6,.6)
-    if z0<4: panel(side,x0,x1,z0,4.4,"grey",.8,.68); panel(side,x0,x1,4.4,5.3,"org",.1,.7)
-    for x in (x0+(x1-x0)*.25,x0+(x1-x0)*.75) if x1-x0>25 else ((x0+x1)/2,): panel(side,x-1.6,x+1.6,z1-3.2,z1-1.8,"blk",.5,.95)
+    wrap(side,x0-.4,x1+.4,z0-.4,z1+.4,"blk",1.9,.12); wrap(side,x0,x1,z0,z1,"white",1.6,.28)
+    if z0<4: panel(side,x0,x1,z0,4.4,"grey",.8,.34); panel(side,x0,x1,4.4,5.3,"org",.1,.36)
+    for x in (x0+(x1-x0)*.25,x0+(x1-x0)*.75) if x1-x0>25 else ((x0+x1)/2,): panel(side,x-1.6,x+1.6,z1-3.2,z1-1.8,"blk",.5,.45)
 for s_ in ("curb","road"):
     if PID not in "RT": store(s_,NF+.8,L-5,6,30)
-    elif s_=="road": store(s_,L-28.5,L-5,6,30)
-    else:       # bike door, flat, 32 x 46, with the bottom bunk's window in it
-        c0,c1=P["cargo"]; panel(s_,c0-.5,c1+.5,-.5,46.5,"blk",2.4,.3); panel(s_,c0,c1,0,46,"white",2.1,.6); panel(s_,c0,c1,.1,4.4,"grey",.6,.68); panel(s_,c0,c1,4.4,5.3,"org",.1,.7); panel(s_,c0+6,c1-6,15,29,"blk",2.6,.8); panel(s_,c0+6.7,c1-6.7,15.7,28.3,"glass",2.2,1)
-        for z_ in (10,36): panel(s_,c0+1.6,c0+3.2,z_,z_+4,"blk",.5,1)
-        for z_ in (8,37): panel(s_,c1-1,c1+1.6,z_,z_+4,"alu",.5,.9)
+    elif s_=="curb":       # bike door, flat, 32 x 46, with the bottom bunk's window in it
+        c0,c1=P["cargo"]; panel(s_,c0-.4,c1+.4,-.4,46.4,"blk",2.5,.12); panel(s_,c0,c1,0,46,"white",2.1,.3); panel(s_,c0,c1,.05,4.4,"grey",.6,.36); panel(s_,c0,c1,4.4,5.3,"org",.1,.38); panel(s_,c0+5.6,c1-5.6,14.6,29.4,"blk",3.2,.38); panel(s_,c0+6,c1-6,15,29,"glass",2.8,.44)
+        for z_ in (10,36): panel(s_,c0+1.6,c0+3.2,z_,z_+4,"blk",.5,.6)
+        for z_ in (8,37): panel(s_,c1-.6,c1+.8,z_,z_+4,"alu",.4,.45)
     if PID in "FR": store(s_,10,48,.8,15.5)
 PS=P.get("pass")
 if PS: [store(q_,*PS,.8,10.5) for q_ in ("curb","road")]
@@ -130,25 +142,66 @@ for s in (-1,1): box("Tail light",tl-.4,tl+.5,48+s*(39.2 if tl else 37)-(.6 if t
 mesh("Tongue",[(L-10,20,-10),(L-10,24,-10),(hx-4,49,-10),(hx-4,45,-10),(L-10,20,-6),(L-10,24,-6),(hx-4,49,-6),(hx-4,45,-6)],[(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],"alu"); mesh("Tongue2",[(L-10,72,-10),(L-10,76,-10),(hx-4,51,-10),(hx-4,47,-10),(L-10,72,-6),(L-10,76,-6),(hx-4,51,-6),(hx-4,47,-6)],[(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],"alu")
 for s in (-1,1):          # weight distribution hitch: bars under the tongue, brackets 30 in behind the ball (Equal-i-zer asks for 27 to 32)
     yb=48+s*10.8; a_,b_=Vector((hx-1,48+s*2.5,-13.5))*IN,Vector((hx-31,yb+s*1.6,-12))*IN; bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=16,radius1=.7*IN,radius2=.6*IN,depth=(b_-a_).length); me=bpy.data.meshes.new("Spring bar"); bm.to_mesh(me); bm.free(); q=bpy.data.objects.new("Spring bar",me); sc.collection.objects.link(q); me.materials.append(M["blk"]); q.location=(a_+b_)/2; q.rotation_euler=(b_-a_).to_track_quat("Z","Y").to_euler()
-    box("Hitch bracket",hx-31.6,hx-28.4,yb-1.2+s*1.6,yb+1.2+s*1.6,-13,-5,"org",.2)
-box("Coupler",hx-7,hx+4,45,51,-12,-5,"blk",.8); box("Jack",hx-15,hx-12,46.5,49.5,-26,12,"blk",.6)
-cv=[(L+.5,10.5),(L+22,13.5),(L+27,32),(L+27,64),(L+22,82.5),(L+.5,85.5)]; v=[(x,y,-11) for x,y in cv]+[(x-(x-L)*.25,48+(y-48)*.92,20.5-(x-L)*.12) for x,y in cv]
-mesh("Front cover",v,[tuple(range(6)),tuple(range(6,12))]+[(i,(i+1)%6,6+(i+1)%6,6+i) for i in range(6)],"white",1.2)
+    box("Hitch bracket",hx-31.6,hx-28.4,yb-1.2+s*1.6,yb+1.2+s*1.6,-13,-5,"blk",.2)
+# four scissor jacks fold up inside the flat belly. The foot plate closes the hole flush, and a metal ramp in front and behind takes the hit from a curb
+import json as js_
+import kam as kam_
+SB=js_.loads((kam_.H.parent/"plans/systems.json").read_text(encoding="utf8"))[P["id"]]["boxes"]; JK=[]
+def slab(n,x0,x1,y0,y1,d0,d1,m):      # follows the slope of the belly: d0 to d1 inches below it
+    y0,y1=yt(y0),yt(y1); v_=[(x,y,bot(x)-d) for d in (d1,d0) for x,y in ((x0,y0),(x1,y0),(x1,y1),(x0,y1))]; return mesh(n,v_,[(0,1,2,3),(4,5,6,7)]+[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)],m)
+for n_,q_1 in SB.items():
+    if q_1["g"]=="guard":
+        x0,x1,y0,y1,_,_=q_1["q"]; k_=n_.endswith("back"); y0,y1=yt(y0),yt(y1); hi,lo=(x0-3,x1) if k_ else (x1+3,x0); sg=(x1-x0)*.45*(1 if k_ else -1)      # ramp: thin edge away from the jack, .75 in deep next to it
+        v_=[(hi,y0,bot(hi)),(hi,y1,bot(hi)),(lo-sg,y0,bot(lo-sg)-.75),(lo-sg,y1,bot(lo-sg)-.75),(lo,y0,bot(lo)-.75),(lo,y1,bot(lo)-.75),(lo,y0,bot(lo)),(lo,y1,bot(lo))]; mesh("Jack guard",v_,[(0,1,3,2),(2,3,5,4),(4,5,7,6),(0,6,7,1),(0,2,4,6),(1,7,5,3)],"alu")
+        for y in (y0+1,y1-1): xb=(hi+lo-sg)/2; box("Guard bolt",xb-.35,xb+.35,y-.35,y+.35,bot(xb)-.62,bot(xb)-.2,"blk",.1)
+    elif n_.startswith("Jack "):
+        x0,x1,y0,y1,z0,z1=q_1["q"]; slab("Jack seam",x0-.1,x1+.1,y0-.25,y1+.25,0,.03,"blk"); JK.append((q_1["q"],slab("Jack foot plate",x0+.1,x1-.1,y0-.05,y1+.05,0,.1,"grey")))
+def open_jacks(which=None):
+    """The same jacks wound down to the ground: two pairs of arms, a screw, and the foot plate on the ground."""
+    for i_,(q,pl) in enumerate(JK):
+        if which is not None and i_ not in which: continue
+        x0,x1,y0,y1,z0,z1=q; pl.hide_render=True; xc,yc=(x0+x1)/2,(y0+y1)/2; slab("Jack hole",x0+.1,x1-.1,y0-.05,y1+.05,0,.05,"blk"); zt,zb=z0+3.4,-27.3; zm=(zt+zb)/2; w_=7.5
+        def bar(p,q,wd,th,m):
+            a_,b_=Vector((p[0]*IN,(48+(yt(p[1])-48)*KY)*IN,p[2]*IN)),Vector((q[0]*IN,(48+(yt(q[1])-48)*KY)*IN,q[2]*IN)); me=bpy.data.meshes.new("Jack arm"); bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); bmesh.ops.scale(bm,vec=(th*IN,wd*IN,(b_-a_).length),verts=bm.verts); bm.to_mesh(me); bm.free(); o=bpy.data.objects.new("Jack arm",me); sc.collection.objects.link(o); o.location=(a_+b_)/2; o.rotation_euler=(b_-a_).to_track_quat("Z","Y").to_euler(); me.materials.append(M[m]); e=o.modifiers.new("b","BEVEL"); e.width=.12*IN; e.segments=2
+        for s1 in (-1,1):
+            bar((xc+s1*1.6,yc,zt),(xc+s1*w_,yc,zm),3.2,.35,"blk"); bar((xc+s1*w_,yc,zm),(xc+s1*1.6,yc,zb),2.6,.35,"blk"); box("Jack pivot",xc+s1*w_-.8,xc+s1*w_+.8,yt(yc-1.9),yt(yc+1.9),zm-.8,zm+.8,"blk",.4)
+        bar((xc-w_-2,yc,zm),(xc+w_+1.5,yc,zm),.8,.8,"alu"); box("Jack top",xc-3,xc+3,yt(yc-2),yt(yc+2),zt-.3,zt+.6,"blk",.1); box("Jack foot plate",xc-(x1-x0)/2+.1,xc+(x1-x0)/2-.1,yt(y0),yt(y1),-28,-27.75,"grey",.1); box("Jack foot",xc-3,xc+3,yt(yc-2),yt(yc+2),-27.8,-27.1,"blk",.1)
+box("Coupler",hx-7,hx+4,45,51,-12,-5,"blk",.8); box("Jack plate",hx-17,hx-10,44.5,51.5,-5.9,-5.2,"blk",.2)
+for nm_,r_,z0,z1,m_ in (("Jack",1.15,-13,4,"alu"),("Jack leg",.95,-23.5,-9,"alu"),("Jack leg",2.6,-24.4,-23.6,"blk")):      # powered tongue jack: tube, foot, motor head
+    bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=32,radius1=r_*IN,radius2=r_*IN,depth=(z1-z0)*IN); me=bpy.data.meshes.new(nm_); bm.to_mesh(me); bm.free(); q=bpy.data.objects.new(nm_,me); sc.collection.objects.link(q); me.materials.append(M[m_]); q.location=((hx-13.5)*IN,48*IN,(z0+z1)/2*IN)
+box("Jack head",hx-16.3,hx-10.7,45.6,50.4,3.5,11,"blk",1.1)
+cv=[(L+.5,10.5),(L+22,13.5),(L+27,32),(L+27,64),(L+22,82.5),(L+.5,85.5)]      # front cover: the skirt color and the orange line carry on across it
+def cvp(x,y,z): t=(z+11)/(31.5-(x-L)*.12); return (x-(x-L)*.25*t,48+(y-48)*(1-.08*t),z)
+lv=[lambda x:-11,lambda x:4.4,lambda x:5.3,lambda x:20.5-(x-L)*.12]; v=[cvp(x,y,g(x)) for g in lv for x,y in cv]
+cvo=mesh("Front cover",v,[tuple(range(6)),tuple(range(18,24))]+[(6*j+i,6*j+(i+1)%6,6*j+6+(i+1)%6,6*j+6+i) for j in range(3) for i in range(6)],["white","grey","org"],1.0)
+for k_,f_ in enumerate(cvo.data.polygons): f_.material_index=1 if k_==0 or 2<=k_<8 else 2 if 8<=k_<14 else 0
 def ck(s,u,v,o,open_=0):      # point on the front cover's side, u back to front, v bottom to top, o out from the skin
     bx=L+.5+21.5*u; z=-11+v*(31.5-.12*(bx-L)); X=bx-(bx-L)*.25*v; y=(37.5-3*u)*(1-.08*v)+o
     if open_:
         hu=.94; hx_=L+.5+21.5*hu; hX=hx_-(hx_-L)*.25*v; hy=(37.5-3*hu)*(1-.08*v); a=math.radians(open_); dx,dy=X-hX,y-hy; X,y=hX+dx*math.cos(a)+dy*math.sin(a),hy-dx*math.sin(a)+dy*math.cos(a)
     return (X,48+s*y,z)
+class Group(list): pass      # several pieces that open and hide together
 def cheek(s,u0,u1,v0,v1,m,off,r=.09,open_=0,th=.6):
     pts=[]
     for cu,cv_,a0 in ((u1-r,v1-r,0),(u0+r,v1-r,90),(u0+r,v0+r,180),(u1-r,v0+r,270)):
         for k in range(7): a=math.radians(a0+k*15); pts.append((cu+r*math.cos(a),cv_+r*math.sin(a)))
+    if m=="white" and v1-v0>.5:      # carry the skirt color and the orange line across the door
+        def cut(P,z,up):
+            o=[]; g=lambda q:(ck(s,*q,0)[2]-z)*(1 if up else -1)
+            for a_,b_ in zip(P,P[1:]+P[:1]):
+                if g(a_)>=0: o.append(a_)
+                if g(a_)*g(b_)<0: t=g(a_)/(g(a_)-g(b_)); o.append((a_[0]+(b_[0]-a_[0])*t,a_[1]+(b_[1]-a_[1])*t))
+            return o
+        parts=[(cut(pts,5.3,1),"white"),(cut(cut(pts,4.4,1),5.3,0),"org"),(cut(pts,4.4,0),"grey")]; objs=[]
+        for P_,m_ in parts: k=len(P_); objs.append(mesh("Service door",[ck(s,u,w,off-th,open_) for u,w in P_]+[ck(s,u,w,off,open_) for u,w in P_],[tuple(range(k)),tuple(range(k,2*k))]+[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)],m_))
+        for q in objs[1:]: q.parent=objs[0]
+        return Group(objs)
     k=len(pts); v=[ck(s,u,w,off-th,open_) for u,w in pts]+[ck(s,u,w,off,open_) for u,w in pts]
     return mesh("Service door",v,[tuple(range(k)),tuple(range(k,2*k))]+[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)],m)
 shut=[]; opened=[]
 for s in (-1,1):
-    cheek(s,.05,.97,.07,.97,"blk",.12); q=cheek(s,.07,.95,.09,.95,"white",.55); l=cheek(s,.10,.17,.48,.56,"alu",.95,.02)
-    if s<0: shut+=[q,l]
+    cheek(s,.055,.965,.075,.965,"blk",.08); q=cheek(s,.07,.95,.09,.95,"white",.22); l=cheek(s,.10,.17,.60,.68,"blk",.4,.02)
+    if s<0: shut+=[*q,l]
     else:
         for i in range(5): cheek(s,.24+i*.12,.29+i*.12,.2,.82,"blk",.75,.015); cheek(s,.265+i*.12,.325+i*.12,.18,.84,"white",1.5,.02)      # hooded slots, open toward the back
 def fp(tt,w,o):      # point on the angled road-side corner of the nose, tt across, w up, o out
@@ -159,9 +212,9 @@ def flap(t0,t1,w0,w1,o0,o1,m,op=0):
         from mathutils import Matrix
         a_,b_=fp(t0,w1,0),fp(t1,w1,0); R_=Matrix.Rotation(math.radians(op),3,(b_-a_).normalized()); q=[a_+R_@(v-a_) for v in q]
     return mesh("AC flap",[tuple(v) for v in q],[(0,1,2,3),(4,5,6,7)]+[(k,(k+1)%4,4+(k+1)%4,4+k) for k in range(4)],m)
-flap(.08,.92,.13,.9,-.3,.75,"blk"); acs=[flap(.1,.9,.15,.88,0,1.05,"white"),flap(.44,.56,.19,.225,1,1.4,"blk")]      # solid on the road
+flap(.08,.92,.13,.9,-.3,.75,"blk"); acs=[flap(.1,.9,.15,.527,0,.95,"grey"),flap(.1,.9,.527,.558,0,.96,"org"),flap(.1,.9,.558,.88,0,.95,"white"),flap(.44,.56,.19,.225,.9,1.2,"blk")]      # solid on the road
 aco=[flap(.1,.9,.15,.88,.7,1.1,"white",68)]+[flap(.12,.88,.18+k*.045,.195+k*.045,.7,1,"alu") for k in range(15)]
-opened.append(cheek(-1,.07,.94,.09,.95,"white",.55,open_=118))
+opened+=cheek(-1,.07,.94,.09,.95,"white",.55,open_=118)
 opened.append(box("Tray",L+2.5,L+16,-8,18,-7,-6,"alu",.2))
 M["tank"]=mat("Propane tank",(.8,.8,.78),.35)
 for y in (-1.4,11.2):

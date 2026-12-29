@@ -7,7 +7,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 H=Path(__file__).resolve().parent; PL=json.loads((H.parent/"plans/plans.json").read_text())["plans"]; SY=json.loads((H.parent/"plans/systems.json").read_text())
 LAY=dict(BODY=("#111111",1.1,7),OPENINGS=("#111111",.6,7),FURNITURE=("#6b6b6b",.5,8),FRAME=("#3c4a57",.8,5),TIRES=("#333333",.8,8),FRESH=("#1457d9",1.2,5),HOT=("#d02a1e",1.2,1),GRAY=("#7a7f86",1.4,9),BLACK=("#111111",1.6,7),GAS=("#c79200",1.2,2),ELEC=("#e0660b",1.1,30),AC=("#148a9c",1.2,4),HEAT=("#a8382a",1.2,12),DIM=("#8a8a8a",.35,3),TEXT=("#222222",.4,7))
-G2=dict(fresh="FRESH",hot="HOT",gray="GRAY",black="BLACK",gas="GAS",elec="ELEC",ac="AC",heat="HEAT",drain="AC",frame="FRAME",axle="FRAME",jack="FRAME",tire="TIRES",well="TIRES",rail="FRAME")
+G2=dict(fresh="FRESH",hot="HOT",gray="GRAY",black="BLACK",gas="GAS",elec="ELEC",ac="AC",heat="HEAT",drain="AC",frame="FRAME",axle="FRAME",jack="FRAME",guard="FRAME",tire="TIRES",well="TIRES",rail="FRAME")
 lerp=lambda t,x:t[0][1] if x<=t[0][0] else next((u+(v-u)*(x-a)/(b-a) for (a,u),(b,v) in zip(t,t[1:]) if x<=b),t[-1][1])
 def ft(v):
     a=int(v//12); i=round((v-a*12)*4)/4
@@ -42,7 +42,7 @@ def views(p):
         if w<16 or (k["k"]=="bunks"): v.text((x0+x1)/2,(y0+y1)/2,t,2.3,rot=90)
         else:
             v.text((x0+x1)/2,(y0+y1)/2+.5,t,2.3); v.text((x0+x1)/2,(y0+y1)/2-3,f"{w:g} x {y1-y0:g}",2)
-    y=48-half(p["door"][0]); v.rect(*p["door"],y-.6,y+T+.3,"OPENINGS","#ffffff"); v.text(sum(p["door"])/2,y-4,"Door 24 x 75",2.4); y=48-half(p["cargo"][0]); v.rect(*p["cargo"],y-.6,y+T+.3,"OPENINGS","#ffffff"); v.text(sum(p["cargo"])/2,y-4,"Bike door 32 x 46",2.4)
+    y=48-half(p["door"][0]); v.rect(*p["door"],y-.6,y+T+.3,"OPENINGS","#ffffff"); v.text(sum(p["door"])/2,y-4,f"Door {p['door'][1]-p['door'][0]:g} x {p['door_z'][1]}",2.4); y=48-half(p["cargo"][0]); v.rect(*p["cargo"],y-.6,y+T+.3,"OPENINGS","#ffffff"); v.text(sum(p["cargo"])/2,y-4,f"Bike door {p['cargo'][1]-p['cargo'][0]:g} x {p['cargo_z'][1]}",2.4)
     v.dim((0,92),(L,92),16); v.dim((0 if fx else X0,92),(hx+4,92),24); 
     if not fx: v.dim((X0,92),(0,92),16)
     v.dim((hx+4,4),(hx+4,92),8); br=sorted({0,L}|{q for k in p["items"] if k["y"][0]>48 for q in k["x"]}); 
@@ -59,11 +59,11 @@ def views(p):
         v.poly(P([(L,-11),(L+27,-11),(L+20,17.5),(L,20.5)]),"BODY"); v.poly(P([(L-6,-10),(hx+4,-10),(hx+4,-6),(L-6,-6)]),"FRAME"); v.poly(P([(-60,-28),(hx+20,-28)]),"DIM",False)
         def r(a,b,c,d,l="OPENINGS",f=None): v.poly(P([(a,c),(b,c),(b,d),(a,d)]),l,True,f)
         for a in p["axles"]: v.circ(m(a),-14,14,"TIRES"); v.circ(m(a),-14,7.5,"TIRES")
-        r(p["axles"][0]-14.7,p["axles"][1]+14.7,-17.2,2,"BODY")
-        bw=p["bunk_window"]; W=([("curb",20,54,33,53),("road",20,54,33,53),("curb",100,143,38,60),("road",91,111,44,56),("road",200,218,14,26)] if fx else [("curb",36,66,33,53),("road",36,66,33,53),("road",88,108,44,56),("road",179,197,14,26)])+[("curb",*bw),("road",*bw)]
+        r(p["axles"][0]-14.7,p["axles"][1]+14.7,-17.2,p["tire_panel_z"][1],"BODY")
+        W=p["windows"]
         for s,a,b,c,d in W:
             if s==sd: r(a,b,c,d,f="#dfe7ec"); v.text(m((a+b)/2),(c+d)/2-1,f"{b-a:g} x {d-c:g}",2.4)
-        if sd=="curb": r(*p["door"],0,75); r(*p["cargo"],0,46); v.text(m(sum(p["door"])/2),30,"24 x 75",2.4); v.text(m(sum(p["cargo"])/2),8,"32 x 46",2.4)
+        if sd=="curb": r(*p["door"],*p["door_z"]); r(*p["cargo"],*p["cargo_z"]); v.text(m(sum(p["door"])/2),30,f"{p['door'][1]-p['door'][0]:g} x {p['door_z'][1]}",2.4); v.text(m(sum(p["cargo"])/2),8,f"{p['cargo'][1]-p['cargo'][0]:g} x {p['cargo_z'][1]}",2.4)
         if not fx: q=p["slide"]; r(q["x"][0],0,12.5,q["top"],"BODY"); r(-39,-13,30,47,f="#dfe7ec"); v.poly(P([(q["x"][0]+12,12.5),(q["x"][0]+4,-28)]),"FRAME",False)
         z=max(top(x) for x in xs); X=-66 if sd=="curb" else m(-66); e=1 if sd=="curb" else -1; v.dim((X,-28),(X,z),-8*e); v.dim((X,-28),(X,0),0); v.dim((m(0),-28),(m(p["axles"][0]),-28),-8); v.dim((m(p["axles"][0]),-28),(m(p["axles"][1]),-28),-8); v.dim((m(p["axles"][1]),-28),(m(hx),-28),-8); v.dim((m(0),z),(m(L),z),8)
         return v
@@ -88,7 +88,7 @@ def views(p):
                 pts=[c(k) for k in q["p"]]; v.poly(pts,G2.get(q["g"],"FURNITURE"),False)
                 if lab and not sidev: a,b=max(zip(pts,pts[1:]),key=lambda e:math.dist(*e)); v.key.append((f"{len(v.key)+1}  {n}",G2.get(q["g"],"TEXT"))); v.text((a[0]+b[0])/2,(a[1]+b[1])/2-.7,str(len(v.key)),2.3,l=G2.get(q["g"],"TEXT"))
         return v
-    f=sysv({"frame","axle","tire","jack","rail"}); f.dim((0,92),(p["axles"][0],92),8); f.dim((p["axles"][0],92),(p["axles"][1],92),8); f.dim((p["axles"][1],92),(hx,92),8); f.dim((0,20),(0,76),-8); V["Frame, axles, jacks and slide rails"]=(f,"6 x 4 x 1/4 aluminum tube, 6061-T6, as a starting point. An engineer must size the frame and welds.")
+    f=sysv({"frame","axle","tire","jack","guard","rail"}); f.dim((0,92),(p["axles"][0],92),8); f.dim((p["axles"][0],92),(p["axles"][1],92),8); f.dim((p["axles"][1],92),(hx,92),8); f.dim((0,20),(0,76),-8); V["Frame, axles, jacks and slide rails"]=(f,"6 x 4 x 1/4 aluminum tube, 6061-T6, as a starting point. An engineer must size the frame and welds.")
     V["Water and drains, from above"]=(sysv({"fresh","hot","gray","black","bath","steel"}),"Blue cold, red hot (1/2 in PEX), gray and black drains (PVC). Every drain falls all the way to its tank."); V["Water and drains, from the side"]=(sysv({"fresh","hot","gray","black"},sidev=True),"Heights are from the floor.")
     V["Gas, heat and air conditioning"]=(sysv({"gas","heat","ac","drain","hot"}),"Propane sits in its own sealed bay up front, vented to the outside at the bottom."); V["Electric"]=(sysv({"elec","ac","sol"}),"12 V battery, inverter and charger, breaker panel. Solar comes down from the roof to the panel.")
     return V
