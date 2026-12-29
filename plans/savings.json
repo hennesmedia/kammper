@@ -4,29 +4,29 @@
    "name": "Fixed bed",
    "loaded": 5711,
    "ordinary": {
-    "drag_area": 3.53,
-    "hp": 93,
+    "drag_area": 3.54,
+    "hp": 94,
     "air_hp": 70,
     "mpg": 8.0,
     "gal_per_1000": 125,
-    "kwh_per_mile": 1.26,
+    "kwh_per_mile": 1.27,
     "range_miles": 87
    },
    "final": {
-    "drag_area": 2.15,
-    "hp": 66,
-    "air_hp": 43,
-    "mpg": 11.3,
-    "gal_per_1000": 88,
-    "kwh_per_mile": 0.91,
-    "range_miles": 121
+    "drag_area": 2.06,
+    "hp": 64,
+    "air_hp": 41,
+    "mpg": 11.6,
+    "gal_per_1000": 86,
+    "kwh_per_mile": 0.88,
+    "range_miles": 124
    },
    "saves": {
-    "gal_per_1000": 37,
-    "fuel_pct": 30,
-    "range_pct": 39,
-    "drag_pct": 39,
-    "dollars_per_1000": 124
+    "gal_per_1000": 39,
+    "fuel_pct": 31,
+    "range_pct": 43,
+    "drag_pct": 42,
+    "dollars_per_1000": 130
    }
   },
   "U": {

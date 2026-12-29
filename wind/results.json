@@ -18,24 +18,23 @@
   "side_slow_share": 0.165,
   "top_slow_share": 0.228
  },
- "pending": "Fixed bed test still running",
  "t_final_R": {
-  "drag_area_m2": 2.154,
-  "wobble": 0.037,
-  "drag_lb": 245.0,
-  "horsepower": 42.5,
+  "drag_area_m2": 2.059,
+  "wobble": 0.033,
+  "drag_lb": 234.0,
+  "horsepower": 40.6,
   "iterations": 800,
-  "side_slow_share": 0.206,
-  "top_slow_share": 0.196
+  "side_slow_share": 0.172,
+  "top_slow_share": 0.206
  },
  "t_ordinary_R": {
-  "drag_area_m2": 3.529,
-  "wobble": 0.029,
-  "drag_lb": 402.0,
-  "horsepower": 69.7,
+  "drag_area_m2": 3.544,
+  "wobble": 0.041,
+  "drag_lb": 404.0,
+  "horsepower": 70.0,
   "iterations": 800,
   "side_slow_share": 0.165,
-  "top_slow_share": 0.228
+  "top_slow_share": 0.232
  },
  "first_try_steep_tail_T": {
   "drag_area_m2": 2.681,

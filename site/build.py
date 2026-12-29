@@ -240,6 +240,13 @@ for k in "RULS":
 '''
     s += viewer(k, "roof", True, "Turn it, open it, step inside")
     camps = "".join(f'<figure class="{"g6" if len(f["camp"]) > 1 and j < 2 else "g12"}" data-r>{pic(c, name + " at a campsite")}<figcaption>{t}</figcaption></figure>' for j, (c, t) in enumerate(f["camp"]))
+    fm = dict(U=("U-dusk-orbit", "U-dusk-front", "A slow walk around it at dusk."), R=("R-hills-tow-side", "R-alps-tow-side", "On the road with an electric SUV.")).get(k)
+    if fm:
+        camps += f'<figure class="g12" data-r>{vid(*fm)}<figcaption>{fm[2]}</figcaption></figure>'
+    if k == "S":
+        camps += f'<figure class="g12" data-r>{pic("S-dusk-tow-side", "The long sofa camper on the road at dusk")}<figcaption>On the road at dusk.</figcaption></figure>'
+    if k == "L":
+        camps += f'<figure class="g12" data-r>{pic("U-hills-tow-front", "A slide-out Kammper on a hill road")}<figcaption>On the road. All three slide-outs look the same from outside.</figcaption></figure>'
     gal = ""
     for i, (a, b) in enumerate(g):
         c = ("g12", "g6", "g6", "g7", "g5", "g12")[i]

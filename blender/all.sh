@@ -21,6 +21,6 @@ v U-dusk-orbit campsite U dusk front film orbit 9
 v R-hills-tow-side towing R hills side film 6
 echo "$(date +%H:%M) STILLS DONE" >>$LOG
 bash panos.sh
-cd "$(dirname "$0")" 2>/dev/null || cd C:/RenderJobs/3D_design/camper/kammper/blender
+cd "$(dirname "$0")"
 r U-desert-tow-rear.png towing U desert rear; r R-alps-tow-side.png towing R alps side; r U-hills-tow-front.png towing U hills front; r S-dusk-tow-side.png towing S dusk side
 echo "$(date +%H:%M) ALL DONE" >>$LOG

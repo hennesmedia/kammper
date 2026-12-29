@@ -120,7 +120,7 @@ for n_ in S["rocks"]:
     rs=[o for o in lib(n_,lambda k:"LOD0" in k or "LOD" not in k)]
     for i in range(9):
         a=random.random()*6.28; d=random.uniform(9,20); x,y=C.x+math.cos(a)*d*1.3,C.y+math.sin(a)*d; k=random.uniform(.25,.8) if d<13 else random.uniform(.6,1.3); put(random.choice(rs),x,y,z=Z+gz(x,y)-.12*k,s=k)
-for n_ in S["trees"]:
+for n_ in S["trees"] if not {"wide","tall"}&set(A) else ():   # no tree behind the page title
     ts=lib(n_,lambda k:k.endswith("LOD1"))
     ts=[o for o in ts if o.dimensions.z>4]
     for i in range(7 if "sapling" not in n_ else 5):

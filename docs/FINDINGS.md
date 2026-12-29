@@ -7,12 +7,12 @@ Notes from the design, the good and the bad. All wind numbers come from a comput
 <!--wind-->
 | Against an ordinary trailer of the same size | Wind drag, SUV and trailer | Power at 65 mph | Gas per 1,000 miles | Electric SUV range |
 |---|---|---|---|---|
-| Fixed bed | **39% less** | 93 → 66 hp | 125 → 88 gal, **30% less** | 87 → 121 miles |
+| Fixed bed | **42% less** | 94 → 64 hp | 125 → 86 gal, **31% less** | 87 → 124 miles |
 | Slide-out, U sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
 | Slide-out, L sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
 | Slide-out, long sofa | **39% less** | 93 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
 
-Computer wind test, flat road, no side wind. Gas is for a 5,700 lb V8 SUV. Range is for a 6,900 lb electric SUV with a 110 kWh battery. The three slide-outs share one body and one test. Nothing has been road tested. The fixed bed test is still running, so its row borrows the slide-out drag for now.
+Computer wind test, flat road, no side wind. Gas is for a 5,700 lb V8 SUV. Range is for a 6,900 lb electric SUV with a 110 kWh battery. The three slide-outs share one body and one test. Nothing has been road tested.
 <!--/wind-->
 
 - **The back matters most.** Our first design had a smooth round nose and a square back. It cut drag by about a third against a plain box. Narrowing and lowering the last 5 ft cut it by more than half.
