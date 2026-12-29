@@ -1,0 +1,6 @@
+__pycache__/
+.taste-skill/
+media/
+site/dist/
+plans/person-test-*.png
+*.log

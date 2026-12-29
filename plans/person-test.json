@@ -1,0 +1,811 @@
+{
+ "R": {
+  "name": "Fixed bed",
+  "tests": [
+   {
+    "test": "Walk from the door: big bed",
+    "have": 28.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: fridge",
+    "have": 28.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: kitchen",
+    "have": 25.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: toilet and shower",
+    "have": 22.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: bunks",
+    "have": 22.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Entry door width",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Entry door height",
+    "have": 75,
+    "comfortable": 74.5,
+    "minimum": 72,
+    "result": "good"
+   },
+   {
+    "test": "Headroom at the kitchen",
+    "have": 77.5,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Headroom in the bathroom",
+    "have": 76.8,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Bathroom, inside width",
+    "have": 36,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Floor in front of the toilet, door shut",
+    "have": 15.8,
+    "comfortable": 21,
+    "minimum": 14,
+    "result": "tight"
+   },
+   {
+    "test": "Toilet center to the wall",
+    "have": 11,
+    "comfortable": 15,
+    "minimum": 10.5,
+    "result": "tight"
+   },
+   {
+    "test": "Shower, inside width",
+    "have": 22.5,
+    "comfortable": 24,
+    "minimum": 21,
+    "result": "tight"
+   },
+   {
+    "test": "Shower, inside length",
+    "have": 36,
+    "comfortable": 32,
+    "minimum": 30,
+    "result": "good"
+   },
+   {
+    "test": "Bunk length",
+    "have": 80,
+    "comfortable": 77.5,
+    "minimum": 75,
+    "result": "good"
+   },
+   {
+    "test": "Bunk width, adult shoulders",
+    "have": 34,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, kid sits up (hall side)",
+    "have": 32.5,
+    "comfortable": 26.5,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, adult sits up",
+    "have": 32.5,
+    "comfortable": 38.5,
+    "minimum": 30,
+    "result": "tight"
+   },
+   {
+    "test": "Bottom bunk, space over the mattress",
+    "have": 23,
+    "comfortable": 26.5,
+    "minimum": 20,
+    "result": "tight"
+   },
+   {
+    "test": "Guard rail above the top mattress",
+    "have": 5.5,
+    "comfortable": 5,
+    "minimum": 5,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, long side",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, short side",
+    "have": 17,
+    "comfortable": 17,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Bottom bunk escape through the bike door",
+    "have": 32,
+    "comfortable": 24,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Queen, headroom sitting up",
+    "have": 52.5,
+    "comfortable": 38.5,
+    "minimum": 32,
+    "result": "good"
+   },
+   {
+    "test": "Table, space over the thighs",
+    "have": 11,
+    "comfortable": 8,
+    "minimum": 7,
+    "result": "good"
+   },
+   {
+    "test": "Way out of the booth, aisle side",
+    "have": 28.0,
+    "comfortable": 14,
+    "minimum": 12,
+    "result": "good"
+   }
+  ],
+  "good": 21,
+  "tight": 5,
+  "fail": []
+ },
+ "U": {
+  "name": "Slide-out, U sofa",
+  "tests": [
+   {
+    "test": "Walk from the door: table and sofa",
+    "have": 24.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: fridge",
+    "have": 24.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: kitchen",
+    "have": 24.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: toilet and shower",
+    "have": 25.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: bunks",
+    "have": 25.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Entry door width",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Entry door height",
+    "have": 75,
+    "comfortable": 74.5,
+    "minimum": 72,
+    "result": "good"
+   },
+   {
+    "test": "Headroom at the kitchen",
+    "have": 77.5,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Headroom in the bathroom",
+    "have": 77.5,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Bathroom, inside width",
+    "have": 36,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Floor in front of the toilet, door shut",
+    "have": 15.8,
+    "comfortable": 21,
+    "minimum": 14,
+    "result": "tight"
+   },
+   {
+    "test": "Toilet center to the wall",
+    "have": 11,
+    "comfortable": 15,
+    "minimum": 10.5,
+    "result": "tight"
+   },
+   {
+    "test": "Shower, inside width",
+    "have": 22.5,
+    "comfortable": 24,
+    "minimum": 21,
+    "result": "tight"
+   },
+   {
+    "test": "Shower, inside length",
+    "have": 36,
+    "comfortable": 32,
+    "minimum": 30,
+    "result": "good"
+   },
+   {
+    "test": "Bunk length",
+    "have": 80,
+    "comfortable": 77.5,
+    "minimum": 75,
+    "result": "good"
+   },
+   {
+    "test": "Bunk width, adult shoulders",
+    "have": 34,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, kid sits up (hall side)",
+    "have": 32.5,
+    "comfortable": 26.5,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, adult sits up",
+    "have": 32.5,
+    "comfortable": 38.5,
+    "minimum": 30,
+    "result": "tight"
+   },
+   {
+    "test": "Bottom bunk, space over the mattress",
+    "have": 23,
+    "comfortable": 26.5,
+    "minimum": 20,
+    "result": "tight"
+   },
+   {
+    "test": "Guard rail above the top mattress",
+    "have": 5.5,
+    "comfortable": 5,
+    "minimum": 5,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, long side",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, short side",
+    "have": 17,
+    "comfortable": 17,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Bottom bunk escape through the bike door",
+    "have": 32,
+    "comfortable": 24,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Queen, headroom sitting up",
+    "have": 30.5,
+    "comfortable": 38.5,
+    "minimum": 28,
+    "result": "tight"
+   },
+   {
+    "test": "Queen length",
+    "have": 80,
+    "comfortable": 77.5,
+    "minimum": 75,
+    "result": "good"
+   },
+   {
+    "test": "Table, space over the thighs",
+    "have": 11,
+    "comfortable": 8,
+    "minimum": 7,
+    "result": "good"
+   },
+   {
+    "test": "Way out from the back of the U, table up",
+    "have": 14.0,
+    "comfortable": 14,
+    "minimum": 12,
+    "result": "good"
+   }
+  ],
+  "good": 21,
+  "tight": 6,
+  "fail": []
+ },
+ "L": {
+  "name": "Slide-out, L sofa",
+  "tests": [
+   {
+    "test": "Walk from the door: big bed, by the walkway",
+    "have": 24.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: sofa",
+    "have": 24.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: fridge",
+    "have": 24.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: kitchen",
+    "have": 24.5,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: toilet and shower",
+    "have": 25.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: bunks",
+    "have": 25.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Entry door width",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Entry door height",
+    "have": 75,
+    "comfortable": 74.5,
+    "minimum": 72,
+    "result": "good"
+   },
+   {
+    "test": "Headroom at the kitchen",
+    "have": 77.5,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Headroom in the bathroom",
+    "have": 77.5,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Bathroom, inside width",
+    "have": 36,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Floor in front of the toilet, door shut",
+    "have": 15.8,
+    "comfortable": 21,
+    "minimum": 14,
+    "result": "tight"
+   },
+   {
+    "test": "Toilet center to the wall",
+    "have": 11,
+    "comfortable": 15,
+    "minimum": 10.5,
+    "result": "tight"
+   },
+   {
+    "test": "Shower, inside width",
+    "have": 22.5,
+    "comfortable": 24,
+    "minimum": 21,
+    "result": "tight"
+   },
+   {
+    "test": "Shower, inside length",
+    "have": 36,
+    "comfortable": 32,
+    "minimum": 30,
+    "result": "good"
+   },
+   {
+    "test": "Bunk length",
+    "have": 80,
+    "comfortable": 77.5,
+    "minimum": 75,
+    "result": "good"
+   },
+   {
+    "test": "Bunk width, adult shoulders",
+    "have": 34,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, kid sits up (hall side)",
+    "have": 32.5,
+    "comfortable": 26.5,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, adult sits up",
+    "have": 32.5,
+    "comfortable": 38.5,
+    "minimum": 30,
+    "result": "tight"
+   },
+   {
+    "test": "Bottom bunk, space over the mattress",
+    "have": 23,
+    "comfortable": 26.5,
+    "minimum": 20,
+    "result": "tight"
+   },
+   {
+    "test": "Guard rail above the top mattress",
+    "have": 5.5,
+    "comfortable": 5,
+    "minimum": 5,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, long side",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, short side",
+    "have": 17,
+    "comfortable": 17,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Bottom bunk escape through the bike door",
+    "have": 32,
+    "comfortable": 24,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Queen, headroom sitting up",
+    "have": 30.5,
+    "comfortable": 38.5,
+    "minimum": 28,
+    "result": "tight"
+   },
+   {
+    "test": "Queen length",
+    "have": 80,
+    "comfortable": 77.5,
+    "minimum": 75,
+    "result": "good"
+   },
+   {
+    "test": "Table, space over the thighs",
+    "have": 11,
+    "comfortable": 8,
+    "minimum": 7,
+    "result": "good"
+   },
+   {
+    "test": "Way out of the sofa, front end",
+    "have": 12.5,
+    "comfortable": 14,
+    "minimum": 12,
+    "result": "tight"
+   },
+   {
+    "test": "Way out of the sofa, walkway end",
+    "have": 55.5,
+    "comfortable": 14,
+    "minimum": 12,
+    "result": "good"
+   }
+  ],
+  "good": 22,
+  "tight": 7,
+  "fail": []
+ },
+ "S": {
+  "name": "Slide-out, long sofa",
+  "tests": [
+   {
+    "test": "Walk from the door: big bed, by the walkway",
+    "have": 23.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: sofa",
+    "have": 23.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: fridge",
+    "have": 25.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: kitchen",
+    "have": 23.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: bunks",
+    "have": 25.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "good"
+   },
+   {
+    "test": "Walk from the door: way out, front end of the sofa",
+    "have": 18.0,
+    "comfortable": 22.5,
+    "minimum": 16,
+    "result": "tight"
+   },
+   {
+    "test": "Entry door width",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Entry door height",
+    "have": 75,
+    "comfortable": 74.5,
+    "minimum": 72,
+    "result": "good"
+   },
+   {
+    "test": "Headroom at the kitchen",
+    "have": 77.5,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Headroom in the bathroom",
+    "have": 77.5,
+    "comfortable": 76,
+    "minimum": 74.5,
+    "result": "good"
+   },
+   {
+    "test": "Bathroom, inside width",
+    "have": 36,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Floor in front of the toilet, door shut",
+    "have": 15.8,
+    "comfortable": 21,
+    "minimum": 14,
+    "result": "tight"
+   },
+   {
+    "test": "Toilet center to the wall",
+    "have": 11,
+    "comfortable": 15,
+    "minimum": 10.5,
+    "result": "tight"
+   },
+   {
+    "test": "Bunk length",
+    "have": 80,
+    "comfortable": 77.5,
+    "minimum": 75,
+    "result": "good"
+   },
+   {
+    "test": "Bunk width, adult shoulders",
+    "have": 34,
+    "comfortable": 30,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, kid sits up (hall side)",
+    "have": 32.5,
+    "comfortable": 26.5,
+    "minimum": 22,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk, adult sits up",
+    "have": 32.5,
+    "comfortable": 38.5,
+    "minimum": 30,
+    "result": "tight"
+   },
+   {
+    "test": "Bottom bunk, space over the mattress",
+    "have": 23,
+    "comfortable": 26.5,
+    "minimum": 20,
+    "result": "tight"
+   },
+   {
+    "test": "Guard rail above the top mattress",
+    "have": 5.5,
+    "comfortable": 5,
+    "minimum": 5,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, long side",
+    "have": 24.0,
+    "comfortable": 24,
+    "minimum": 24,
+    "result": "good"
+   },
+   {
+    "test": "Top bunk escape window, short side",
+    "have": 17,
+    "comfortable": 17,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Bottom bunk escape through the bike door",
+    "have": 32,
+    "comfortable": 24,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Queen, headroom sitting up",
+    "have": 30.5,
+    "comfortable": 38.5,
+    "minimum": 28,
+    "result": "tight"
+   },
+   {
+    "test": "Queen length",
+    "have": 80,
+    "comfortable": 77.5,
+    "minimum": 75,
+    "result": "good"
+   },
+   {
+    "test": "Table, space over the thighs",
+    "have": 11,
+    "comfortable": 8,
+    "minimum": 7,
+    "result": "good"
+   },
+   {
+    "test": "Way out of the sofa, front end",
+    "have": 16,
+    "comfortable": 14,
+    "minimum": 12,
+    "result": "good"
+   },
+   {
+    "test": "Way out of the sofa, bed end, stool moved",
+    "have": 17,
+    "comfortable": 14,
+    "minimum": 12,
+    "result": "good"
+   },
+   {
+    "test": "Seat width, three on the wall",
+    "have": 20.7,
+    "comfortable": 20,
+    "minimum": 17,
+    "result": "good"
+   },
+   {
+    "test": "Fridge door swing past the bathroom corner",
+    "have": 25.2,
+    "comfortable": 24.3,
+    "minimum": 24.3,
+    "result": "good"
+   }
+  ],
+  "good": 23,
+  "tight": 6,
+  "fail": []
+ }
+}

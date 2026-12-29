@@ -1,0 +1,62 @@
+{
+ "R": {
+  "empty": 4870,
+  "loaded": 5711,
+  "hitch": 611,
+  "hitch_pct": 10.7,
+  "hitch_with_bikes": 677,
+  "groups": {
+   "Frame and wheels": 1368,
+   "Body": 1364,
+   "Systems": 868,
+   "Inside": 1270,
+   "Load for a trip": 841
+  },
+  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+ },
+ "U": {
+  "empty": 4947,
+  "loaded": 5788,
+  "hitch": 614,
+  "hitch_pct": 10.6,
+  "hitch_with_bikes": 680,
+  "groups": {
+   "Frame and wheels": 1328,
+   "Body": 1271,
+   "Systems": 853,
+   "Inside": 1495,
+   "Load for a trip": 841
+  },
+  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+ },
+ "L": {
+  "empty": 4947,
+  "loaded": 5788,
+  "hitch": 614,
+  "hitch_pct": 10.6,
+  "hitch_with_bikes": 680,
+  "groups": {
+   "Frame and wheels": 1328,
+   "Body": 1271,
+   "Systems": 853,
+   "Inside": 1495,
+   "Load for a trip": 841
+  },
+  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+ },
+ "S": {
+  "empty": 4907,
+  "loaded": 5748,
+  "hitch": 638,
+  "hitch_pct": 11.1,
+  "hitch_with_bikes": 704,
+  "groups": {
+   "Frame and wheels": 1328,
+   "Body": 1271,
+   "Systems": 853,
+   "Inside": 1455,
+   "Load for a trip": 841
+  },
+  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+ }
+}

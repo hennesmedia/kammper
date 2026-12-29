@@ -1,0 +1,131 @@
+{
+ "models": {
+  "R": {
+   "name": "Fixed bed",
+   "loaded": 5711,
+   "ordinary": {
+    "drag_area": 3.53,
+    "hp": 93,
+    "air_hp": 70,
+    "mpg": 8.0,
+    "gal_per_1000": 125,
+    "kwh_per_mile": 1.26,
+    "range_miles": 87
+   },
+   "final": {
+    "drag_area": 2.15,
+    "hp": 66,
+    "air_hp": 43,
+    "mpg": 11.3,
+    "gal_per_1000": 88,
+    "kwh_per_mile": 0.91,
+    "range_miles": 121
+   },
+   "saves": {
+    "gal_per_1000": 37,
+    "fuel_pct": 30,
+    "range_pct": 39,
+    "drag_pct": 39,
+    "dollars_per_1000": 124
+   }
+  },
+  "U": {
+   "name": "Slide-out, U sofa",
+   "loaded": 5788,
+   "ordinary": {
+    "drag_area": 3.53,
+    "hp": 94,
+    "air_hp": 70,
+    "mpg": 8.0,
+    "gal_per_1000": 125,
+    "kwh_per_mile": 1.26,
+    "range_miles": 87
+   },
+   "final": {
+    "drag_area": 2.15,
+    "hp": 66,
+    "air_hp": 43,
+    "mpg": 11.3,
+    "gal_per_1000": 89,
+    "kwh_per_mile": 0.91,
+    "range_miles": 121
+   },
+   "saves": {
+    "gal_per_1000": 36,
+    "fuel_pct": 29,
+    "range_pct": 39,
+    "drag_pct": 39,
+    "dollars_per_1000": 120
+   }
+  },
+  "L": {
+   "name": "Slide-out, L sofa",
+   "loaded": 5788,
+   "ordinary": {
+    "drag_area": 3.53,
+    "hp": 94,
+    "air_hp": 70,
+    "mpg": 8.0,
+    "gal_per_1000": 125,
+    "kwh_per_mile": 1.26,
+    "range_miles": 87
+   },
+   "final": {
+    "drag_area": 2.15,
+    "hp": 66,
+    "air_hp": 43,
+    "mpg": 11.3,
+    "gal_per_1000": 89,
+    "kwh_per_mile": 0.91,
+    "range_miles": 121
+   },
+   "saves": {
+    "gal_per_1000": 36,
+    "fuel_pct": 29,
+    "range_pct": 39,
+    "drag_pct": 39,
+    "dollars_per_1000": 120
+   }
+  },
+  "S": {
+   "name": "Slide-out, long sofa",
+   "loaded": 5748,
+   "ordinary": {
+    "drag_area": 3.53,
+    "hp": 93,
+    "air_hp": 70,
+    "mpg": 8.0,
+    "gal_per_1000": 125,
+    "kwh_per_mile": 1.26,
+    "range_miles": 87
+   },
+   "final": {
+    "drag_area": 2.15,
+    "hp": 66,
+    "air_hp": 43,
+    "mpg": 11.3,
+    "gal_per_1000": 89,
+    "kwh_per_mile": 0.91,
+    "range_miles": 121
+   },
+   "saves": {
+    "gal_per_1000": 36,
+    "fuel_pct": 29,
+    "range_pct": 39,
+    "drag_pct": 39,
+    "dollars_per_1000": 120
+   }
+  }
+ },
+ "assumes": {
+  "mph": 65,
+  "gas_dollars": 3.34,
+  "battery_kwh": 110,
+  "tow_vehicle_lb": 5700,
+  "electric_vehicle_lb": 6900,
+  "rolling": 0.012,
+  "engine_brake_lb_per_hp_hour": 0.45,
+  "driveline": 0.85,
+  "electric_driveline": 0.88
+ }
+}

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "R",
+  "name": "Fixed bed",
+  "checks": [
+   [
+    "Frame rail behind the axles, 6 x 4 x 3/16",
+    8225,
+    24674,
+    "TOO WEAK"
+   ],
+   [
+    "Same rail, 6 x 4 x 1/4",
+    6389,
+    19168,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Tongue at the front wall, 4 x 4 x 1/4",
+    4845,
+    14534,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ]
+  ]
+ },
+ {
+  "id": "U",
+  "name": "Slide-out, U sofa",
+  "checks": [
+   [
+    "Frame rail behind the axles, 6 x 4 x 3/16",
+    6589,
+    19766,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Same rail, 6 x 4 x 1/4",
+    5119,
+    15356,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Tongue at the front wall, 4 x 4 x 1/4",
+    4869,
+    14606,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Slide rail, 2 x 3 x 1/8, legs folded, two people in bed",
+    12698,
+    19047,
+    "Needs the legs down"
+   ],
+   [
+    "Slide rail, legs down",
+    2286,
+    3429,
+    "OK"
+   ]
+  ]
+ },
+ {
+  "id": "L",
+  "name": "Slide-out, L sofa",
+  "checks": [
+   [
+    "Frame rail behind the axles, 6 x 4 x 3/16",
+    6589,
+    19766,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Same rail, 6 x 4 x 1/4",
+    5119,
+    15356,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Tongue at the front wall, 4 x 4 x 1/4",
+    4869,
+    14606,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Slide rail, 2 x 3 x 1/8, legs folded, two people in bed",
+    12698,
+    19047,
+    "Needs the legs down"
+   ],
+   [
+    "Slide rail, legs down",
+    2286,
+    3429,
+    "OK"
+   ]
+  ]
+ },
+ {
+  "id": "S",
+  "name": "Slide-out, long sofa",
+  "checks": [
+   [
+    "Frame rail behind the axles, 6 x 4 x 3/16",
+    6554,
+    19663,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Same rail, 6 x 4 x 1/4",
+    5092,
+    15275,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Tongue at the front wall, 4 x 4 x 1/4",
+    5059,
+    15176,
+    "Needs an engineer: keep welds out of this spot, or go thicker"
+   ],
+   [
+    "Slide rail, 2 x 3 x 1/8, legs folded, two people in bed",
+    12698,
+    19047,
+    "Needs the legs down"
+   ],
+   [
+    "Slide rail, legs down",
+    2286,
+    3429,
+    "OK"
+   ]
+  ]
+ }
+]

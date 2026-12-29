@@ -1,0 +1,72 @@
+# Kammper
+
+**Four family travel trailers shaped for the wind. Plans, 3D models, tests and mistakes, free for noncommercial use.**
+
+![The U sofa Kammper at dusk](site/pictures/U-dusk-front.jpg)
+
+Most travel trailers are boxes. At highway speed, most of your gas goes to pushing that box through the air. Kammper asks how far a family camper can go if the shape comes first, using simple changes any builder could make. The name comes from the Kamm tail, a back end that narrows and then stops.
+
+<!--wind-->
+| Against an ordinary trailer of the same size | Wind drag, SUV and trailer | Power at 65 mph | Gas per 1,000 miles | Electric SUV range |
+|---|---|---|---|---|
+| Fixed bed | **39% less** | 93 → 66 hp | 125 → 88 gal, **30% less** | 87 → 121 miles |
+| Slide-out, U sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
+| Slide-out, L sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
+| Slide-out, long sofa | **39% less** | 93 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
+
+Computer wind test, flat road, no side wind. Gas is for a 5,700 lb V8 SUV. Range is for a 6,900 lb electric SUV with a 110 kWh battery. The three slide-outs share one body and one test. Nothing has been road tested. The fixed bed test is still running, so its row borrows the slide-out drag for now.
+<!--/wind-->
+
+![Smoke lines from the wind test. Top: ordinary trailer. Bottom: Kammper.](site/pictures/wind.jpg)
+
+## The four campers
+
+All of them are 7 ft 4 in wide, with a kitchen, shower, toilet and two real bunks that fold up for bikes.
+
+| | Body | Sleeps | Empty / loaded (estimate) | Files |
+|---|---|---|---|---|
+| **Fixed bed** | 20 ft 7 in | 4 | 4,870 / 5,710 lb | [PDF](cad/drawings/kammper-fixed.pdf), [DXF](cad/dxf/kammper-fixed.dxf), [STEP](cad/step/kammper-fixed.step) |
+| **Slide-out, U sofa** | 18 ft 10 in | 6 | 4,950 / 5,790 lb | [PDF](cad/drawings/kammper-slide-u.pdf), [DXF](cad/dxf/kammper-slide-u.dxf), [STEP](cad/step/kammper-slide-u.step) |
+| **Slide-out, L sofa** | 18 ft 10 in | 4, plus 1 on the sofa | 4,950 / 5,790 lb | [PDF](cad/drawings/kammper-slide-l.pdf), [DXF](cad/dxf/kammper-slide-l.dxf), [STEP](cad/step/kammper-slide-l.step) |
+| **Slide-out, long sofa** | 18 ft 10 in | 5 | 4,910 / 5,750 lb | [PDF](cad/drawings/kammper-slide-long.pdf), [DXF](cad/dxf/kammper-slide-long.dxf), [STEP](cad/step/kammper-slide-long.step) |
+
+![The four layouts with the roof off](site/pictures/layouts.jpg)
+
+## Read this before you build
+
+This is a concept. **Nobody has built it, and no engineer has checked it.** It was designed by one person working with an AI. The frame, welds, slide-out, propane, wiring, brakes and hitch all need a qualified person first. See [docs/SAFETY.md](docs/SAFETY.md).
+
+Check your tow vehicle too. Loaded weight is close to 5,800 lb, and many electric SUVs are only rated for 3,500 or 5,000.
+
+## What is in here
+
+| Folder | What it holds |
+|---|---|
+| `plans/` | The sizes everything else is built from, plus weights, person test, frame math and savings |
+| `cad/` | Drawings (PDF, DXF), exact 3D models (STEP) and the scripts that make them |
+| `wind/` | Wind test shapes, pictures, numbers and the poster |
+| `blender/` | Scripts for every picture and film |
+| `tools/` | The checks: pipes and wires, person test, frame, savings, wind test |
+| `site/` | The website, with the 3D viewer |
+| `docs/` | [Findings](docs/FINDINGS.md), [systems](docs/SYSTEMS.md), [safety](docs/SAFETY.md), [credits](docs/CREDITS.md) |
+
+## Change it yourself
+
+Edit a size in `plans/plans.json` (inches), then:
+
+```
+python -X utf8 tools/systems_check.py     # do pipes, wires and tanks still miss each other?
+python -X utf8 tools/person_test.py       # do people still fit?
+python cad/make_cad.py                    # new STEP files (needs build123d)
+python cad/make_drawings.py               # new PDF and DXF (needs reportlab, ezdxf)
+bash blender/all.sh                       # new pictures (needs Blender 5.3 and a good graphics card)
+python -X utf8 site/build.py              # new website, in site/dist
+```
+
+Then open `site/dist` with any small web server, for example `python -m http.server`.
+
+Help is welcome, most of all from trailer builders, engineers and people who have lived in one. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Free for personal and noncommercial use. **Commercial use needs signed permission.** Details in [LICENSE.md](LICENSE.md).
