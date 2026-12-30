@@ -1,6 +1,6 @@
 {
- "public": false,
- "url": "",
+ "public": true,
+ "url": "https://kammper.pages.dev",
  "contact": "",
- "note": "public false keeps search engines out. Before launch: set url to the real address, contact to the address of the running contact worker (site/contact-worker.js), and public to true."
+ "note": "Public since 2026-12-30. public false keeps search engines out again (also put noindex back in the headers file)."
 }

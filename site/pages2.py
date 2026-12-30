@@ -60,7 +60,8 @@ def contact(b):
 
 
 # Notes for AI (the designer, 2026-12-29). These are requests: well-behaved bots follow them, nothing forces the others.
-BOTS = "GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User Claude-SearchBot anthropic-ai Google-Extended Google-CloudVertexBot Applebot-Extended CCBot PerplexityBot Perplexity-User Bytespider Amazonbot meta-externalagent meta-externalfetcher FacebookBot cohere-ai cohere-training-data-crawler Diffbot Omgilibot Omgili webzio-extended ImagesiftBot AI2Bot Ai2Bot-Dolma MistralAI-User DuckAssistBot YouBot Timpibot PanguBot PetalBot Kangaroo\\ Bot img2dataset Scrapy".replace("\\ ", "~").split()
+# Bots that only read a page to answer a question or for search may come in, the same as the note says; training and copying bots may not.
+BOTS = "GPTBot ClaudeBot anthropic-ai Google-Extended Google-CloudVertexBot Applebot-Extended CCBot Bytespider Amazonbot meta-externalagent meta-externalfetcher FacebookBot cohere-ai cohere-training-data-crawler Diffbot Omgilibot Omgili webzio-extended ImagesiftBot AI2Bot Ai2Bot-Dolma YouBot Timpibot PanguBot PetalBot Kangaroo\\ Bot img2dataset Scrapy".replace("\\ ", "~").split()
 AI_BOTS = "# The plans, models, pictures and text here are copyrighted. No AI training, no datasets, no copying. See /ai.txt\n" + "".join(f"User-agent: {x.replace('~', ' ')}\n" for x in BOTS) + "Disallow: /\n\n"
 
 
@@ -79,7 +80,7 @@ def engines(b):
     D, S = b["D"], b["SET"]
     ai_notes(b)
     if S["public"] and S["url"]:
-        (D / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in b["PAGES"]) + "</urlset>", encoding="utf8")
-        (D / "robots.txt").write_text(AI_BOTS + f"User-agent: *\nContent-Signal: search=yes, ai-input=no, ai-train=no\nAllow: /\nSitemap: {S['url'].rstrip('/')}/sitemap.xml\n", encoding="utf8")
+        (D / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{__import__('datetime').date.today()}</lastmod></url>" for u in b["PAGES"]) + "</urlset>", encoding="utf8")
+        (D / "robots.txt").write_text(AI_BOTS + f"User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nSitemap: {S['url'].rstrip('/')}/sitemap.xml\n", encoding="utf8")
     else:
         (D / "robots.txt").write_text(AI_BOTS + "User-agent: *\nContent-Signal: search=no, ai-input=no, ai-train=no\nDisallow: /\n", encoding="utf8")

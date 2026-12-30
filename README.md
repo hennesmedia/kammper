@@ -1,6 +1,8 @@
 # Kammper
 
-**Four family travel trailers shaped for the wind. Plans, 3D models, tests and mistakes, free for noncommercial use.**
+**An EV travel trailer design in four layouts, shaped for the wind so an electric SUV or pickup goes farther. Plans, 3D models, tests and mistakes, free for noncommercial use.**
+
+See it at **[kammper.pages.dev](https://kammper.pages.dev/)**. Designed by [Hennes Media](https://www.hennesmedia.com/).
 
 ![The slide-out Kammper at dusk. The camper comes from our 3D model. The people, dog and place are computer made](site/pictures/home.jpg)
 

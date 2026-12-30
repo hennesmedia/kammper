@@ -21,9 +21,10 @@ S = Path(__file__).resolve().parent
 H = S.parent
 D = S / "dist"
 ME = H / "media"
-REPO = ""  # private for now; put the address back when the project on GitHub is public
+REPO = "https://github.com/hennesmedia/kammper"  # public since 2026-12-30
 SET = json.loads((S / "settings.json").read_text(encoding="utf8"))
 PAGES = []
+MAKER = {"@type": "Organization", "name": "Hennes Media", "url": "https://www.hennesmedia.com/"}
 REPO_LI = f'<li><a href="{REPO}">GitHub</a></li>' if REPO else ""
 
 
@@ -188,7 +189,7 @@ def head(t, desc, on=False, path="index.html", img="home-wide", ld=()):
     fav = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath "
            "d='M2 22V13l8-5h13l6 8v6z' fill='%23b5480f'/%3E%3C/svg%3E")
     url, e = SET["url"].rstrip("/"), html.escape
-    here = f"{url}/{'' if path == 'index.html' else path}"
+    here = f"{url}/{'' if path == 'index.html' else path.removesuffix('.html')}"  # Cloudflare serves pages without .html
     PAGES.append(here)
     src = next((p for p in (ME / f"final/{img}.png", ME / f"{img}.png") if p.exists()), None)
     og = f"{NICE.get(img, img)}-share.jpg"
@@ -197,9 +198,13 @@ def head(t, desc, on=False, path="index.html", img="home-wide", ld=()):
         w, h = im.size
         c = round(w * 630 / 1200)
         im.crop((0, max(0, h - c), w, h)).resize((1200, 630), Image.LANCZOS).save(D / "img" / og, quality=84)
-    m = '<meta name="robots" content="noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="/ai.txt">' if SET["public"] else '<meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="/ai.txt">'
+    if path == "index.html" and (ME / "final/tow-trail.png").exists():      # the card people see when the link is texted: electric truck and camper, close up
+        og = "ev-travel-trailer-kammper-share.jpg"
+        im = Image.open(ME / "final/tow-trail.png").convert("RGB"); k = im.width / 1664
+        im.crop([round(v * k) for v in (330, 160, 1206, 620)]).resize((1200, 630), Image.LANCZOS).save(D / "img" / og, quality=88)
+    m = '<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="/ai.txt">' if SET["public"] else '<meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="/ai.txt">'
     if url:
-        m += f'<link rel="canonical" href="{here}"><meta property="og:url" content="{here}"><meta property="og:image" content="{url}/img/{og}"><meta name="twitter:card" content="summary_large_image">'
+        m += f'<link rel="canonical" href="{here}"><meta property="og:url" content="{here}"><meta property="og:image" content="{url}/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Kammper travel trailer"><meta name="twitter:image" content="{url}/img/{og}"><meta name="twitter:card" content="summary_large_image">'
     crumb = [] if path == "index.html" or not url else [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kammper", "item": url + "/"}, {"@type": "ListItem", "position": 2, "name": t.split(" | ")[0], "item": here}]}]
     g = [*ld, *crumb]
     lds = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)}</script>' if g else ""
@@ -210,7 +215,7 @@ def head(t, desc, on=False, path="index.html", img="home-wide", ld=()):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t)}</title><meta name="description" content="{e(desc)}">{m}<meta property="og:type" content="website"><meta property="og:site_name" content="Kammper"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}">
-<link rel="icon" href="{fav}"><link rel="preload" href="BASElib/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{fav}"><link rel="apple-touch-icon" href="BASEicon.png"><link rel="preload" href="BASElib/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="BASEstyle.css"><script>document.documentElement.classList.add('js')</script>{lds}
 <script type="importmap">{{"imports":{{"three":"BASElib/three.module.min.js"}}}}</script></head>
 <body><a class="skip" href="#main">Skip to the page</a>
@@ -220,10 +225,12 @@ def head(t, desc, on=False, path="index.html", img="home-wide", ld=()):
 """
 
 
-def foot(shot="tow-night", alt="An electric SUV towing the Kammper at dusk"):
+def foot(*_):
     f = lambda u, n: f'<li><a href="BASE{u}">{n}</a></li>'
+    col = lambda h, x: f"<div><h2>{h}</h2><ul>{x}</ul></div>"
     return f"""</main>
-<footer>{pic(shot, alt, "shot")}<div class="in-f"><div class="cols"><ul>{f("campers.html", "All campers")}{"".join(f("models/" + INFO[k]["slug"] + ".html", PL[k]["name"]) for k in "RULS")}</ul><ul>{f("savings.html", "Electric and gas savings")}{f("wind.html", "Wind test")}{f("plans.html", "Plans and drawings")}{REPO_LI}</ul><ul>{f("use.html", "Use the design")}{f("contact.html", "Contact")}</ul><p class="small" style="max-width:32ch">Free for personal use only. Companies need written permission.</p></div><div><p class="name" aria-hidden="true">Kammper</p><p class="small" style="margin-top:1.6rem;max-width:70ch">© 2026 Hennes Media. All plans, drawings, pictures and text are copyrighted. No AI training on any of it (<a href="BASEuse.html#ai">note for AI</a>). A concept, not a finished product. No engineer has checked it yet. The camper in every picture comes from our 3D model. The people, dogs and places are computer made. Vehicle names belong to their owners, who have no part in this project.</p><p class="small" style="margin-top:1rem">Designed by <a href="https://hennesmedia.com">Hennes Media</a></p></div></div></footer>
+<footer><div class="in-f"><div class="cols"><div class="brand"><p class="name">Kammper</p><p>An EV travel trailer design, shaped to go farther on a charge.</p></div>{col("Campers", f("campers.html", "Compare all four") + "".join(f("models/" + INFO[k]["slug"] + ".html", PL[k]["name"]) for k in "RULS"))}{col("Learn more", f("savings.html", "EV and gas savings") + f("wind.html", "Wind test") + f("plans.html", "Free plans") + REPO_LI)}{col("Get in touch", f("contact.html", "Contact") + f("use.html", "Use the design") + '<li><a href="https://www.hennesmedia.com/">Hennes Media</a></li>')}</div>
+<div class="legal"><p>© 2026 Hennes Media. Designed by <a href="https://www.hennesmedia.com/">Hennes Media</a>. Free for personal use. Companies need written permission. <a href="BASEuse.html#ai">No AI training</a>.</p><p>Kammper is a concept, and no engineer has checked it yet. The pictures are computer made. Vehicle names belong to their owners, who have no part in this project.</p></div></div></footer>
 <script src="BASEsite.js" type="module"></script></body></html>"""
 
 
@@ -284,7 +291,8 @@ lo = min(M[k]["saves"]["fuel_pct"] for k in M)
 EV0, EV1 = SA.rig("silverado", SA.AREA["o"], SA.FULL), SA.rig("silverado", SA.AREA["k"], SA.FULL)
 GA = SA.gains()
 FAR = f"{GA['range'][0]} to {GA['range'][1]}%"
-FAQ = [("Does an aerodynamic travel trailer really save energy?", f"In our computer wind test, yes. At 65 mph the Kammper slide-out needs {n['hp']} horsepower to keep moving, and an ordinary trailer of the same size and weight needs {o['hp']}. Nobody has road tested one yet."),
+FAQ = [("What makes a good EV travel trailer?", "A shape that slips through the air, a weight your vehicle is rated to tow, and a way to charge the car at camp. At highway speed, air is most of the work, so shape does more for your range than anything else."),
+       ("Does an aerodynamic travel trailer really save energy?", f"In our computer wind test, yes. At 65 mph the Kammper slide-out needs {n['hp']} horsepower to keep moving, and an ordinary trailer of the same size and weight needs {o['hp']}. Nobody has road tested one yet."),
        ("How far can an electric SUV tow a travel trailer?", f"Our math gives about {SA.rig('ioniq9', SA.AREA['o'], SA.FULL)['range']:.0f} to {SA.rig('r1s', SA.AREA['o'], SA.FULL)['range']:.0f} miles for large electric SUVs with an ordinary trailer this size, and about {SA.rig('ioniq9', SA.AREA['k'], SA.FULL)['range']:.0f} to {SA.rig('r1s', SA.AREA['k'], SA.FULL)['range']:.0f} with a Kammper. Cold, wind and hills take more."),
        ("Why does weight matter less than shape on the highway?", "Weight costs the most when you speed up or climb, and an electric vehicle gets some of that back when it slows down or goes downhill. Air pushes on you every second, and you never get that back."),
        ("Can the camper charge an electric car?", f"Yes, once the camper is plugged in to a 50 amp site. Ten hours adds about {5 * round(SA.night() / 5)} miles of towing. Ask the campground first, because some don't allow it. Electric cars don't take a charge while they are driving, so the camper can't top one up on the road."),
@@ -293,10 +301,10 @@ FQ = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "accep
 faq = '<div class="faq">' + "".join(f"<details data-r><summary><h3>{a}</h3></summary><p>{b}</p></details>" for a, b in FAQ) + "</div>"
 
 # ------------------------------------------------------------------ home
-s = head("Kammper | Aerodynamic travel trailer with free camper plans",
-         f"A family travel trailer shaped for the wind. In our test it takes an electric SUV or pickup {FAR} farther on a charge, and burns {lo}% less gas. Free plans.",
-         ld=[{"@type": "WebSite", "name": "Kammper", "description": "Free plans for an aerodynamic family travel trailer"}])
-s += f"""<section class="hero day" data-tone="light" data-day="BASEday/">{day()}<div class="say"><h1 data-r>The camper that goes farther</h1><p class="lead" data-r style="--i:1">A family travel trailer shaped for the wind. In our computer test, an electric SUV or pickup tows it {FAR} farther on a charge than an ordinary trailer the same size.</p><div class="btns" data-r style="--i:2">{btn("See the campers", "campers.html")}{btn("Work out your savings", "#save", "alt")}</div></div></section>
+s = head("EV travel trailer shaped to go farther | Kammper",
+         f"An aerodynamic EV travel trailer design for families. In our computer test, an electric SUV or pickup tows it {FAR} farther on a charge. Four layouts, free plans.",
+         ld=[{"@type": "WebSite", "name": "Kammper", "url": SET["url"].rstrip("/") + "/", "description": "An aerodynamic EV travel trailer design with free plans", "publisher": MAKER, "copyrightHolder": MAKER}, FQ])
+s += f"""<section class="hero day" data-tone="light" data-day="BASEday/">{day()}<div class="say"><h1 data-r>The camper that goes farther</h1><p class="lead" data-r style="--i:1">An EV travel trailer for families, shaped for the wind. In our computer test, an electric SUV or pickup tows it {FAR} farther on a charge than an ordinary trailer the same size.</p><div class="btns" data-r style="--i:2">{btn("See the campers", "campers.html")}{btn("Work out your savings", "#save", "alt")}</div></div></section>
 <section class="sec wrap" id="save"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>See what the shape saves you</h2><p class="lead half-r" data-r style="--i:1">Same size and weight as an ordinary trailer. Only the shape is different. Pick what you drive.</p></div>{SA.tool()}<p class="small muted" style="margin-top:1.2rem">Estimates at 65 mph on flat road. <a class="txt" href="savings.html">How we worked it out, and every vehicle side by side</a></p></section>
 <section class="sec wrap"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>What the shape gives you</h2><p class="lead half-r" data-r style="--i:1">Kammper against an ordinary trailer of the same size and weight. All of it comes from our computer wind test, on flat road.</p></div>{SA.advantage()}</section>
 <section class="dark"><div class="wrap sec"><div class="grid" style="align-items:center"><div class="col-l" data-r><h2>Torque is easy. Air is the hard part.</h2><p class="lead" style="margin-top:1.4rem">An electric truck barely feels a trailer pulling away from a light. The long, steady stretch is what drains it.</p><p style="margin-top:1.2rem">At highway speed about {100 * EV0["air"] / EV0["hp"]:.0f}% of the work is pushing air. A boxy trailer makes that worse every mile, so the shape matters most on the longest days.</p></div><div class="col-r" data-r style="--i:1">{SA.curve()}</div></div></div><div class="clip" data-r>{pic("tow-pickup", "Electric pickup towing the Kammper aerodynamic travel trailer on a country road")}</div></section>
@@ -311,7 +319,7 @@ CH = [("A nose that leans back", "Air climbs over it instead of hitting a wall. 
       ("Eight inches slimmer", "7 ft 4 in wide instead of 8 ft. You see past it, and it pushes less air.")]
 s += f"""<section class="sec" style="padding-top:0"><div class="clip" data-r>{pic("tow-parkway", "Aerodynamic travel trailer behind an electric SUV on a mountain road in the fall")}</div><div class="wrap" style="padding-top:calc(var(--sec)*.5)"><h2 data-r style="margin-bottom:2.6rem">Six simple changes any builder could make</h2><div class="points">{"".join(f'<div data-r style="--i:{i % 3}"><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(CH))}</div><div class="btns" style="margin-top:2.6rem">{btn("See the wind test", "wind.html", "dark")}</div></div></section>
 <section class="wrap" style="padding-bottom:var(--sec)"><h2 data-r style="margin-bottom:2rem">Small outside, easy to live in</h2><div class="gal"><figure class="g12" data-r>{pic("U-in-back", "Inside the U sofa travel trailer, looking back to the sofa and queen bed")}<figcaption>U sofa, with the queen bed slid out behind it</figcaption></figure><figure class="g7" data-r>{pic("L-in-table", "L sofa and table with round corners inside the camper")}<figcaption>Round table corners, and nobody gets trapped</figcaption></figure><figure class="g5" data-r style="--i:1">{pic("R-in-bikes", "Camper bunks folded up with bikes inside")}<figcaption>Bunks fold up and the bikes roll in through their own door</figcaption></figure></div></section>
-<section class="dark"><div class="wrap sec"><div class="grid duo"><a class="half-l" href="savings.html#charge" data-r>{pic("U-charge", "Electric pickup charging from the camper at a campsite", sizes="(max-width:960px) 100vw, 50vw")}<h2>Wake up with more range</h2><p class="lead">On a 50 amp campsite, the camper charges the car while you sleep.</p></a><a class="half-r" href="models/{INFO["U"]["slug"]}.html#suspension" data-r style="--i:1">{pic("tow-trail", "Electric pickup towing the Kammper travel trailer with off-road air suspension", sizes="(max-width:960px) 100vw, 50vw")}<h2>Take the dirt road</h2><p class="lead">Add air suspension that rises 3 in for trails and levels itself at camp.</p></a></div></div></section>
+<section class="dark"><div class="wrap sec"><div class="grid duo"><a class="half-l" href="savings.html#charge" data-r>{pic("U-charge", "EV travel trailer plugged in to campground power, charging an electric pickup", sizes="(max-width:960px) 100vw, 50vw")}<h2>Wake up with more range</h2><p class="lead">Plug the camper in to a 50 amp campsite. It charges the car while you sleep.</p></a><a class="half-r" href="models/{INFO["U"]["slug"]}.html#suspension" data-r style="--i:1">{pic("tow-trail", "Electric pickup towing the Kammper travel trailer with off-road air suspension", sizes="(max-width:960px) 100vw, 50vw")}<h2>Take the dirt road</h2><p class="lead">Add air suspension that rises 3 in for trails and levels itself at camp.</p></a></div></div></section>
 <section class="offer"><div class="wrap sec grid"><div class="col-l" data-r><h2>Build one yourself, free</h2><p class="lead" style="margin-top:1.4rem">Every drawing, 3D file and test is here for people building their own camper.</p><div class="btns" style="margin-top:2rem">{btn("Get the plans", "plans.html")}</div></div><div class="col-r" data-r style="--i:1"><h2>Build campers for a living?</h2><p class="lead" style="margin-top:1.4rem">Companies need written permission. We would love to see this on the road, so talk to us about licensing or buying the design.</p><div class="btns" style="margin-top:2rem">{btn("Talk to us", "contact.html", "dark")}</div></div></div></section>
 <section class="sec wrap"><h2 data-r style="margin-bottom:1.6rem">Good questions</h2>{faq}</section>
 """
@@ -328,7 +336,7 @@ def graphics():
 
 
 # ------------------------------------------------------------------ all campers
-s = head("Four aerodynamic travel trailer floor plans | Kammper", "Compare four small family travel trailers with bunks: a fixed queen bed or a slide-out bed, with a U sofa, L sofa or long sofa. Free plans for each.", True, "campers.html", "U-lakepines",
+s = head("EV travel trailer floor plans: four family layouts | Kammper", "Compare four aerodynamic EV travel trailers with bunks: a fixed queen bed or a slide-out bed, with a U sofa, L sofa or long sofa. Free plans for each.", True, "campers.html", "U-lakepines",
          [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"Kammper {PL[k]['name']}"} for i, k in enumerate("RULS")]}])
 s += f"""<section class="wrap" style="padding-block:clamp(2rem,6vw,5rem) calc(var(--sec)*.4)"><div class="grid"><h1 class="half-l" data-r>Pick your Kammper</h1><div class="half-r" data-r style="--i:1"><p class="lead">All four share the same shape, width, kitchen and bunks. The big choice is a bed that is always made, or one that slides out to make room.</p><div class="seg jump" style="margin-top:1.4rem">{"".join(f'<a href="#{INFO[k]["slug"]}">{PL[k]["name"]}</a>' for k in "RULS")}</div></div></div></section>"""
 for i, k in enumerate("RULS"):
@@ -347,7 +355,7 @@ tiles, gal4 = SA.states()
 G_ = SA.GAS
 hi, low = max(G_["states"], key=G_["states"].get), min(G_["states"], key=G_["states"].get)
 CUTS = [("Lighter cabinets and trim", 190), ("Lighter slide-out box", 120), ("Smaller battery, inverter and solar", 120), ("Lighter bunks and sofas", 105), ("Plain fiberglass roof, no spray-on liner", 60)]
-s = head("Travel trailer towing cost: electric and gas savings | Kammper", f"See how far an electric SUV or pickup can tow, and what an aerodynamic travel trailer saves in charging or gas. Compare {len(SA.VE)} tow vehicles and every state's gas price.", True, "savings.html", "tow-pickup", [FQ])
+s = head("EV towing range and cost with a travel trailer | Kammper", f"See how far an electric SUV or pickup can tow, and what an aerodynamic travel trailer saves in charging or gas. Compare {len(SA.VE)} tow vehicles and every state's gas price.", True, "savings.html", "tow-pickup")
 s += f"""<section class="wrap" style="padding-block:clamp(2rem,6vw,5rem) calc(var(--sec)*.5)"><div class="grid" style="margin-bottom:2.4rem"><h1 class="half-l" data-r>Farther on every charge</h1><p class="lead half-r" data-r style="--i:1">A big battery is no use if the trailer drains it. Choose electric or gas, pick your vehicle, and compare an ordinary trailer with ours.</p></div>{SA.tool()}</section>
 <section class="dark"><div class="wrap sec"><div class="grid" style="align-items:center"><div class="col-l" data-r><h2>Why electric gains the most</h2><p class="lead" style="margin-top:1.4rem">Electric motors have plenty of torque. Getting a heavy trailer moving is the easy part.</p><p style="margin-top:1.2rem">The hard part is mile after mile at speed. Air drag climbs with the square of your speed, so going from 55 to 75 mph pushes back almost twice as hard. A gas driver pays for that at the pump. An electric driver pays for it by stopping to charge.</p><p>Going downhill or slowing down, an electric vehicle gets some of the energy spent on weight back. The energy spent on air is gone for good.</p></div><div class="col-r" data-r style="--i:1">{SA.curve()}</div></div><h3 data-r style="margin:3rem 0 1.4rem">Where the power goes, in our wind test at 65 mph</h3>{smoke("T", cls="two")}</div></section>
 {SA.charge(pic)}<section class="sec wrap"><div class="grid" style="margin-bottom:2rem"><h2 class="half-l" data-r>Which vehicles can tow it?</h2><p class="lead half-r" data-r style="--i:1">Ready to camp, a slide-out Kammper weighs about {round(SA.FULL, -1):,} lb, with about {round(W["U"]["hitch"], -1)} lb of that on the hitch.</p></div>{SA.table()}<p class="small muted" style="margin-top:1rem;max-width:80ch">Limits come from published specs and change with trim, wheels and options. People and bags count too, so read the sticker in your door and on your hitch. Range is a full battery run to empty. Every vehicle uses the same wind test, which had one SUV in front.</p><p class="small muted" style="margin-top:.6rem;max-width:80ch">The pickup in our pictures is our own 3D drawing, shaped after the Chevrolet Silverado EV. Vehicle names belong to their makers. Kammper has no connection to Chevrolet or any other vehicle maker.</p><div class="next" data-r><h3>{SA.V["coming"]["name"]}</h3><p>{SA.V["coming"]["text"]} We will add it here when real numbers are out.</p></div></section>
@@ -363,7 +371,7 @@ for k in "RULS":
     g = f["shots"]
     name = p["name"]
     s = head(f"{name} travel trailer, {ft(p['length'])}, {f['sl'].lower()} | Kammper", f"{f['tag']}. {f['txt']} See the photos, 3D model and free plans.", path=f"models/{f['slug']}.html", img=TOP[k][0] + "-wide",
-             ld=[{"@type": "CreativeWork", "name": f"Kammper {name} travel trailer design", "description": f["txt"], "creator": {"@type": "Organization", "name": "Hennes Media"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}])
+             ld=[{"@type": "CreativeWork", "name": f"Kammper {name} travel trailer design", "description": f["txt"], "creator": MAKER, "copyrightHolder": MAKER, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}])
     s += f'''<section class="hero" data-tone="{TOP[k][1]}"><div class="pics">{top(k)}</div><div class="say"><h1 data-r>{name}</h1><p class="lead" data-r style="--i:1">A Kammper travel trailer, {ft(p["length"])} long. {f["sl"]}.</p><div class="btns" data-r style="--i:2">{btn("Look inside", "#inside")}{btn("Get the plans", "#files", "alt")}</div></div></section>
 <section class="sec wrap"><div class="grid" style="padding-bottom:calc(var(--sec)*.4)"><div class="col-l" data-r><h2>{f["tag"]}</h2><p class="lead" style="margin-top:1.4rem">{f["txt"]}</p></div><div class="col-r" data-r style="--i:1">{spec(k)}<ul style="margin-top:1.8rem;display:grid;gap:.6rem">{"".join(f"<li>{x}</li>" for x in f["d"])}</ul></div></div></section>
 '''
@@ -444,4 +452,6 @@ for p in ME.glob("*-pano?.jpg"):
     q = D / "img" / p.name
     if not q.exists() or q.stat().st_mtime < p.stat().st_mtime:
         Image.open(p).resize((4096, 2048), Image.LANCZOS).save(q, quality=84)
+from PIL import ImageDraw
+ic = Image.new("RGB", (720, 720), "#f7f9fa"); ImageDraw.Draw(ic).polygon([(20 * x + 40, 20 * y - 10 + 45) for x, y in ((2, 22), (2, 13), (10, 8), (23, 8), (29, 16), (29, 22))], fill="#b5480f"); ic.resize((180, 180), Image.LANCZOS).save(D / "icon.png")
 print("built", "WITH PLACEHOLDER WIND NUMBERS, do not publish" if DRAFT else "with real wind numbers")
