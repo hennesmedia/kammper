@@ -9,10 +9,10 @@ def spots(p, slide):
     n = {i["k"]: i for i in p["items"]}
     mid = lambda q: ((q[0][0] + q[0][1]) / 2, (q[1][0] + q[1][1]) / 2)
     at = lambda k: mid((n[k]["x"], n[k]["y"]))
-    o = [("Queen bed", (-11, 48), "60 by 80 in. It rolls out the back at camp and stands on two legs.", "back") if slide else ("Queen bed", at("bed"), "60 by 80 in, always made. Storage and the battery are underneath.", "back"),
+    o = [("Queen bed", (-11, 48), "60 by 80 in. It rolls out the back at camp and stands on two legs.", "back") if slide else ("Queen bed", at("bed"), "60 by 80 in, always made, with storage underneath.", "back"),
          ("Table and seats", at("table"), "Round corners, and a way out on both sides.", "table"),
          ("Kitchen", at("galley"), "Sink with a cover, two burners, and cabinets above and below.", "kitchen"),
-         ("Fridge", at("fridge"), "12 volt, so it runs from the battery and solar.", None),
+         ("Fridge", at("fridge"), "Tall, about 8 cubic feet. It runs on propane, or on campground power.", None),
          ("Wet bath" if "shower" not in n else "Toilet and sink", at("wc"), "Shower, toilet and sink in one sealed room." if "shower" not in n else "A room of its own, across from the shower.", None)]
     if "shower" in n:
         o.append(("Shower", at("shower"), "38 by 24 in, with a roof vent.", None))

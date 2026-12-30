@@ -23,12 +23,15 @@ def paint(src,words,seed,slow,W,HH,mask=None,soft=.35):
         al=Image.open(mask).split()[-1].resize((W,HH),Image.LANCZOS).filter(ImageFilter.MinFilter(ERODE)); m=Image.eval(al,lambda v:round(255*(1-v/255*(1-soft)))).filter(ImageFilter.GaussianBlur(2)); t=H/f"photo/m-{Path(src).stem}.png"; m.convert("RGB").save(t); n2=upload(t)
         g|={"mi":N("LoadImageMask",image=n2,channel="red"),"lm":N("SetLatentNoiseMask",samples=["lat",0],mask=["mi",0]),"dd":N("DifferentialDiffusion",model=["cn",0])}; g["k"]["inputs"]|={"model":["dd",0],"latent_image":["lm",0]}
     return run(g)
-def polish(img,words,seed,W,HH,d,steps=24):
+def polish(img,words,seed,W,HH,d,steps=24,hold=None):
     """A light second pass with Qwen-Image 2512 for real skin, cloth, grass and film grain."""
     tmp=H/"photo/polish-input.png"; img.save(tmp); n=upload(tmp)
     g={"img":N("LoadImage",image=n),"fit":N("ImageScale",image=["img",0],upscale_method="lanczos",width=W,height=HH,crop="center"),"u":N("UNETLoader",unet_name="qwen_image_2512_fp8_e4m3fn.safetensors",weight_dtype="default"),"clip":N("CLIPLoader",clip_name="qwen_2.5_vl_7b_fp8_scaled.safetensors",type="qwen_image",device="default"),"vae":N("VAELoader",vae_name="qwen_image_vae.safetensors"),
        "lat":N("VAEEncode",pixels=["fit",0],vae=["vae",0]),"sh":N("ModelSamplingAuraFlow",model=["u",0],shift=3.1),"p":N("CLIPTextEncode",clip=["clip",0],text="Candid travel photograph, full-frame camera, 35mm lens, natural light, fine film grain, real skin and fabric texture. A white faceted travel trailer with a dark gray lower skirt and a thin orange line. "+words),"n":N("CLIPTextEncode",clip=["clip",0],text="3D render, CGI, video game, plastic skin, oversaturated, smooth, painting, text, logo"),
        "k":N("KSampler",model=["sh",0],positive=["p",0],negative=["n",0],latent_image=["lat",0],seed=seed,steps=steps,cfg=3.5,sampler_name="euler",scheduler="simple",denoise=d),"dec":N("VAEDecode",samples=["k",0],vae=["vae",0]),"save":N("SaveImage",images=["dec",0],filename_prefix="kammper/polish")}
+    if hold is not None:       # gray picture: white stays as painted, gray may change a little, black is free (else this pass draws a second hitch, jack and wires)
+        h_=H/"photo/polish-hold.png"; Image.eval(hold.convert("L"),lambda v:255-v).convert("RGB").save(h_); n2=upload(h_)
+        g|={"mi":N("LoadImageMask",image=n2,channel="red"),"lm":N("SetLatentNoiseMask",samples=["lat",0],mask=["mi",0]),"dd":N("DifferentialDiffusion",model=["sh",0])}; g["k"]["inputs"]|={"model":["dd",0],"latent_image":["lm",0]}
     return run(g)
 def upload(p): return json.loads(subprocess.run(["curl","-sf","-F",f"image=@{p};filename=kam-{os.getpid()}-{Path(p).name}","-F","overwrite=true",API+"/upload/image"],capture_output=True,check=True).stdout)["name"]
 def run(g):

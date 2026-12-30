@@ -4,3 +4,4 @@ media/
 site/dist/
 plans/person-test-*.png
 *.log
+.wrangler/

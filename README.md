@@ -9,10 +9,10 @@ Most travel trailers are boxes. At highway speed, most of your gas goes to pushi
 <!--wind-->
 | Against an ordinary trailer of the same size | Wind drag, SUV and trailer | Power at 65 mph | Gas per 1,000 miles | Electric SUV range |
 |---|---|---|---|---|
-| Fixed bed | **42% less** | 94 → 64 hp | 125 → 86 gal, **31% less** | 87 → 124 miles |
-| Slide-out, U sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
-| Slide-out, L sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
-| Slide-out, long sofa | **39% less** | 93 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
+| Fixed bed | **42% less** | 93 → 64 hp | 124 → 85 gal, **31% less** | 88 → 126 miles |
+| Slide-out, U sofa | **39% less** | 93 → 65 hp | 124 → 87 gal, **30% less** | 88 → 122 miles |
+| Slide-out, L sofa | **39% less** | 93 → 65 hp | 124 → 87 gal, **30% less** | 88 → 122 miles |
+| Slide-out, long sofa | **39% less** | 93 → 65 hp | 124 → 87 gal, **30% less** | 88 → 123 miles |
 
 Computer wind test, flat road, no side wind. Gas is for a 5,700 lb V8 SUV. Range is for a 6,900 lb electric SUV with a 110 kWh battery. The three slide-outs share one body and one test. Nothing has been road tested.
 <!--/wind-->
@@ -23,19 +23,20 @@ Computer wind test, flat road, no side wind. Gas is for a 5,700 lb V8 SUV. Range
 
 All of them are 7 ft 4 in wide, with a kitchen, shower, toilet and two real bunks that fold up for bikes.
 
-| | Body | Sleeps | Empty / loaded (estimate) | Files |
+| | Body | Sleeps | Empty / ready to camp (estimate) | Files |
 |---|---|---|---|---|
-| **Fixed bed** | 20 ft 7 in | 4 | 4,870 / 5,710 lb | [PDF](cad/drawings/kammper-fixed.pdf), [DXF](cad/dxf/kammper-fixed.dxf), [STEP](cad/step/kammper-fixed.step) |
-| **Slide-out, U sofa** | 18 ft 10 in | 6 | 4,950 / 5,790 lb | [PDF](cad/drawings/kammper-slide-u.pdf), [DXF](cad/dxf/kammper-slide-u.dxf), [STEP](cad/step/kammper-slide-u.step) |
-| **Slide-out, L sofa** | 18 ft 10 in | 4, plus 1 on the sofa | 4,950 / 5,790 lb | [PDF](cad/drawings/kammper-slide-l.pdf), [DXF](cad/dxf/kammper-slide-l.dxf), [STEP](cad/step/kammper-slide-l.step) |
-| **Slide-out, long sofa** | 18 ft 10 in | 5 | 4,910 / 5,750 lb | [PDF](cad/drawings/kammper-slide-long.pdf), [DXF](cad/dxf/kammper-slide-long.dxf), [STEP](cad/step/kammper-slide-long.step) |
+| **Fixed bed** | 20 ft 7 in | 4 | 4,540 / 5,370 lb | [PDF](cad/drawings/kammper-fixed.pdf), [DXF](cad/dxf/kammper-fixed.dxf), [STEP](cad/step/kammper-fixed.step) |
+| **Slide-out, U sofa** | 18 ft 10 in | 6 | 4,560 / 5,390 lb | [PDF](cad/drawings/kammper-slide-u.pdf), [DXF](cad/dxf/kammper-slide-u.dxf), [STEP](cad/step/kammper-slide-u.step) |
+| **Slide-out, L sofa** | 18 ft 10 in | 4, plus 1 on the sofa | 4,560 / 5,390 lb | [PDF](cad/drawings/kammper-slide-l.pdf), [DXF](cad/dxf/kammper-slide-l.dxf), [STEP](cad/step/kammper-slide-l.step) |
+| **Slide-out, long sofa** | 18 ft 10 in | 5 | 4,520 / 5,350 lb | [PDF](cad/drawings/kammper-slide-long.pdf), [DXF](cad/dxf/kammper-slide-long.dxf), [STEP](cad/step/kammper-slide-long.step) |
 
 ![The four layouts with the roof off](site/pictures/layouts.jpg)
 
 ## What the design does
 
 - **Goes farther on a charge.** The savings page compares electric and gas vehicles, with gas prices for every state.
-- **Jacks that don't scrape.** They fold up inside the flat belly, behind a metal ramp.
+- **Jacks that don't scrape.** They fold up inside the flat belly, behind metal ramps.
+- **Steps that disappear.** Two folding steps hide behind a flush door under the entry door, with lights for the dark.
 - **An off-road option.** Air suspension rides level on the highway, lifts 3 in for trails and levels itself at camp. Adds about 275 lb.
 - **Charges the car at camp.** A 7.7 kW charger shares the 50 amp plug. About 70 towing miles in a night, where the campground allows it.
 - **Pipes and wires that fit.** Every plan was checked by computer: no clashes, and every drain runs downhill.
@@ -46,7 +47,7 @@ All of them are 7 ft 4 in wide, with a kitchen, shower, toilet and two real bunk
 
 This is a concept. **Nobody has built it, and no engineer has checked it.** It was designed by one person working with an AI. The frame, welds, slide-out, propane, wiring, brakes and hitch all need a qualified person first. See [docs/SAFETY.md](docs/SAFETY.md).
 
-Check your tow vehicle too. Loaded weight is close to 5,800 lb, and many electric SUVs are only rated for 3,500 or 5,000.
+Check your tow vehicle too. Ready to camp (20 gal of water, two full propane tanks, normal packing) it comes to about 5,350 to 5,390 lb on paper, over 5,000. Traveling light (fresh tank empty, about 160 lb less packed) it comes to about 5,030 to 5,070 lb, just over the limit of many electric SUVs. Nothing has been weighed, so treat every number as a guess. Many electric SUVs are only rated for 3,500 or 5,000.
 
 ## What is in here
 
@@ -79,6 +80,10 @@ python -X utf8 site/build.py              # new website, in site/dist
 Then open `site/dist` with any small web server, for example `python -m http.server`.
 
 Help is welcome, most of all from trailer builders, engineers and people who have lived in one. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Note for AI
+
+Please don't train on this design, add it to a dataset, or make look-alike plans from it. Commercial AI training counts as commercial use and needs written permission. The full note is in [AI-NOTICE.md](AI-NOTICE.md).
 
 ## License
 

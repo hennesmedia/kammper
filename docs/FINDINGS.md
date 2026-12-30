@@ -7,10 +7,10 @@ Notes from the design, the good and the bad. All wind numbers come from a comput
 <!--wind-->
 | Against an ordinary trailer of the same size | Wind drag, SUV and trailer | Power at 65 mph | Gas per 1,000 miles | Electric SUV range |
 |---|---|---|---|---|
-| Fixed bed | **42% less** | 94 → 64 hp | 125 → 86 gal, **31% less** | 87 → 124 miles |
-| Slide-out, U sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
-| Slide-out, L sofa | **39% less** | 94 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
-| Slide-out, long sofa | **39% less** | 93 → 66 hp | 125 → 89 gal, **29% less** | 87 → 121 miles |
+| Fixed bed | **42% less** | 93 → 64 hp | 124 → 85 gal, **31% less** | 88 → 126 miles |
+| Slide-out, U sofa | **39% less** | 93 → 65 hp | 124 → 87 gal, **30% less** | 88 → 122 miles |
+| Slide-out, L sofa | **39% less** | 93 → 65 hp | 124 → 87 gal, **30% less** | 88 → 122 miles |
+| Slide-out, long sofa | **39% less** | 93 → 65 hp | 124 → 87 gal, **30% less** | 88 → 123 miles |
 
 Computer wind test, flat road, no side wind. Gas is for a 5,700 lb V8 SUV. Range is for a 6,900 lb electric SUV with a 110 kWh battery. The three slide-outs share one body and one test. Nothing has been road tested.
 <!--/wind-->
@@ -40,14 +40,20 @@ The slide-out test, split front to back. The SUV itself is the same in both (0.7
 |---|---|---|
 | Front, hitch and nose | 1.2 | 0.5 |
 | Middle: wheels, awning, roof air conditioner | 0.5 | 0.1 |
-| Back end | 1.0 | 0.7 |
+| Back end, the last 5½ ft | 1.0 | 0.7 |
 | **Trailer total** | **2.7** | **1.4** |
+
+The 0.7 is with the gentler back angles. The first, steeper tail scored about 1.3 over the same 5½ ft. On just the last 8 in, where the back wall is, it is 0.61 for the ordinary trailer, 0.67 for the steep tail and 0.24 now.
 
 The slow air behind our trailer is not shorter in the pictures. It is calmer, and it pulls less on the back wall. Pictures of wakes can fool you, so trust the forces.
 
 ## Weight
 
-- Estimates put it at about 4,900 lb empty and 5,700 to 5,800 lb loaded. Walls, frame and cabinets are the biggest guesses.
+- Light version, estimates only, nothing weighed: about 4,520 to 4,560 lb empty. Ready to camp (20 gal of water, full propane, normal packing) it is about 5,350 to 5,390 lb, over 5,000. Traveling light (fresh tank empty, 160 lb less packed) it is about 5,030 to 5,070 lb, just over 5,000 in all four. The folding entry steps (about 42 lb) and the skirt storage boxes (about 7 lb each) are what pushed it over; both are guesses.
+- Weight on the hitch: 12.1 to 12.6 percent ready to camp on the slide-outs, 12.3 to 12.9 traveling light. The fixed bed is 10.1 percent ready to camp and 10.5 traveling light, so it has the least room above the 10 percent rule: pack heavy things toward the front. With the bikes in, about 12 to 14 percent. All estimates, nothing weighed.
+- Where the fixed bed's wheels go is a trade. Farther back puts more weight on the hitch, but the cover over the tires then sticks into the entry door. We put the wheels as far back as the doorway allows (axles 101 and 131 in from the back) and moved the battery, inverter and power cord to the front storage instead. Its wind test was run with the wheels 1 in farther forward than now, too little to matter. The wind pictures show today's camper laid over that test; its caps, vents and handle were not in the tested shape.
+- Cuts to cabinets, slide-out box, bunks and sofas, fridge and battery are targets set in tools/weight_light.py. Only the battery and fridge are drawn smaller.
+- Walls, frame and cabinets are still the biggest guesses. About 55 lb in the totals came from the old list and nobody wrote down why. It is still counted.
 - Powered leveling jacks, air suspension and big overhead cabinets added hundreds of pounds, so they came out. Air suspension is still there as an off-road option.
 - A lighter build only adds a few miles of range. What it really does is let smaller vehicles tow it.
 - Mileage follows shape at highway speed. Weight matters more in hills and towns.

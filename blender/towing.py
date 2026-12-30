@@ -3,9 +3,10 @@ The camper stands still and the road, plants and wheels move, so the clip loops 
 import bpy,sys,os,math,random
 from pathlib import Path
 from mathutils import Vector
-sys.path.insert(0,str(Path(__file__).resolve().parent)); import kam,car
+sys.path.insert(0,str(Path(__file__).resolve().parent)); import kam,car,truck
 A=sys.argv[sys.argv.index("--")+1:]; ID,SITE,SHOT=A[:3]; Q="quick" in A; FILM=float(A[A.index("film")+1]) if "film" in A else 0; AS=Path(os.environ.get("KAM_ASSETS","S:/kammper-work")); IN=.0254; OUT=kam.H.parent/"media"; random.seed(11)
 S=dict(hills=dict(h="golden_gate_hills",rot=150,ev=1,g="aerial_grass_rock",tint=(.5,.47,.27),plants=("grass_medium_02","shrub_04"),n=1500),desert=dict(h="goegap_road",rot=90,ev=1,g="sandy_gravel_02",tint=(1,.95,.9),plants=("wild_rooibos_bush",),n=500),alps=dict(h="alps_field",rot=330,ev=1,g="aerial_grass_rock",tint=(.42,.5,.26),plants=("grass_medium_02","dandelion_01"),n=1700),dusk=dict(h="qwantani_dusk_2",rot=150,ev=.6,g="gravelly_sand",tint=(1,.95,.9),plants=("wild_rooibos_bush",),n=450,lit=1))[SITE]
+if 'eve' in A: S|=dict(h='qwantani_dusk_2',rot=150,ev=.85,lit=1)      # soft light after sunset, car and marker lights on
 if "lift" in A: os.environ["KAM_OFFROAD"]="1"
 sc=kam.clear(); FPS=24; SPEED=13.0; LOOP=max(FILM,4)*SPEED; G=kam.outside(ID); L=G["L"]; hx=G["hx"]; M=G["M"]
 for q in G["opened"]+G["aco"]+G["sl"]: q.hide_render=True
@@ -17,10 +18,8 @@ P_=lambda m:M[m].node_tree.nodes["Principled BSDF"].inputs
 P_("white")["Base Color"].default_value=(.78,.78,.765,1); P_("white")["Coat Weight"].default_value=.5; P_("white")["Coat Roughness"].default_value=.08; P_("grey")["Specular IOR Level"].default_value=.2; P_("grey")["Roughness"].default_value=.75; P_("grey")["Base Color"].default_value=(.027,.036,.056,1) if SITE=="desert" else (.045,.048,.052,1); P_("grey")["Coat Weight"].default_value=0; P_("glass")["Roughness"].default_value=.02; P_("roof")["Base Color"].default_value=(.7,.7,.69,1)
 P_("red")["Emission Strength"].default_value=2 if S.get("lit") else .4; P_("amb")["Emission Strength"].default_value=2 if S.get("lit") else .5
 b=[o for o in G["new"] if o.name.startswith("Body")][0]; bv=b.modifiers.new("b","BEVEL"); bv.width=.9*IN; bv.segments=4; bv.limit_method="ANGLE"; bv.angle_limit=math.radians(9); bv.harden_normals=True; [setattr(f,"use_smooth",True) for f in b.data.polygons]
-for o in list(G["new"]):       # tongue jack folds up on the road
-    if o.name.startswith("Jack leg"): o.location.z+=10*IN
 KEEP={o.name for o in sc.objects}
-ball=hx; CR=car.build(ball,lights=bool(S.get("lit")))
+ball=hx; HAD_={o.name for o in bpy.data.objects}; CR=(truck if 'truck' in A else car).build(ball,lights=bool(S.get("lit"))); RIG_={o.name for o in bpy.data.objects}-HAD_
 Z=-28*IN; cy=48*IN; w=bpy.data.worlds.new("W"); sc.world=w; w.use_nodes=True; t=w.node_tree; e=t.nodes.new("ShaderNodeTexEnvironment"); e.image=bpy.data.images.load(str(AS/f"hdri/{S['h']}_8k.hdr")); mp=t.nodes.new("ShaderNodeMapping"); co=t.nodes.new("ShaderNodeTexCoord"); mp.inputs["Rotation"].default_value=(0,0,math.radians(next((float(a[4:]) for a in A if a.startswith("rot=")),S["rot"]))); t.links.new(co.outputs["Generated"],mp.inputs[0]); t.links.new(mp.outputs[0],e.inputs[0]); t.links.new(e.outputs[0],t.nodes["Background"].inputs[0]); t.nodes["Background"].inputs[1].default_value=S["ev"]
 MOVE=bpy.data.objects.new("Road moves",None); sc.collection.objects.link(MOVE); X0,X1=-70,90
 def tex(tree,mp_,f,k,cs="Non-Color"):
@@ -64,7 +63,7 @@ def wear(o,kind):       # real road edges: broken asphalt, grit washed off the r
         rut=val("ADD",rng(val("ABSOLUTE",val("SUBTRACT",val("ADD",d,val("MULTIPLY",wob,.25)),.62)),.17,.05),0); dark(val("MULTIPLY",rut,.6),(.55,.52,.5)); dark(rng(noise(1.1),.4,.7,0,.6),(.7,.67,.63))
 if not FILM:
     wear(road,"road"); GT=dict(desert=(1.5,1.12,.86),dusk=(1.1,.95,.85)).get(SITE,(1.25,1.18,1.06))
-    for a,b_ in ((RY0-2.6,RY0+1.1),(RY1-1.1,RY1+2.6)): wear(ground("Shoulder",a,b_,Z+.007,"gravel_ground_01",1.1,GT,1),"grit")
+    for a,b_ in ((RY0-1.0,RY0+1.1),(RY1-1.1,RY1+2.6)): wear(ground("Shoulder",a,b_,Z+.007,"gravel_ground_01",1.1,GT,1),"grit")
 pm=bpy.data.materials.new("Paint line"); pm.use_nodes=True; pm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.75,.74,.7,1); ym=pm.copy(); ym.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.75,.5,.08,1)
 def strip(x0,x1,y,wd,m,par=None):
     bpy.ops.mesh.primitive_plane_add(size=1,location=((x0+x1)/2,y,Z+.004)); o=bpy.context.object; o.scale=(x1-x0,wd,1); o.data.materials.append(m)
@@ -105,6 +104,53 @@ if not FILM:       # loose stones and weeds where cars throw them: thick at the 
         q=bpy.data.objects.new("weed",random.choice(wd).data); sc.collection.objects.link(q); q.location=(X,y,Z-.01); k=random.uniform(.35,1.05)*(.6 if d<.3 else 1); q.scale=(k,k,k*random.uniform(.8,1.2)); q.rotation_euler=(0,0,random.random()*6.28)
 if "grass" in S["plants"][0]: strew(lib("boulder_01"),5,.2,.6,3)
 else: strew(lib("namaqualand_boulder_02"),10,.3,.9,3)
+if not FILM:       # round two (2026-12-29): a wide rough shoulder for the still pictures (uneven lumps, two faint ruts, washed-out gravel, loose rocks, weeds and grass clumps, taller uneven grass in front)
+    import bmesh
+    from mathutils import noise as mn
+    sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(min(max((x-a)/(b-a),0),1)); nv=lambda x,y,k,o=0:mn.noise(Vector((x*k,y*k,o)))
+    XA,XB,DW=-18.0,34.0,13.0
+    def hz(x,y):       # height of the shoulder above Z; d is the distance from the road edge
+        d=RY0-y; w=sm(XA,XA+2.5,x)*sm(XB,XB-2.5,x)*(1-sm(DW-3,DW,d))
+        h=.035*nv(x,y,.8)+.11*nv(x,y,.28,3)*sm(.4,3,d)+.05*nv(x,y,2.6,7)*sm(.2,1.5,d)
+        for c,wd_ in ((1.7,.3),(3.15,.28)): h-=.11*math.exp(-((d-c-.5*nv(x,y,.18,9))/wd_)**2)*(.5+.5*abs(nv(x,y,.35,2)))
+        h-=.05*(1-sm(0,.55,d+.35*nv(x,y,1.5,5)))
+        return Z-.012+h*w+(.0 if w>0 else 0)
+    nx,ny=int((XB-XA)/.09),int((DW+.05)/.07); V=[(XA+(XB-XA)*i/nx,RY0+.05-(DW+.05)*j/ny) for j in range(ny+1) for i in range(nx+1)]
+    me=bpy.data.meshes.new("Shoulder wide"); me.from_pydata([(x,y,hz(x,y)) for x,y in V],[],[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]); me.update(); sh=bpy.data.objects.new("Shoulder wide",me); sc.collection.objects.link(sh); [setattr(f,"use_smooth",True) for f in me.polygons]
+    m=bpy.data.materials.new("Shoulder wide"); m.use_nodes=True; t=m.node_tree; pb=t.nodes["Principled BSDF"]; lk=t.links.new; ge=t.nodes.new("ShaderNodeNewGeometry")
+    def mp_(sc_): n=t.nodes.new("ShaderNodeMapping"); n.vector_type="POINT"; n.inputs["Scale"].default_value=(1/sc_,)*3; lk(ge.outputs["Position"],n.inputs[0]); return n
+    def tx(n,f,k,cs="Non-Color"): i=t.nodes.new("ShaderNodeTexImage"); i.image=bpy.data.images.load(str(next((AS/"tex"/f).glob(k+".*")))); i.image.colorspace_settings.name=cs; lk(n.outputs[0],i.inputs[0]); return i
+    mg,mgr=mp_(.9),mp_(2.6)
+    cg=tx(mg,"gravel_ground_01","diff","sRGB"); cr=tx(mgr,"aerial_grass_rock","diff","sRGB")
+    tg=t.nodes.new("ShaderNodeMix"); tg.data_type="RGBA"; tg.blend_type="MULTIPLY"; tg.inputs["Factor"].default_value=1; tg.inputs["B"].default_value=(1.15,1.08,.98,1); lk(cg.outputs[0],tg.inputs["A"])
+    tr=t.nodes.new("ShaderNodeMix"); tr.data_type="RGBA"; tr.blend_type="MULTIPLY"; tr.inputs["Factor"].default_value=1; tr.inputs["B"].default_value=(.62,.58,.34,1); lk(cr.outputs[0],tr.inputs["A"])
+    sy=t.nodes.new("ShaderNodeSeparateXYZ"); lk(ge.outputs["Position"],sy.inputs[0]); dd=t.nodes.new("ShaderNodeMath"); dd.operation="SUBTRACT"; dd.inputs[0].default_value=RY0; lk(sy.outputs[1],dd.inputs[1])
+    nn=t.nodes.new("ShaderNodeTexNoise"); nn.inputs["Scale"].default_value=.6; nn.inputs["Detail"].default_value=6; lk(ge.outputs["Position"],nn.inputs[0]); sn=t.nodes.new("ShaderNodeMath"); sn.operation="MULTIPLY_ADD"; sn.inputs[1].default_value=3.2; lk(nn.outputs[0],sn.inputs[0]); sn.inputs[2].default_value=-1.2
+    ad=t.nodes.new("ShaderNodeMath"); ad.operation="ADD"; lk(dd.outputs[0],ad.inputs[0]); lk(sn.outputs[0],ad.inputs[1]); rg=t.nodes.new("ShaderNodeMapRange"); rg.inputs[1].default_value=3.0; rg.inputs[2].default_value=10.5; lk(ad.outputs[0],rg.inputs[0])
+    mx=t.nodes.new("ShaderNodeMix"); mx.data_type="RGBA"; lk(rg.outputs[0],mx.inputs["Factor"]); lk(tg.outputs["Result"],mx.inputs["A"]); lk(tr.outputs["Result"],mx.inputs["B"]); lk(mx.outputs["Result"],pb.inputs["Base Color"])
+    lk(tx(mg,"gravel_ground_01","rough").outputs[0],pb.inputs["Roughness"]); bp=t.nodes.new("ShaderNodeBump"); bp.inputs["Distance"].default_value=.06; bp.inputs["Strength"].default_value=1.0; lk(tx(mg,"gravel_ground_01","disp").outputs[0],bp.inputs["Height"]); lk(bp.outputs[0],pb.inputs["Normal"]); me.materials.append(m)
+    def onsh(): return random.choice(((XA+3,XB-3),)) 
+    st2=lib("namaqualand_stones_01"); BIG=lib("rock_moss_set_01")
+    for i in range(3200 if not Q else 700):       # loose rocks, mixed sizes, most of them near the road
+        d=min(abs(random.gauss(.4,2.3)),DW-3); x=random.uniform(XA+3,XB-3); y=RY0-d; r=min(.16,.01+random.expovariate(1/.022)); q=bpy.data.objects.new("rock",random.choice(rs).data); sc.collection.objects.link(q); q.location=(x,y,hz(x,y)+r*.2); q.scale=(r*random.uniform(.8,1.5),r,r*.8); q.rotation_euler=(0,0,random.random()*6.28)
+    for i in range(34):
+        d=random.uniform(.8,9); x=random.uniform(XA+4,XB-4); y=RY0-d; k=random.uniform(.12,.4); o=random.choice(st2); q=bpy.data.objects.new("rock",o.data); sc.collection.objects.link(q); q.location=(x,y,hz(x,y)-.02); q.scale=(k,)*3; q.rotation_euler=(0,0,random.random()*6.28)
+    for i in range(5):
+        d=random.uniform(4,10); x=random.uniform(XA+8,XB-8); y=RY0-d; k=random.uniform(.12,.28); o=random.choice(BIG); q=bpy.data.objects.new("rock",o.data); sc.collection.objects.link(q); q.location=(x,y,hz(x,y)-.04); q.scale=(k,)*3; q.rotation_euler=(0,0,random.random()*6.28)
+    if "dry" not in A and SITE=="alps":       # October: a touch of yellow in the grass
+        for o in wd:
+            for m_ in o.data.materials:
+                pb2=m_.node_tree.nodes.get("Principled BSDF"); c=pb2 and pb2.inputs["Base Color"]
+                if c and c.links and not any(n.type=="HUE_SAT" for n in m_.node_tree.nodes): hs=m_.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Hue"].default_value=.46; hs.inputs["Saturation"].default_value=.8; hs.inputs["Value"].default_value=1.1; m_.node_tree.links.new(c.links[0].from_socket,hs.inputs["Color"]); m_.node_tree.links.new(hs.outputs[0],c)
+    def tuft(x,y,z,k,n,sp): 
+        for _ in range(n): xx,yy=x+random.gauss(0,sp),y+random.gauss(0,sp); q=bpy.data.objects.new("weed",random.choice(wd).data); sc.collection.objects.link(q); q.location=(xx,yy,hz(xx,yy)-.01 if z is None else z); kk=k*random.uniform(.55,1.35); q.scale=(kk,kk,kk*random.uniform(.8,1.4)); q.rotation_euler=(0,0,random.random()*6.28)
+    for i in range(70):        # weeds pushing up from the road edge, singles and small bunches
+        x=random.uniform(XA+3,XB-3); tuft(x,RY0+random.uniform(-.12,.5),None,random.uniform(.25,.6),random.randint(1,4),.08)
+    for i in range(1100 if not Q else 120):     # clumps, uneven: sparse near the road, big and tall in front
+        d=random.uniform(.2,DW-1.5); x=random.uniform(XA+3,XB-3); y=RY0-d
+        if nv(x,y,.45,11)<-.15 and random.random()<.7: continue
+        tuft(x,y,None,random.uniform(.4,.9)*(1+1.1*sm(2.5,9,d)),random.randint(2,5)+int(d*1.2),.12+.04*d)
+    print("shoulder done")
 if FILM:
     N=int(FILM*FPS); sc.frame_start,sc.frame_end=1,N; sc.render.fps=FPS
     def lin(o):
@@ -131,10 +177,14 @@ if FILM:       # slow drift with a small road shake
 kam.gpu(40 if Q else (72 if FILM else 220),*((1200,675) if Q else (1920,1080) if FILM else (2880,1620)))
 if FILM and not Q or "seq" in A:
     d=AS/f"frames/{ID}-{SITE}-tow-{SHOT}"; d.mkdir(parents=True,exist_ok=True); sc.render.filepath=str(d/"f"); sc.render.image_settings.file_format="JPEG"; sc.render.image_settings.quality=95; bpy.ops.render.render(animation=True)
-else: sc.render.filepath=str(OUT/f"{'q-' if Q else ''}{next((a[4:] for a in A if a.startswith("out=")),f"{ID}-{SITE}-tow-{SHOT}")}.png"); bpy.ops.render.render(write_still=True)
+else: sc.render.filepath=str(OUT/f"{'q-' if Q else ''}{next((a[4:] for a in A if a.startswith("out=")),f"{ID}-{SITE}-tow-{SHOT}")}.png"); ('rig' in A) or bpy.ops.render.render(write_still=True)
 if "mask" in A:
     # the camper alone, so the photo step knows which pixels are the design and must stay
     for o in sc.objects:
-        if o.name not in KEEP: o.hide_render=True
-    sc.render.film_transparent=True; sc.cycles.samples=24; sc.cycles.use_denoising=False; f_=Path(sc.render.filepath); sc.render.filepath=str(f_.with_name(f_.stem+"-mask.png")); sc.render.image_settings.color_mode="RGBA"; bpy.ops.render.render(write_still=True)
+        if o.name not in KEEP and not ('rig' in A and o.name in RIG_): o.hide_render=True      # rig: the pickup too
+    sc.render.film_transparent=True; sc.cycles.samples=24; sc.cycles.use_denoising=False; f_=Path(sc.render.filepath); sc.render.filepath=str(f_.with_name(f_.stem+("-rig.png" if "rig" in A else "-mask.png"))); sc.render.image_settings.color_mode="RGBA"; bpy.ops.render.render(write_still=True)
+    if "rig" in A:      # the car alone where you can really see it: the camper cuts its own shape out of it
+        for o in sc.objects:
+            if o.name in KEEP: o.is_holdout=True
+        sc.render.filepath=str(f_.with_name(f_.stem+"-car.png")); bpy.ops.render.render(write_still=True)
 print("DONE tow",ID,SITE,SHOT)

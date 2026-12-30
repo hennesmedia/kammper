@@ -78,7 +78,7 @@ if SHOT=="offroad":
 SETS=dict(offroad=(("frame","axle","tire","jack","fresh","gray","black","gas"),("fresh","hot","gray","black","gas","heat")),under=(("frame","axle","tire","jack","fresh","gray","black","gas"),("fresh","hot","gray","black","gas","heat")),water=(("frame","fresh","gray","black","hot","steel"),("fresh","hot","gray","black","gas")),power=(("elec","frame"),("elec",)),bath=(("bath","black","gray","frame"),("black","gray","fresh","hot")),front=(("gas","ac"),("gas","ac")),solar=((),()),jacks=((),()))
 boxes,pipes=SETS[SHOT]
 for n,v in B.items():
-    if v["g"] in boxes and not(OUTSIDE and n.startswith(("Sealed","Propane"))) and not (SHOT in("water","power","bath") and v["g"]=="tire"): part(n,v["q"])
+    if v["g"] in boxes and not(OUTSIDE and n.startswith(("Sealed","Propane"))) and not (SHOT in("water","power","bath") and v["g"]=="tire") and not(SHOT=="power" and n.startswith("Sealed")): part(n,v["q"])
 for n,v in N.items():
     if SHOT=="water" and any(k in n for k in ("bathroom","shower","toilet","Toilet","Bathroom","Shower","Black","furnace")) or SHOT=="bath" and any(k in n for k in ("kitchen","Kitchen","heater","City","pump")): continue
     if v["g"] in pipes and not OUTSIDE: tube(n,v["p"],v["r"],G2[v["g"]])
@@ -103,14 +103,15 @@ if SHOT in ("under","offroad"):       # seen from below: floor panel overhead
     aim((L+30,-120,-96),(L*.50,50,-10),30); area((L*.5,-160,-140),(L*.5,48,-8),160,420); area((L+80,200,-150),(L*.5,48,-8),160,300,(1,.93,.85)); area((-120,40,-120),(L*.4,48,-8),140,220,(.8,.9,1)); bg.inputs[1].default_value=.8
 elif SHOT=="water": x=(g0+g1)/2; aim((x+22,-6,42),(x+3,82,17),35); area((x-60,0,80),(x,84,14),50,42); area((x+60,10,50),(x,84,10),50,24,(1,.88,.75)); area((x,72,35.5),(x,84,5),30,5,(1,.9,.8))
 elif SHOT=="power":
-    if ID=="R": aim((84,-46,62),(82,84,34),24)
+    if ID=="R": box("Bunk wall",(227.6,229,8,88,0,29),"wood",.1); box("Shelf",(229,243,11,50,3.4,4.3),"wood",.1)      # front storage, skin taken off
+    if ID=="R": aim((318,-40,62),(214,52,24),27); area((290,-30,80),(234,30,10),40,34)
     else: x=(g0+g1)/2; aim((x+12,-14,52),(x+2,84,36),30)
     x=(g0+g1)/2 if ID!="R" else 80; area((x-60,0,90),(x,86,26),50,45); area((x+60,10,50),(x,86,20),50,24,(1,.88,.75))
 elif SHOT=="bath": t=c("Toilet"); aim((t[0]+46,124,30),(t[0]-4,38,-1),30); area((t[0]-60,120,80),(t[0],20,4),60,60); area((t[0]+80,100,40),(t[0],30,-6),50,34,(1,.88,.75)); area((t[0],130,-40),(t[0],45,-10),60,26)
 elif SHOT=="solar":
     so=G["SOL"]; x=sum((a+b_)/2 for a,b_,_,_ in so)/len(so); top=80; aim((L+36,-96,150),(x+18,46,top-4),42)
-elif SHOT=="jacks":      # low at the back corner: one jack folded flush, one wound down
-    J=[i for i,(q,_) in enumerate(G["JK"]) if q[0]<60]; far=max(J,key=lambda i:G["JK"][i][0][2]); near=min(J,key=lambda i:G["JK"][i][0][2]); G["open_jacks"]([near]); aim((6,-22,-25.5),(47,38,-17),26); area((20,-60,-24),(50,40,-14),50,28); area((-30,60,-24),(50,50,-14),40,16)
+elif SHOT=="jacks":      # low at the back corner: the two back jacks down
+    G["open_jacks"]([i for i,(q,_) in enumerate(G["JK"]) if q[0]<60]); aim((-20,-30,-24),(34,42,-18),29); area((20,-60,-24),(50,40,-14),50,28); area((-30,60,-24),(50,50,-14),40,16)
 elif SHOT=="front": aim((L+96,-92,44),(L+10,30,2),44); G["box"]("AC unit",*B["AC outside unit"]["q"],"white",.5)
 if OUTSIDE:
     AS=Path(__import__("os").environ.get("KAM_ASSETS","S:/kammper-work")); t=w.node_tree; e=t.nodes.new("ShaderNodeTexEnvironment"); e.image=bpy.data.images.load(str(AS/"hdri/golden_gate_hills_8k.hdr")); mp=t.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value=(0,0,math.radians(60)); co=t.nodes.new("ShaderNodeTexCoord"); t.links.new(co.outputs["Generated"],mp.inputs[0]); t.links.new(mp.outputs[0],e.inputs[0]); t.links.new(e.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=1

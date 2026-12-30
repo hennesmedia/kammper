@@ -14,11 +14,9 @@ if __name__ == "__main__":
     out = {}
     for p in PL:
         B, N = build(p); B = {k: v for k, v in B.items() if not k.startswith("Axle")}; bad = []; new = parts(p); a1 = p["axles"][1]; moved = {}
-        # what shifts for the off-road version: the gas riser goes ahead of the front arm, and on the fixed bed the front jacks do too
+        # what shifts for the off-road version: the gas riser goes ahead of the front arm
         for k in ("Gas main", "Gas to water heater"):
-            g, r, pts, e = N[k]; N[k] = (g, r, [((a1 + 16.8, y, -16.6 if z == -15 else z) if abs(x - a1 - 12) < .01 and y > 70 else (x, y, z)) for x, y, z in pts], e); moved[k] = N[k]
-        if p["id"] == "R":
-            for k in [k for k in B if k.startswith(("Jack front", "Jack guard, front"))]: g, q = B[k]; B[k] = (g, [q[0] + 3.25, q[1] + 3.25, *q[2:]]); new[k + " (moved)"] = B.pop(k)
+            g, r, pts, e = N[k]; N[k] = (g, r, [((a1 + 16.3, y, -16.6 if z == -15 else z) if abs(x - a1 - 12) < .01 and y > 70 else (x, y, z)) for x, y, z in pts], e); moved[k] = N[k]
         # pump and air tank: first free spot between the rails
         P0 = None
         for x in range(8, int(p["length"]) - 40):

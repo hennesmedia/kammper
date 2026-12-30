@@ -1,4 +1,4 @@
-// Contact form for the website, as a small Cloudflare Worker. NOT DEPLOYED and NOT TESTED LIVE. It needs David's go-ahead first.
+// Contact form for the website, as a small Cloudflare Worker. NOT DEPLOYED and NOT TESTED LIVE. It needs the designer's go-ahead first.
 // Setup: turn on Email Routing for the domain and confirm the inbox there, add a send_email binding named MAIL,
 // then set SITE (the website address), FROM (an address on the domain) and the secret TO (the inbox).
 // The inbox address lives only in that secret, never in this file or on the website.

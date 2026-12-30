@@ -1,62 +1,74 @@
 {
  "R": {
-  "empty": 4870,
-  "loaded": 5711,
-  "hitch": 611,
-  "hitch_pct": 10.7,
-  "hitch_with_bikes": 677,
+  "empty": 4538,
+  "loaded": 5373,
+  "hitch": 545,
+  "hitch_pct": 10.1,
+  "hitch_with_bikes": 611,
   "groups": {
-   "Frame and wheels": 1368,
-   "Body": 1364,
-   "Systems": 868,
-   "Inside": 1270,
-   "Load for a trip": 841
+   "Frame and wheels": 1384,
+   "Body": 1371,
+   "Systems": 847,
+   "Inside": 936,
+   "Load for a trip": 835
   },
-  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+  "loaded_travel": 5046,
+  "hitch_travel": 529,
+  "hitch_travel_pct": 10.5,
+  "note": "Light version. Estimates only, nothing has been weighed. All four layouts use the 8 cu ft tall propane fridge (134 lb; listings run 122 to 150). loaded = ready to camp with 20 gal of water, two full propane tanks and normal packing (over 5,000 lb). loaded_travel = fresh tank empty and 160 lb less packed. hitch_with_bikes adds the same 66 lb as before. The 55 lb carried over from the old totals (reason never written down) is STILL counted in Frame and wheels. Cabinets, slide-out, battery, fridge and roof cuts are targets, not drawn designs. Source: tools/weight_light.py."
  },
  "U": {
-  "empty": 4947,
-  "loaded": 5788,
-  "hitch": 614,
-  "hitch_pct": 10.6,
-  "hitch_with_bikes": 680,
+  "empty": 4557,
+  "loaded": 5392,
+  "hitch": 652,
+  "hitch_pct": 12.1,
+  "hitch_with_bikes": 718,
   "groups": {
-   "Frame and wheels": 1328,
-   "Body": 1271,
-   "Systems": 853,
-   "Inside": 1495,
-   "Load for a trip": 841
+   "Frame and wheels": 1344,
+   "Body": 1289,
+   "Systems": 833,
+   "Inside": 1090,
+   "Load for a trip": 835
   },
-  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+  "loaded_travel": 5065,
+  "hitch_travel": 626,
+  "hitch_travel_pct": 12.4,
+  "note": "Light version. Estimates only, nothing has been weighed. All four layouts use the 8 cu ft tall propane fridge (134 lb; listings run 122 to 150). loaded = ready to camp with 20 gal of water, two full propane tanks and normal packing (over 5,000 lb). loaded_travel = fresh tank empty and 160 lb less packed. hitch_with_bikes adds the same 66 lb as before. The 55 lb carried over from the old totals (reason never written down) is STILL counted in Frame and wheels. Cabinets, slide-out, battery, fridge and roof cuts are targets, not drawn designs. Source: tools/weight_light.py."
  },
  "L": {
-  "empty": 4947,
-  "loaded": 5788,
-  "hitch": 614,
-  "hitch_pct": 10.6,
-  "hitch_with_bikes": 680,
+  "empty": 4557,
+  "loaded": 5392,
+  "hitch": 650,
+  "hitch_pct": 12.1,
+  "hitch_with_bikes": 716,
   "groups": {
-   "Frame and wheels": 1328,
-   "Body": 1271,
-   "Systems": 853,
-   "Inside": 1495,
-   "Load for a trip": 841
+   "Frame and wheels": 1344,
+   "Body": 1289,
+   "Systems": 833,
+   "Inside": 1090,
+   "Load for a trip": 835
   },
-  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+  "loaded_travel": 5065,
+  "hitch_travel": 624,
+  "hitch_travel_pct": 12.3,
+  "note": "Light version. Estimates only, nothing has been weighed. All four layouts use the 8 cu ft tall propane fridge (134 lb; listings run 122 to 150). loaded = ready to camp with 20 gal of water, two full propane tanks and normal packing (over 5,000 lb). loaded_travel = fresh tank empty and 160 lb less packed. hitch_with_bikes adds the same 66 lb as before. The 55 lb carried over from the old totals (reason never written down) is STILL counted in Frame and wheels. Cabinets, slide-out, battery, fridge and roof cuts are targets, not drawn designs. Source: tools/weight_light.py."
  },
  "S": {
-  "empty": 4907,
-  "loaded": 5748,
-  "hitch": 638,
-  "hitch_pct": 11.1,
-  "hitch_with_bikes": 704,
+  "empty": 4517,
+  "loaded": 5352,
+  "hitch": 675,
+  "hitch_pct": 12.6,
+  "hitch_with_bikes": 741,
   "groups": {
-   "Frame and wheels": 1328,
-   "Body": 1271,
-   "Systems": 853,
-   "Inside": 1455,
-   "Load for a trip": 841
+   "Frame and wheels": 1344,
+   "Body": 1289,
+   "Systems": 833,
+   "Inside": 1050,
+   "Load for a trip": 835
   },
-  "note": "Estimates. Honeycomb walls assumed. Not weighed."
+  "loaded_travel": 5025,
+  "hitch_travel": 649,
+  "hitch_travel_pct": 12.9,
+  "note": "Light version. Estimates only, nothing has been weighed. All four layouts use the 8 cu ft tall propane fridge (134 lb; listings run 122 to 150). loaded = ready to camp with 20 gal of water, two full propane tanks and normal packing (over 5,000 lb). loaded_travel = fresh tank empty and 160 lb less packed. hitch_with_bikes adds the same 66 lb as before. The 55 lb carried over from the old totals (reason never written down) is STILL counted in Frame and wheels. Cabinets, slide-out, battery, fridge and roof cuts are targets, not drawn designs. Source: tools/weight_light.py."
  }
 }

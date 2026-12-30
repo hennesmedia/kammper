@@ -152,18 +152,20 @@ prism("Floor",floorpts,-4,0,"floor")
 wz=lambda x:min(CUT,top(x)+2.5)
 UB=next((i for i in P["items"] if i["k"]=="ubench"),None); DN=bool(UB) and MODE=="night" and not ELL      # U sofa; DN = table down, made up as a bed
 BIKES=MODE=="bikes" or (PID=="T" and MODE=="road")      # both bunks folded up, bikes inside
-WIN=[(w[0],w[1],w[2]) for w in P["windows"] if w[4]>40]
+M_=M["doormesh"]=bpy.data.materials.new("Door screen"); M_.use_nodes=True; t_=M_.node_tree; t_.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.02,.02,.022,1); x_=t_.nodes.new("ShaderNodeBsdfTransparent"); m_=t_.nodes.new("ShaderNodeMixShader"); m_.inputs[0].default_value=.24; t_.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0; t_.nodes["Principled BSDF"].inputs["Roughness"].default_value=1      # fine black mesh: you see through it
+t_.links.new(x_.outputs[0],m_.inputs[1]); t_.links.new(t_.nodes["Principled BSDF"].outputs[0],m_.inputs[2]); t_.links.new(m_.outputs[0],t_.nodes["Material Output"].inputs[0])
+WIN=[tuple(w) for w in P["windows"] if w[4]>40]
 def wall(side):
-    s=-1 if side=="curb" else 1; br_=sorted(set(xs+[NF]+[q for w in WIN if w[0]==side for q in w[1:]]+(P["door"]+P.get("cargo",[]) if side=="curb" else [])))
+    s=-1 if side=="curb" else 1; br_=sorted(set(xs+[NF]+[q for w in WIN if w[0]==side for q in w[1:3]]+(P["door"]+P.get("cargo",[]) if side=="curb" else [])))
     for a,b_ in zip(br_,br_[1:]):
         if a>=NF: continue
         mid=(a+b_)/2; q=[(a,48+s*half(a)),(b_,48+s*half(b_)),(b_,48+s*inner(b_)),(a,48+s*inner(a))]
         if side=="curb" and P["door"][0]<mid<P["door"][1]:
-            prism("Door sill",q,-4,.4,"alu"); continue
+            prism("Door sill",q,-4,.05,"alu"); continue
         if side=="curb" and BIKES and P["cargo"][0]<mid<P["cargo"][1]: prism("Cargo sill",q,-4,.4,"alu"); continue
-        win=any(w[0]==side and w[1]<mid<w[2] for w in WIN); h=36 if win else 0
+        win=next((w for w in WIN if w[0]==side and w[1]<mid<w[2] and (FULL or w[3]<wz(mid)-1)),None)      # each window at its real height
         if win:
-            prism("Wall",q,-14,36,"skin_"); g_=[(a,48+s*(half(a)-.8)),(b_,48+s*(half(b_)-.8)),(b_,48+s*(half(b_)-1.5)),(a,48+s*(half(a)-1.5))]; prism("Glass",g_,36,(lambda x:55) if FULL else (lambda x:wz(x)-.5),"glass"); FULL and prism("Wall over window",q,55,wz,"skin_")
+            prism("Wall",q,-14,win[3],"skin_"); g_=[(a,48+s*(half(a)-.8)),(b_,48+s*(half(b_)-.8)),(b_,48+s*(half(b_)-1.5)),(a,48+s*(half(a)-1.5))]; z1_=win[4]; prism("Glass",g_,win[3],(lambda x:min(z1_,wz(x)-.5)),"glass"); (FULL or z1_<wz(mid)-1) and prism("Wall over window",q,z1_,wz,"skin_")
         else:
             prism("Wall",q,-14,lambda x:wz(x)-.3,"skin_"); prism("Wall cut",q,lambda x:wz(x)-.3,wz,"cap")
 wall("curb"); wall("road")
@@ -199,8 +201,22 @@ for s in (-1,1): prism("Tongue",[(L-10,48+s*30),(L-10,48+s*26),(hx-6,48+s*1),(hx
 box("Coupler",hx-9,hx+3,45,51,-13,-6,"dark",1); cyl("Tongue jack",hx-14,48,-14,8,1.4,"dark")
 kW=max(h for _,h in o)/48; PID in "RT" or prism("Front cover",[(x,48+(y-48)*kW) for x,y in [(L+1,10.5),(L+22,13.5),(L+27,32),(L+27,64),(L+22,82.5),(L+1,85.5)]],-10,lambda x:19-(x-L)*.12,"skin_",2.5,seg=4)
 for i in range(0 if PID in "RT" else 7): box("AC vent slot",L+13+i*1.8,L+13.9+i*1.8,54,76-i*1.2,14,18.2,"dark")
-d0,d1=P["door"]; box("Entry door",d0-.5,d0+1.2,48-half(d0)-26,48-half(d0),2,P["door_z"][1] if FULL else 60,"skin_",.3); FULL and prism("Wall over door",[(d0,48-half(d0)),(d1,48-half(d1)),(d1,48-inner(d1)),(d0,48-inner(d0))],P["door_z"][1],wz,"skin_")
-box("Step",d0+2,d1-2,48-half(d0)-11,48-half(d0)-1,-12,-11,"alu",.3); box("Step low",d0+2,d1-2,48-half(d0)-21,48-half(d0)-11,-20,-19,"alu",.3)
+d0,d1=P["door"]; DF=P.get("door_hinge")=="front"; dh=d1 if DF else d0; box("Entry door",*((d1-1.2,d1+.5) if DF else (d0-.5,d0+1.2)),48-half(dh)-26,48-half(dh),2,P["door_z"][1] if FULL else 60,"skin_",.3); FULL and prism("Wall over door",[(d0,48-half(d0)),(d1,48-half(d1)),(d1,48-inner(d1)),(d0,48-inner(d0))],P["door_z"][1],wz,"skin_")
+if PID=="R": box("Seat box end",88.6,90.6,5.5,39.5,0,14,"ply2",.2)      # flat seat box right after the door; the tire cover is behind it, nothing sits in the doorway
+# mud and snowmelt tray inside the door (the designer, 2026-12-29): thin aluminum pan set 3/8 in down into the floor, rim level with the floor, nothing to trip on
+ty0,ty1=48-inner(d0)+.3,30
+c_=box("Tray pocket",d0+.2,d1-.2,ty0,ty1,-.42,1,"dark"); c_.hide_render=True; c_.hide_viewport=True
+for o in [o for o in bpy.data.objects if o.name=="Floor" or o.name.startswith("Floor.")]: q=o.modifiers.new("tray","BOOLEAN"); q.operation="DIFFERENCE"; q.object=c_; q.solver="EXACT"
+box("Mud tray",d0+.2,d1-.2,ty0,ty1,-.42,-.36,"steel")
+for a_ in ((d0+.2,d0+.7,ty0,ty1),(d1-.7,d1-.2,ty0,ty1),(d0+.7,d1-.7,ty0,ty0+.5),(d0+.7,d1-.7,ty1-.5,ty1)): box("Mud tray rim",*a_,-.38,.02,"alu")
+for i_ in range(int((d1-d0-2.4)//1.5)):
+    for j_ in range(int((ty1-ty0-2)//1.5)): ell("Plate bump",(d0+1.9+i_*1.5,ty0+1.6+j_*1.5,-.36),(.55,.13,.05),"steel",Matrix.Rotation(math.radians(45 if (i_+j_)%2 else -45),3,"Z"))
+# screen door (the designer, 2026-12-29): thin aluminum frame with fine mesh in the doorway, inside the main door; both swing out
+SD=[]; sy_=48-half(d0)+.25; sz_=P["door_z"][1]-.4 if FULL else 60
+if FULL:
+    for a_ in ((d0+.2,d0+1.7,.3,sz_),(d1-1.7,d1-.2,.3,sz_),(d0+1.7,d1-1.7,sz_-1.5,sz_),(d0+1.7,d1-1.7,.3,2.2),(d0+1.7,d1-1.7,33,34.6)): SD.append(box("Screen door frame",a_[0],a_[1],sy_,sy_+.8,a_[2],a_[3],"alu",.1))
+    SD.append(box("Screen door mesh",d0+1.6,d1-1.6,sy_+.35,sy_+.4,2.1,sz_-1.4,"doormesh")); SD.append(box("Screen door latch",*((d0+.5,d0+1.5) if DF else (d1-1.5,d1-.5)),sy_+.8,sy_+1.5,28,32,"dark",.2))
+s0_,s1_=(65.8,84.2) if PID=="R" else (149.3,167.7); fy_=48-half(s0_); box("Step",s0_,s1_,fy_-10.2,fy_-1.2,-10.5,-9.5,"alu",.3); box("Step low",s0_,s1_,fy_-19.5,fy_-10.5,-19.75,-18.75,"alu",.3)      # the entry steps, same as steps_geo.py
 # ---- furniture
 def pulls(x0,x1,y,z,n):
     for i in range(n): c=x0+(x1-x0)*(i+.5)/n; box("Pull",c-3,c+3,y-.5,y+.5,z,z+.7,"dark",.15)
@@ -278,9 +294,12 @@ for it in P["items"]:
         box("Tray",cx,cx+11,6,15,34,34.6,"dark",.4)
     elif k=="bench":
         r=it["back"]=="rear"; box("Bench base",x0,x1,y0,y1,0,14,"ply2",.2)
+        if r:      # back board (the designer, 2026-12-29): holds the back cushions up on Velcro strips. The front seat's cushions stick to the bathroom wall
+            box("Seat back board",x0+.1,x0+.7,y0+.1,y1,14,35,"ply",.25); box("Seat back foot",x0+.7,x0+1.5,y0+.4,y1-.3,14,15.4,"ply2",.1)
+            for z_ in (20,30): box("Velcro strip",x0+.7,x0+.76,y0+1,y1-1,z_,z_+1,"dark")
         for i in range(2):
             a=y0+(y1-y0)*i/2; soft("Seat cushion",rect(x0+(4 if r else .2),x1-(.2 if r else 4),a+.3,a+(y1-y0)/2-.3),14,18.5,"cush",1.3,.25)
-            soft("Back cushion",rect(x0+.3 if r else x1-4.6,x0+4.6 if r else x1-.3,a+.3,a+(y1-y0)/2-.3),17,34,"cush",1.3,.2)
+            soft("Back cushion",rect(x0+.75 if r else x1-3.8,x0+5 if r else x1+.6,a+.3,a+(y1-y0)/2-.3),17,34,"cush",1.3,.2)
     elif k=="pass":      # storage across the camper under the inner end of the bed; MODE under = bed lifted away to show it
         box("Storage panel",x1-.8,x1,48-inner(x1)+.2,48+inner(x1)-.2,0,12.3,"ply2",.1)
         if MODE!="road": [box("Bed side panel",x1-.8,x1,a,b_,12.3,HC,"ply2") for a,b_ in ((48-inner(x1)+.2,14.8),(81.2,48+inner(x1)-.2))]
@@ -418,6 +437,40 @@ if MODE=="night":
     elif PID=="T": person(75,29,20,0,66,"lie","red","jeans","hairB",1) if ELL2 else ELL or person(58,53,20,90,49,"lie","red","jeans","hairB",1.05); person(-12.5,34,27,180,73,"lie","navy","jeans",wide=1.12); person(-17,62.5,26.5,180,65,"lie","teal","khaki","hairB",.92,True)
     else: person(-39.5,34,27,180,73,"lie","navy","jeans",wide=1.12); person(-44,62.5,26.5,180,65,"lie","teal","khaki","hairB",.92,True)
 
+# coat hooks by the entry door (the designer, 2026-12-29): on the bathroom wall facing the door, a high row and a low row for kids; fixed bed: on the wall over the seat beside the door
+def hook(x,y,z,dx,dy):
+    def bx(n,o0,o1,w,z0,z1): box(n,min(x+dx*o0-abs(dy)*w,x+dx*o1-abs(dy)*w),max(x+dx*o0+abs(dy)*w,x+dx*o1+abs(dy)*w),min(y+dy*o0-abs(dx)*w,y+dy*o1-abs(dx)*w),max(y+dy*o0+abs(dx)*w,y+dy*o1+abs(dx)*w),z0,z1,"dark",.12)
+    bx("Coat hook plate",0,.2,.55,z-1.6,z+1.4); bx("Coat hook arm",.2,1.9,.25,z-1.2,z-.7); bx("Coat hook tip",1.5,1.9,.25,z-1.2,z+.1); bx("Coat hook top",.2,1.3,.25,z+.7,z+1.1)
+if FULL:
+    if PID=="R":
+        x_=P["door"][1]+1.6; yw_=48-inner(x_+4); box("Coat hook rail",x_,x_+9,yw_,yw_+.7,60.4,63.6,"ply",.15)
+        for k in range(3): hook(x_+1.5+k*3,yw_+.7,62,0,1)
+    else:
+        x_=next(i for i in P["items"] if i["k"]=="wc")["x"][1]
+        for z_,n_ in ((62,5),(43,3)):
+            box("Coat hook rail",x_,x_+.7,14,14+n_*4,z_-1.6,z_+1.6,"ply",.15)
+            for k in range(n_): hook(x_+.7,16+k*4,z_,1,0)
+
+# fire extinguisher beside the entry door, at seat height: the wall corner of the seat (fixed bed) or a pocket in the bathroom wall (slide-outs)
+M["fire"]=mat("Extinguisher red",(.62,.02,.015),.25)
+def extinguisher(cx,cy,z):
+    cyl("Extinguisher",cx,cy,z,z+10.6,1.6,"fire"); ell("Extinguisher top",(cx,cy,z+10.5),(1.6,1.6,1),"fire"); cyl("Extinguisher valve",cx,cy,z+11.2,z+12.6,.55,"steel"); box("Extinguisher handle",cx-1.5,cx+1.2,cy-.35,cy+.35,z+12.4,z+13.5,"dark",.2); box("Extinguisher strap",cx-1.68,cx+1.68,cy-1.68,cy+1.68,z+5.6,z+6.3,"dark",.3)
+if PID=="R":      # lying on its side in a recess in the seat box, facing the doorway, under the seat and clear of the cushions (the designer, 2026-12-29)
+    c_=box("Ext cutter",88,93.2,6.6,22,7.2,11.8,"dark"); c_.hide_render=True; c_.hide_viewport=True
+    for o in [o for o in bpy.data.objects if o.name.startswith(("Seat box end","Bench base"))]: q=o.modifiers.new("pocket","BOOLEAN"); q.operation="DIFFERENCE"; q.object=c_; q.solver="EXACT"
+    box("Ext liner",92.9,93.15,6.7,21.9,7.3,11.7,"dark"); box("Ext liner",88.7,93.1,6.62,6.7,7.3,11.7,"dark"); box("Ext liner",88.7,93.1,21.9,21.98,7.3,11.7,"dark"); box("Ext liner",88.7,93.1,6.7,21.9,7.22,7.3,"dark"); box("Ext liner",88.7,93.1,6.7,21.9,11.7,11.78,"dark")
+    was=set(bpy.data.objects); extinguisher(0,0,0); mv_=Matrix.Translation(Vector((90.9,7.4,9.5))*IN)@Matrix.Rotation(math.radians(-90),4,"X")
+    for o in set(bpy.data.objects)-was: o.matrix_world=mv_@o.matrix_world
+elif PID in "ULST":
+    x_=next(i for i in P["items"] if i["k"]=="wc")["x"][1]; box("Cutter",x_-4.4,x_+1,7.8,12.4,9,25,"dark"); c_=bpy.context.scene.objects[-1]
+    c_=[o for o in bpy.data.objects if o.name.startswith("Cutter")][0]
+    for o in [o for o in bpy.data.objects if o.name.startswith("Bath wall")]: q=o.modifiers.new("pocket","BOOLEAN"); q.operation="DIFFERENCE"; q.object=c_; q.solver="EXACT"
+    bpy.context.view_layer.update(); dg_=bpy.context.evaluated_depsgraph_get()
+    for o in [o for o in bpy.data.objects if o.name.startswith("Bath wall")]: me_=bpy.data.meshes.new_from_object(o.evaluated_get(dg_)); o.modifiers.clear(); o.data=me_
+    bpy.data.objects.remove(c_)
+    for q in ((x_-4.5,x_-4.3,7.7,12.5,8.9,25.1),(x_-4.4,x_-.05,7.6,7.8,8.9,25.1),(x_-4.4,x_-.05,12.4,12.6,8.9,25.1),(x_-4.4,x_-.05,7.7,12.5,8.8,9),(x_-4.4,x_-.05,7.7,12.5,25,25.2)): box("Extinguisher pocket",*q,"grey")
+    extinguisher(x_-2.3,10.1,9.1)
+
 if FULL:
     c_=[a for a,_ in P["top"]]; v=[]
     for x in c_: v+=[(x*IN,(48-half(x)+.1)*IN,top(x)*IN),(x*IN,(48+half(x)-.1)*IN,top(x)*IN)]
@@ -427,6 +480,12 @@ if FULL:
             a,b_=i["x"]; n=3; box("Overhead cabinet",a,b_,78.5,90.4,58.5,75.5,"ply",.15)
             for k in range(n): box("Overhead door",a+(b_-a)*k/n+.2,a+(b_-a)*(k+1)/n-.2,77.6,78.5,58.8,75.3,"ply",.15)
             box("LED strip",a+1,b_-1,80,80.5,58.2,58.5,"led")
+            m0=a+(b_-a)*2/n; box("Microwave",m0+.8,b_-.8,76.9,78.6,60,71.5,"black",.3); box("Microwave window",m0+1.8,b_-5,76.75,76.95,61.2,70.3,"dark",.2); box("Microwave handle",b_-4.4,b_-3.8,76,76.9,61.5,70,"steel",.2)
+            h0=min(a+27.5,b_-19); box("Stove hood",h0,h0+18.25,77.8,90,55.9,58.3,"black",.4); box("Stove hood light",h0+6,h0+12,80,83,55.8,55.95,"led")
+            ws=[(w[1],w[2]) for w in P["windows"] if w[0]=="road"]; cx=next((x for x in range(int(a)+3,int(b_)-8) if all(x+7<w0-2 or x>w1+2 for w0,w1 in ws) and not (h0-9<x<h0+19)),None)
+            if cx: yw_=48+inner(cx)-.05; box("Tank and battery panel",cx,cx+3.4,yw_-.8,yw_,48,54,"porc",.2); box("Panel screen",cx+.5,cx+2.9,yw_-.86,yw_-.78,51,53.3,"dark",.05); box("Thermostat",cx+4.4,cx+7.4,yw_-1,yw_,49.4,52.4,"porc",.3); box("Thermostat screen",cx+5,cx+6.8,yw_-1.06,yw_-.98,50.8,51.9,"dark",.05)
+            box("Propane and CO alarm",a+2,a+7,i["y"][0]+.2,i["y"][0]+1.1,5,8.6,"porc",.25)
+    cyl("Smoke alarm",sum(P["door"])/2,40,76.6,77.6,2.6,"porc")
     for y in (14,82): box("Ceiling LED",62 if PID=="R" else 60,L-62,y-.4,y+.4,77.2,77.5,"led")
     if slide:      # bed box walls with a window each side, and its roof
         u=slide["under"]; zt=slide["top"]; w0,w1=X0+20,min(X0+54,-13)

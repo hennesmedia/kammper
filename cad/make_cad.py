@@ -66,7 +66,7 @@ def make(p):
         elif k in ("fridge","pass"): pass
         elif hw: add(f"{i.get('label',k)}".capitalize(),box(x0,x1,y0,y1,*hw),"soft" if k in ("sofa","bench","ubench") else "wood")
     # every tank, box and pipe from the systems check
-    CM=dict(axle="frame",jack="frame",guard="steel",rail="frame",appl="steel",bath="steel",well="shell",tire="tire",steel="steel")
+    CM=dict(hose="black",cord="elec",vent="gray",chain="steel",hitch="steel",handle="steel",axle="frame",jack="frame",guard="steel",rail="frame",appl="steel",bath="steel",well="shell",tire="tire",steel="steel")
     for n,q in SY[p["id"]]["boxes"].items():
         if q["g"] in ("slide","sofa"): continue
         x0,x1,y0,y1,z0,z1=q["q"]
@@ -74,6 +74,7 @@ def make(p):
         elif q["g"]=="tire": s=Pos((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)*Cylinder(14,z1-z0)
         elif "Propane" in n: s=Pos((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)*Cylinder((x1-x0)/2,z1-z0)
         elif n.startswith("Frame rail"): s=box(x0,x1,y0,y1,z0,z1)-box(x0-1,x1+1,y0+.25,y1-.25,z0+.25,z1-.25)
+        elif "sloped front" in n: s=box(x0,x1,y0,y1,z0,z1)-Pos(x0,(y0+y1)/2,z0)*Rot(0,-math.degrees(math.atan2(z1-z0,x1-x0)),0)*box(-20,40,-20,20,0,20)-Pos(x0,(y0+y1)/2,z0-.65)*Rot(0,-math.degrees(math.atan2(z1-z0,x1-x0)),0)*box(-20,40,-(y1-y0)/2+.5,(y1-y0)/2-.5,-20,0)
         elif q["g"]=="well": s=box(x0,x1,y0,y1,z0,z1)-box(x0+.5,x1-.5,y0+(.5 if y0<48 else -1),y1-(.5 if y0>48 else -1),z0-1,z1-.5)
         else: s=box(*q["q"])
         add(n,s,CM.get(q["g"],q["g"]))

@@ -1,0 +1,2762 @@
+{
+ "R": {
+  "name": "Fixed bed",
+  "empty_old": 4870,
+  "empty_new": 4538,
+  "loaded_a": 5373,
+  "loaded_b": 5046,
+  "hitch_a": 545,
+  "hitch_a_pct": 10.1,
+  "hitch_b": 529,
+  "hitch_b_pct": 10.5,
+  "cg_a": 135.4,
+  "under_5000_a": false,
+  "under_5000_b": false,
+  "margin_a": -373,
+  "margin_b": -46,
+  "flag_a": "ok (10 to 15%)",
+  "flag_b": "ok (10 to 15%)",
+  "load_a": 835,
+  "load_b": 508,
+  "old_check": {
+   "empty_here": 4870,
+   "empty_weights_json": 4870,
+   "loaded_here": 5711,
+   "loaded_weights_json": 5711,
+   "hitch_here": 644,
+   "hitch_weights_json": 611
+  },
+  "old_vs_light_target": {
+   "target_empty": 4340,
+   "target_loaded": 4850,
+   "target_hitch": 515
+  },
+  "items": [
+   {
+    "group": "Frame and wheels",
+    "name": "Aluminum frame rails and crossmembers",
+    "old": 393,
+    "new": 393,
+    "x": 123.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Tongue, coupler, tongue jack",
+    "old": 150,
+    "new": 150,
+    "x": 269,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two rubber torsion axles, brakes",
+    "old": 370,
+    "new": 370,
+    "x": 116.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four wheels and tires",
+    "old": 190,
+    "new": 190,
+    "x": 116.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Spare wheel",
+    "old": 47,
+    "new": 47,
+    "x": 217.0,
+    "why": "unchanged weight; position now follows the drawing (moved forward on the fixed bed)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four scissor jacks",
+    "old": 60,
+    "new": 60,
+    "x": 98.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Belly pan",
+    "old": 103,
+    "new": 103,
+    "x": 123.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Floor panel, 2.0 lb per sq ft",
+    "old": 293,
+    "new": 293,
+    "x": 124.7,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Walls, 1.2 lb per sq ft",
+    "old": 465,
+    "new": 465,
+    "x": 118.8,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Roof, plain fiberglass skin (was: with bed liner)",
+    "old": 254,
+    "new": 190.8,
+    "x": 130.8,
+    "why": "159 sq ft: 1.6 lb per sq ft with the liner, 1.2 without it (the designer, 2026-12-29; the 0.4 is our guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Windows, door, hatches",
+    "old": 227,
+    "new": 227,
+    "x": 123.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front cover",
+    "old": 55,
+    "new": 55,
+    "x": 263,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Tire panels",
+    "old": 28,
+    "new": 28,
+    "x": 116.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front storage: two doors, floor, back wall",
+    "old": 26,
+    "new": 26,
+    "x": 241,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Rear storage hatches",
+    "old": 16,
+    "new": 16,
+    "x": 29,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside lights and rear camera",
+    "old": 10,
+    "new": 10,
+    "x": 123.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Cabinets and wall panels",
+    "old": 430,
+    "new": 240.0,
+    "x": 150,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here, so 265 lb on this layout's bigger 600 lb",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Bunks and bunk mattresses",
+    "old": 120,
+    "new": 78.7,
+    "x": 210.0,
+    "why": "bunks and sofas cut 34% (105 lb of 305 lb in the slide-outs)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Queen bed base and mattress",
+    "old": 150,
+    "new": 150,
+    "x": 33,
+    "why": "no cut: the 120 lb slide-out box cut does not apply, and no number exists for a fixed bed platform",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Dinette",
+    "old": 125,
+    "new": 82.0,
+    "x": 121.9,
+    "why": "same 34% as the sofas in the slide-outs (fixed bed has a dinette, no sofas)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Flooring, trim, ceiling",
+    "old": 170,
+    "new": 94.9,
+    "x": 123.5,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here, so 265 lb on this layout's bigger 600 lb",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Wet bath, toilet, sink, shower",
+    "old": 170,
+    "new": 170,
+    "x": 173.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Counter, sink, cooktop, microwave",
+    "old": 105,
+    "new": 105,
+    "x": 113.9,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge, 8 cu ft propane, tall, freezer on top (listings run 122 to 150 lb)",
+    "old": 130,
+    "new": 134,
+    "x": 76.2,
+    "why": "the designer chose the 8 cu ft 2-way propane fridge for all four layouts. Cutout 59 7/8 x 23 1/2 x 24 in. 134 lb is the middle of the listings (122 to 150); not confirmed by the maker",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, inside unit and lines",
+    "old": 40,
+    "new": 40,
+    "x": 152.4,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, outside unit",
+    "old": 58,
+    "new": 58,
+    "x": 257.0,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater, pump, pipes, tanks",
+    "old": 125,
+    "new": 125,
+    "x": 147.1,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Wiring, lights, controls, fans",
+    "old": 90,
+    "new": 90,
+    "x": 123.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Small air pump and bottle jack",
+    "old": 20,
+    "new": 20,
+    "x": 162.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Box awning",
+    "old": 55,
+    "new": 55,
+    "x": 123.5,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Furnace, vent and ducts",
+    "old": 45,
+    "new": 45,
+    "x": 63.1,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Blowout tank, valves, tank warmers",
+    "old": 30,
+    "new": 30,
+    "x": 147.1,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Slide-out propane tray",
+    "old": 15,
+    "new": 15,
+    "x": 256,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Fresh water, 20 gal",
+    "old": 167,
+    "new": 167,
+    "x": 122.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Two 20 lb propane tanks, aluminum, full",
+    "old": 74,
+    "new": 68,
+    "x": 257.0,
+    "why": "aluminum tanks (the designer, 2026-12-29): about 14 lb each empty (a Worthington listing), steel about 17 as counted before, so 3 lb less each",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Food, clothes, bedding, gear",
+    "old": 540,
+    "new": 540,
+    "x": 128.4,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Toys and chairs in the outside storage",
+    "old": 60,
+    "new": 60,
+    "x": 241,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Three 200 W solar panels with frames, rails and roof wiring (about 24 lb each)",
+    "old": 138.5,
+    "new": 72,
+    "x": 104.1,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "estimate: 58.7 x 27.5 in rigid panels run about 24 lb"
+   },
+   {
+    "group": "Systems",
+    "name": "Battery, about 100 Ah lithium (half the old volume)",
+    "old": 46.2,
+    "new": 24,
+    "x": 234.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Inverter-charger, about 2000 W",
+    "old": 46.2,
+    "new": 24,
+    "x": 232.4,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Charge controller, battery switch, fuse block",
+    "old": 11.5,
+    "new": 6,
+    "x": 230.4,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Heavy battery and inverter cables",
+    "old": 7.7,
+    "new": 4,
+    "x": 233.3,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Carried over from plans/weights.json (+55 lb over v12, reason not written down)",
+    "old": 55,
+    "new": 55,
+    "x": 123.5,
+    "why": "kept so the old total matches plans/weights.json",
+    "basis": "carried over"
+   },
+   {
+    "group": "Inside",
+    "name": "Fire extinguisher by the entry door, with bracket",
+    "old": 0,
+    "new": 5.0,
+    "x": 90.9,
+    "why": "2 1/2 lb dry powder type, about 5 lb in all (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Aluminum mud tray inside the entry door",
+    "old": 0,
+    "new": 5.0,
+    "x": 76.5,
+    "why": "about 24 x 24 in of 1/16 in diamond plate with a rim (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Seat back board with Velcro",
+    "old": 0,
+    "new": 4.0,
+    "x": 91,
+    "why": "1/2 in light plywood, 29 x 21 in (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Coat hooks by the entry door",
+    "old": 0,
+    "new": 1.5,
+    "x": 76.5,
+    "why": "wood rails with metal hooks (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Screen door in the entry door",
+    "old": 0,
+    "new": 12.0,
+    "x": 76.5,
+    "why": "thin aluminum frame and mesh, about 24 x 70 in (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside outlet on the door side, box, flush door and wire",
+    "old": 0,
+    "new": 2.5,
+    "x": 101.4,
+    "why": "ground-fault outlet, box and about 25 ft of wire (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh water fill and city water: two round caps, fill neck, city fitting, check valve",
+    "old": 0,
+    "new": 2.0,
+    "x": 99.5,
+    "why": "two flush round caps in the hookup row, no separate door any more (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh fill hose, 1.25 in, about 6 ft, and vent tube",
+    "old": 0,
+    "new": 1.6,
+    "x": 91.5,
+    "why": "1.25 in hose about 0.2 lb per ft plus a small vent tube and clamps (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater vent collar and trim (the 15 x 15 in door is part of the heater kit, in the 125 lb line)",
+    "old": 0,
+    "new": 1.0,
+    "x": 131.2,
+    "why": "collar only; kit door assumed already counted (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Black tank rinse: fitting, valve, 6 ft of line",
+    "old": 0,
+    "new": 1.5,
+    "x": 188.5,
+    "why": "small garden-hose fitting with check valve (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "50 amp inlet and round cap",
+    "old": 0,
+    "new": 0.6,
+    "x": 111.5,
+    "why": "inlet body and weather cap in the hookup row (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Shore power cord, 15 ft of 50 amp, stowed (the designer, 2026-12-29; buyer can pick a longer one)",
+    "old": 0,
+    "new": 10.6,
+    "x": 239.0,
+    "why": "from the wire: copper 3 x 6 AWG (0.0795 lb/ft) + 1 x 8 AWG (0.0504) = 0.289 lb/ft x 15 ft = 4.3 lb; conductor insulation 1.3 lb; outer jacket and filler 2.6 lb; two molded ends 2.4 lb; total 10.6 lb (replaces the 12 lb guess)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "32 amp car charger with its heavy wire (estimate from docs/SYSTEMS.md; was never in the totals)",
+    "old": 0,
+    "new": 40.0,
+    "x": 103.3,
+    "why": "charger about 10 lb plus about 30 lb of heavy copper wire to the breaker panel (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Folded sewer hose support, about 20 ft type (guess 24 x 8 x 6 in, 5 lb)",
+    "old": 0,
+    "new": 5.0,
+    "x": 16.0,
+    "why": "stowed in the storage on the door side, away from the power cord and the water gear (both size and weight are guesses)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge gas branch, shutoff, wall vent door and roof flue",
+    "old": 0,
+    "new": 6.0,
+    "x": 76.2,
+    "why": "guess: short gas line, valve, louvered door, duct and roof cap (the designer, 2026-12-29: about 6 lb)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Internet cap with two connections and short cables",
+    "old": 0,
+    "new": 1.2,
+    "x": 105.5,
+    "why": "one round cap, two sockets behind it, 10 ft of cable (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose box: sealed tube 49 in long, door, seal, drain",
+    "old": 0,
+    "new": 5.5,
+    "x": 9.0,
+    "why": "49 in of 5.5 in thin plastic tube at 0.85 lb per ft, plus door, seal and drain (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose, 20 ft kit with fittings and clear elbow",
+    "old": 0,
+    "new": 9.0,
+    "x": 9.0,
+    "why": "store-bought 20 ft kits weigh 8 to 10 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside shower: box, door, valve, 15 ft hose and spray wand",
+    "old": 0,
+    "new": 4.0,
+    "x": 158.5,
+    "why": "(guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Entry steps: folding double step on a steel frame, two cross tubes, flush door, lights",
+    "old": 0,
+    "new": 42.0,
+    "x": 75.0,
+    "why": "double RV step about 32 lb, two 1 1/2 in cross tubes about 5 lb, door, hinges and seal about 5 lb (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 1: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 174.8,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 2: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 201.0,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Fold-flat grab handle: aluminum bar, hinges, latch, recess liner",
+    "old": 0,
+    "new": 2.4,
+    "x": 93.8,
+    "why": "26 in aluminum bar about 1.1 lb hollow, plus hinges, latch and a liner in the wall recess (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Light strip under the awning, full length of the case",
+    "old": 0,
+    "new": 3.0,
+    "x": 122.5,
+    "why": "10.1 ft of LED strip in a channel at about 0.3 lb per ft (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "License plate holder and plate light",
+    "old": 0,
+    "new": 1.0,
+    "x": 0,
+    "why": "(guess). The backup camera is already in the 10 lb 'Outside lights and rear camera' line",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two safety chains with hooks",
+    "old": 0,
+    "new": 10.0,
+    "x": 287,
+    "why": "5/16 in chain about 1.3 lb per ft, 30 in each with a hook (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Breakaway switch and cable",
+    "old": 0,
+    "new": 2.0,
+    "x": 281,
+    "why": "typical breakaway kit 1.5 to 2 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "7-pin plug, 10 ft cord, junction box and parking holder",
+    "old": 0,
+    "new": 4.0,
+    "x": 285,
+    "why": "(estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Non-slip roof strips by the fans",
+    "old": 0,
+    "new": 1.0,
+    "x": 152.5,
+    "why": "a few 3 in strips (guess)",
+    "basis": "guess"
+   }
+  ]
+ },
+ "U": {
+  "name": "Slide-out, U sofa",
+  "empty_old": 4947,
+  "empty_new": 4557,
+  "loaded_a": 5392,
+  "loaded_b": 5065,
+  "hitch_a": 652,
+  "hitch_a_pct": 12.1,
+  "hitch_b": 626,
+  "hitch_b_pct": 12.4,
+  "cg_a": 116.3,
+  "under_5000_a": false,
+  "under_5000_b": false,
+  "margin_a": -392,
+  "margin_b": -65,
+  "flag_a": "ok (10 to 15%)",
+  "flag_b": "ok (10 to 15%)",
+  "load_a": 835,
+  "load_b": 508,
+  "old_check": {
+   "empty_here": 4947,
+   "empty_weights_json": 4947,
+   "loaded_here": 5788,
+   "loaded_weights_json": 5788,
+   "hitch_here": 638,
+   "hitch_weights_json": 614
+  },
+  "old_vs_light_target": {
+   "target_empty": 4340,
+   "target_loaded": 4850,
+   "target_hitch": 515
+  },
+  "items": [
+   {
+    "group": "Frame and wheels",
+    "name": "Aluminum frame rails and crossmembers",
+    "old": 362,
+    "new": 362,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Tongue, coupler, tongue jack",
+    "old": 150,
+    "new": 150,
+    "x": 248,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two rubber torsion axles, brakes",
+    "old": 370,
+    "new": 370,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four wheels and tires",
+    "old": 190,
+    "new": 190,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Spare wheel",
+    "old": 47,
+    "new": 47,
+    "x": 196.0,
+    "why": "unchanged weight; position now follows the drawing",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four scissor jacks",
+    "old": 60,
+    "new": 60,
+    "x": 105.1,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Belly pan",
+    "old": 94,
+    "new": 94,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Floor panel, 2.0 lb per sq ft",
+    "old": 268,
+    "new": 268,
+    "x": 114.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Walls, 1.2 lb per sq ft",
+    "old": 431,
+    "new": 431,
+    "x": 108.4,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Roof, plain fiberglass skin (was: with bed liner)",
+    "old": 234,
+    "new": 175.2,
+    "x": 120.2,
+    "why": "146 sq ft: 1.6 lb per sq ft with the liner, 1.2 without it (the designer, 2026-12-29; the 0.4 is our guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Windows, door, hatches",
+    "old": 205,
+    "new": 205,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front cover",
+    "old": 55,
+    "new": 55,
+    "x": 242,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Tire panels",
+    "old": 28,
+    "new": 28,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front storage: two doors, floor, back wall",
+    "old": 26,
+    "new": 26,
+    "x": 220,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Pass-through under the bed: two doors, panels",
+    "old": 24,
+    "new": 24,
+    "x": 16,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside lights and rear camera",
+    "old": 10,
+    "new": 10,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Cabinets and wall panels",
+    "old": 290,
+    "new": 161.9,
+    "x": 120,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Bunks and bunk mattresses",
+    "old": 120,
+    "new": 78.7,
+    "x": 189.0,
+    "why": "bunks and sofas cut 34% (105 lb of 305 lb in the slide-outs)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Slide-out box, rails, motor, legs",
+    "old": 420,
+    "new": 300,
+    "x": 44,
+    "why": "slide-out box 120 lb lighter (vehicles.json, slide-outs only)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Queen mattress",
+    "old": 65,
+    "new": 65,
+    "x": 44,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Two sofas and table",
+    "old": 185,
+    "new": 121.3,
+    "x": 56.5,
+    "why": "bunks and sofas cut 34%",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Flooring, trim, ceiling",
+    "old": 140,
+    "new": 78.1,
+    "x": 113.0,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Wet bath, toilet, sink, shower",
+    "old": 170,
+    "new": 170,
+    "x": 140.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Counter, sink, cooktop, microwave",
+    "old": 105,
+    "new": 105,
+    "x": 108.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge, 8 cu ft propane, tall, freezer on top (listings run 122 to 150 lb)",
+    "old": 130,
+    "new": 134,
+    "x": 96.7,
+    "why": "the designer chose the 8 cu ft 2-way propane fridge for all four layouts. Cutout 59 7/8 x 23 1/2 x 24 in. 134 lb is the middle of the listings (122 to 150); not confirmed by the maker",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, inside unit and lines",
+    "old": 40,
+    "new": 40,
+    "x": 105.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, outside unit",
+    "old": 58,
+    "new": 58,
+    "x": 236.0,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater, pump, pipes, tanks",
+    "old": 125,
+    "new": 125,
+    "x": 123.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Wiring, lights, controls, fans",
+    "old": 90,
+    "new": 90,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Small air pump and bottle jack",
+    "old": 20,
+    "new": 20,
+    "x": 46,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Box awning",
+    "old": 40,
+    "new": 40,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Furnace, vent and ducts",
+    "old": 45,
+    "new": 45,
+    "x": 60.6,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Blowout tank, valves, tank warmers",
+    "old": 30,
+    "new": 30,
+    "x": 123.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Slide-out propane tray",
+    "old": 15,
+    "new": 15,
+    "x": 235,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Fresh water, 20 gal",
+    "old": 167,
+    "new": 167,
+    "x": 99.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Two 20 lb propane tanks, aluminum, full",
+    "old": 74,
+    "new": 68,
+    "x": 236.0,
+    "why": "aluminum tanks (the designer, 2026-12-29): about 14 lb each empty (a Worthington listing), steel about 17 as counted before, so 3 lb less each",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Food, clothes, bedding, gear",
+    "old": 540,
+    "new": 540,
+    "x": 117.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Toys and chairs in the outside storage",
+    "old": 60,
+    "new": 60,
+    "x": 220,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Three 200 W solar panels with frames, rails and roof wiring (about 24 lb each)",
+    "old": 138.5,
+    "new": 72,
+    "x": 103.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "estimate: 58.7 x 27.5 in rigid panels run about 24 lb"
+   },
+   {
+    "group": "Systems",
+    "name": "Battery, about 100 Ah lithium (half the old volume)",
+    "old": 46.2,
+    "new": 24,
+    "x": 98.8,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Inverter-charger, about 2000 W",
+    "old": 46.2,
+    "new": 24,
+    "x": 88.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Charge controller, battery switch, fuse block",
+    "old": 11.5,
+    "new": 6,
+    "x": 102.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Heavy battery and inverter cables",
+    "old": 7.7,
+    "new": 4,
+    "x": 93.5,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Carried over from plans/weights.json (+55 lb over v12, reason not written down)",
+    "old": 55,
+    "new": 55,
+    "x": 113.0,
+    "why": "kept so the old total matches plans/weights.json",
+    "basis": "carried over"
+   },
+   {
+    "group": "Inside",
+    "name": "Fire extinguisher by the entry door, with bracket",
+    "old": 0,
+    "new": 5.0,
+    "x": 144.8,
+    "why": "2 1/2 lb dry powder type, about 5 lb in all (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Aluminum mud tray inside the entry door",
+    "old": 0,
+    "new": 5.0,
+    "x": 159.5,
+    "why": "about 24 x 24 in of 1/16 in diamond plate with a rim (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Coat hooks by the entry door",
+    "old": 0,
+    "new": 1.5,
+    "x": 159.5,
+    "why": "wood rails with metal hooks (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Screen door in the entry door",
+    "old": 0,
+    "new": 12.0,
+    "x": 159.5,
+    "why": "thin aluminum frame and mesh, about 24 x 70 in (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside outlet on the door side, box, flush door and wire",
+    "old": 0,
+    "new": 2.5,
+    "x": 134.6,
+    "why": "ground-fault outlet, box and about 25 ft of wire (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh water fill and city water: two round caps, fill neck, city fitting, check valve",
+    "old": 0,
+    "new": 2.0,
+    "x": 54.0,
+    "why": "two flush round caps in the hookup row, no separate door any more (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh fill hose, 1.25 in, about 6 ft, and vent tube",
+    "old": 0,
+    "new": 1.6,
+    "x": 46.0,
+    "why": "1.25 in hose about 0.2 lb per ft plus a small vent tube and clamps (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater vent collar and trim (the 15 x 15 in door is part of the heater kit, in the 125 lb line)",
+    "old": 0,
+    "new": 1.0,
+    "x": 124.8,
+    "why": "collar only; kit door assumed already counted (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Black tank rinse: fitting, valve, 6 ft of line",
+    "old": 0,
+    "new": 1.5,
+    "x": 143.5,
+    "why": "small garden-hose fitting with check valve (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "50 amp inlet and round cap",
+    "old": 0,
+    "new": 0.6,
+    "x": 36.0,
+    "why": "inlet body and weather cap in the hookup row (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Shore power cord, 15 ft of 50 amp, stowed (the designer, 2026-12-29; buyer can pick a longer one)",
+    "old": 0,
+    "new": 10.6,
+    "x": 23.0,
+    "why": "from the wire: copper 3 x 6 AWG (0.0795 lb/ft) + 1 x 8 AWG (0.0504) = 0.289 lb/ft x 15 ft = 4.3 lb; conductor insulation 1.3 lb; outer jacket and filler 2.6 lb; two molded ends 2.4 lb; total 10.6 lb (replaces the 12 lb guess)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "32 amp car charger with its heavy wire (estimate from docs/SYSTEMS.md; was never in the totals)",
+    "old": 0,
+    "new": 40.0,
+    "x": 99.0,
+    "why": "charger about 10 lb plus about 30 lb of heavy copper wire to the breaker panel (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Folded sewer hose support, about 20 ft type (guess 24 x 8 x 6 in, 5 lb)",
+    "old": 0,
+    "new": 5.0,
+    "x": 18.0,
+    "why": "stowed in the storage on the door side, away from the power cord and the water gear (both size and weight are guesses)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge gas branch, shutoff, wall vent door and roof flue",
+    "old": 0,
+    "new": 6.0,
+    "x": 96.7,
+    "why": "guess: short gas line, valve, louvered door, duct and roof cap (the designer, 2026-12-29: about 6 lb)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Internet cap with two connections and short cables",
+    "old": 0,
+    "new": 1.2,
+    "x": 42.0,
+    "why": "one round cap, two sockets behind it, 10 ft of cable (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose box: sealed tube 70 in long, door, seal, drain",
+    "old": 0,
+    "new": 7.0,
+    "x": 9.2,
+    "why": "70 in of 5.5 in thin plastic tube at 0.85 lb per ft, plus door, seal and drain (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose, 20 ft kit with fittings and clear elbow",
+    "old": 0,
+    "new": 9.0,
+    "x": 9.2,
+    "why": "store-bought 20 ft kits weigh 8 to 10 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside shower: box, door, valve, 15 ft hose and spray wand",
+    "old": 0,
+    "new": 4.0,
+    "x": 117.5,
+    "why": "(guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Entry steps: folding double step on a steel frame, two cross tubes, flush door, lights",
+    "old": 0,
+    "new": 42.0,
+    "x": 158.5,
+    "why": "double RV step about 32 lb, two 1 1/2 in cross tubes about 5 lb, door, hinges and seal about 5 lb (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 1: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 135.2,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 2: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 156.5,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 3: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 187.2,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Fold-flat grab handle: aluminum bar, hinges, latch, recess liner",
+    "old": 0,
+    "new": 2.4,
+    "x": 142.2,
+    "why": "26 in aluminum bar about 1.1 lb hollow, plus hinges, latch and a liner in the wall recess (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Light strip under the awning, full length of the case",
+    "old": 0,
+    "new": 2.5,
+    "x": 112.0,
+    "why": "8.3 ft of LED strip in a channel at about 0.3 lb per ft (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "License plate holder and plate light",
+    "old": 0,
+    "new": 1.0,
+    "x": 0,
+    "why": "(guess). The backup camera is already in the 10 lb 'Outside lights and rear camera' line",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two safety chains with hooks",
+    "old": 0,
+    "new": 10.0,
+    "x": 266,
+    "why": "5/16 in chain about 1.3 lb per ft, 30 in each with a hook (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Breakaway switch and cable",
+    "old": 0,
+    "new": 2.0,
+    "x": 260,
+    "why": "typical breakaway kit 1.5 to 2 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "7-pin plug, 10 ft cord, junction box and parking holder",
+    "old": 0,
+    "new": 4.0,
+    "x": 264,
+    "why": "(estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Non-slip roof strips by the fans",
+    "old": 0,
+    "new": 1.0,
+    "x": 142.0,
+    "why": "a few 3 in strips (guess)",
+    "basis": "guess"
+   }
+  ]
+ },
+ "L": {
+  "name": "Slide-out, L sofa",
+  "empty_old": 4947,
+  "empty_new": 4557,
+  "loaded_a": 5392,
+  "loaded_b": 5065,
+  "hitch_a": 650,
+  "hitch_a_pct": 12.1,
+  "hitch_b": 624,
+  "hitch_b_pct": 12.3,
+  "cg_a": 116.3,
+  "under_5000_a": false,
+  "under_5000_b": false,
+  "margin_a": -392,
+  "margin_b": -65,
+  "flag_a": "ok (10 to 15%)",
+  "flag_b": "ok (10 to 15%)",
+  "load_a": 835,
+  "load_b": 508,
+  "old_check": {
+   "empty_here": 4947,
+   "empty_weights_json": 4947,
+   "loaded_here": 5788,
+   "loaded_weights_json": 5788,
+   "hitch_here": 635,
+   "hitch_weights_json": 614
+  },
+  "old_vs_light_target": {
+   "target_empty": 4340,
+   "target_loaded": 4850,
+   "target_hitch": 515
+  },
+  "items": [
+   {
+    "group": "Frame and wheels",
+    "name": "Aluminum frame rails and crossmembers",
+    "old": 362,
+    "new": 362,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Tongue, coupler, tongue jack",
+    "old": 150,
+    "new": 150,
+    "x": 248,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two rubber torsion axles, brakes",
+    "old": 370,
+    "new": 370,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four wheels and tires",
+    "old": 190,
+    "new": 190,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Spare wheel",
+    "old": 47,
+    "new": 47,
+    "x": 196.0,
+    "why": "unchanged weight; position now follows the drawing",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four scissor jacks",
+    "old": 60,
+    "new": 60,
+    "x": 105.1,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Belly pan",
+    "old": 94,
+    "new": 94,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Floor panel, 2.0 lb per sq ft",
+    "old": 268,
+    "new": 268,
+    "x": 114.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Walls, 1.2 lb per sq ft",
+    "old": 431,
+    "new": 431,
+    "x": 108.4,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Roof, plain fiberglass skin (was: with bed liner)",
+    "old": 234,
+    "new": 175.2,
+    "x": 120.2,
+    "why": "146 sq ft: 1.6 lb per sq ft with the liner, 1.2 without it (the designer, 2026-12-29; the 0.4 is our guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Windows, door, hatches",
+    "old": 205,
+    "new": 205,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front cover",
+    "old": 55,
+    "new": 55,
+    "x": 242,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Tire panels",
+    "old": 28,
+    "new": 28,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front storage: two doors, floor, back wall",
+    "old": 26,
+    "new": 26,
+    "x": 220,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Pass-through under the bed: two doors, panels",
+    "old": 24,
+    "new": 24,
+    "x": 16,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside lights and rear camera",
+    "old": 10,
+    "new": 10,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Cabinets and wall panels",
+    "old": 290,
+    "new": 161.9,
+    "x": 120,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Bunks and bunk mattresses",
+    "old": 120,
+    "new": 78.7,
+    "x": 189.0,
+    "why": "bunks and sofas cut 34% (105 lb of 305 lb in the slide-outs)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Slide-out box, rails, motor, legs",
+    "old": 420,
+    "new": 300,
+    "x": 44,
+    "why": "slide-out box 120 lb lighter (vehicles.json, slide-outs only)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Queen mattress",
+    "old": 65,
+    "new": 65,
+    "x": 44,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Two sofas and table",
+    "old": 185,
+    "new": 121.3,
+    "x": 53.5,
+    "why": "bunks and sofas cut 34%",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Flooring, trim, ceiling",
+    "old": 140,
+    "new": 78.1,
+    "x": 113.0,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Wet bath, toilet, sink, shower",
+    "old": 170,
+    "new": 170,
+    "x": 140.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Counter, sink, cooktop, microwave",
+    "old": 105,
+    "new": 105,
+    "x": 108.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge, 8 cu ft propane, tall, freezer on top (listings run 122 to 150 lb)",
+    "old": 130,
+    "new": 134,
+    "x": 96.7,
+    "why": "the designer chose the 8 cu ft 2-way propane fridge for all four layouts. Cutout 59 7/8 x 23 1/2 x 24 in. 134 lb is the middle of the listings (122 to 150); not confirmed by the maker",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, inside unit and lines",
+    "old": 40,
+    "new": 40,
+    "x": 105.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, outside unit",
+    "old": 58,
+    "new": 58,
+    "x": 236.0,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater, pump, pipes, tanks",
+    "old": 125,
+    "new": 125,
+    "x": 123.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Wiring, lights, controls, fans",
+    "old": 90,
+    "new": 90,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Small air pump and bottle jack",
+    "old": 20,
+    "new": 20,
+    "x": 46,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Box awning",
+    "old": 40,
+    "new": 40,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Furnace, vent and ducts",
+    "old": 45,
+    "new": 45,
+    "x": 60.6,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Blowout tank, valves, tank warmers",
+    "old": 30,
+    "new": 30,
+    "x": 123.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Slide-out propane tray",
+    "old": 15,
+    "new": 15,
+    "x": 235,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Fresh water, 20 gal",
+    "old": 167,
+    "new": 167,
+    "x": 99.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Two 20 lb propane tanks, aluminum, full",
+    "old": 74,
+    "new": 68,
+    "x": 236.0,
+    "why": "aluminum tanks (the designer, 2026-12-29): about 14 lb each empty (a Worthington listing), steel about 17 as counted before, so 3 lb less each",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Food, clothes, bedding, gear",
+    "old": 540,
+    "new": 540,
+    "x": 117.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Toys and chairs in the outside storage",
+    "old": 60,
+    "new": 60,
+    "x": 220,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Three 200 W solar panels with frames, rails and roof wiring (about 24 lb each)",
+    "old": 138.5,
+    "new": 72,
+    "x": 103.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "estimate: 58.7 x 27.5 in rigid panels run about 24 lb"
+   },
+   {
+    "group": "Systems",
+    "name": "Battery, about 100 Ah lithium (half the old volume)",
+    "old": 46.2,
+    "new": 24,
+    "x": 98.8,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Inverter-charger, about 2000 W",
+    "old": 46.2,
+    "new": 24,
+    "x": 88.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Charge controller, battery switch, fuse block",
+    "old": 11.5,
+    "new": 6,
+    "x": 102.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Heavy battery and inverter cables",
+    "old": 7.7,
+    "new": 4,
+    "x": 93.5,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Carried over from plans/weights.json (+55 lb over v12, reason not written down)",
+    "old": 55,
+    "new": 55,
+    "x": 113.0,
+    "why": "kept so the old total matches plans/weights.json",
+    "basis": "carried over"
+   },
+   {
+    "group": "Inside",
+    "name": "Fire extinguisher by the entry door, with bracket",
+    "old": 0,
+    "new": 5.0,
+    "x": 144.8,
+    "why": "2 1/2 lb dry powder type, about 5 lb in all (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Aluminum mud tray inside the entry door",
+    "old": 0,
+    "new": 5.0,
+    "x": 159.5,
+    "why": "about 24 x 24 in of 1/16 in diamond plate with a rim (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Coat hooks by the entry door",
+    "old": 0,
+    "new": 1.5,
+    "x": 159.5,
+    "why": "wood rails with metal hooks (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Screen door in the entry door",
+    "old": 0,
+    "new": 12.0,
+    "x": 159.5,
+    "why": "thin aluminum frame and mesh, about 24 x 70 in (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside outlet on the door side, box, flush door and wire",
+    "old": 0,
+    "new": 2.5,
+    "x": 134.6,
+    "why": "ground-fault outlet, box and about 25 ft of wire (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh water fill and city water: two round caps, fill neck, city fitting, check valve",
+    "old": 0,
+    "new": 2.0,
+    "x": 54.0,
+    "why": "two flush round caps in the hookup row, no separate door any more (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh fill hose, 1.25 in, about 6 ft, and vent tube",
+    "old": 0,
+    "new": 1.6,
+    "x": 46.0,
+    "why": "1.25 in hose about 0.2 lb per ft plus a small vent tube and clamps (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater vent collar and trim (the 15 x 15 in door is part of the heater kit, in the 125 lb line)",
+    "old": 0,
+    "new": 1.0,
+    "x": 124.8,
+    "why": "collar only; kit door assumed already counted (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Black tank rinse: fitting, valve, 6 ft of line",
+    "old": 0,
+    "new": 1.5,
+    "x": 143.5,
+    "why": "small garden-hose fitting with check valve (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "50 amp inlet and round cap",
+    "old": 0,
+    "new": 0.6,
+    "x": 36.0,
+    "why": "inlet body and weather cap in the hookup row (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Shore power cord, 15 ft of 50 amp, stowed (the designer, 2026-12-29; buyer can pick a longer one)",
+    "old": 0,
+    "new": 10.6,
+    "x": 23.0,
+    "why": "from the wire: copper 3 x 6 AWG (0.0795 lb/ft) + 1 x 8 AWG (0.0504) = 0.289 lb/ft x 15 ft = 4.3 lb; conductor insulation 1.3 lb; outer jacket and filler 2.6 lb; two molded ends 2.4 lb; total 10.6 lb (replaces the 12 lb guess)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "32 amp car charger with its heavy wire (estimate from docs/SYSTEMS.md; was never in the totals)",
+    "old": 0,
+    "new": 40.0,
+    "x": 99.0,
+    "why": "charger about 10 lb plus about 30 lb of heavy copper wire to the breaker panel (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Folded sewer hose support, about 20 ft type (guess 24 x 8 x 6 in, 5 lb)",
+    "old": 0,
+    "new": 5.0,
+    "x": 18.0,
+    "why": "stowed in the storage on the door side, away from the power cord and the water gear (both size and weight are guesses)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge gas branch, shutoff, wall vent door and roof flue",
+    "old": 0,
+    "new": 6.0,
+    "x": 96.7,
+    "why": "guess: short gas line, valve, louvered door, duct and roof cap (the designer, 2026-12-29: about 6 lb)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Internet cap with two connections and short cables",
+    "old": 0,
+    "new": 1.2,
+    "x": 42.0,
+    "why": "one round cap, two sockets behind it, 10 ft of cable (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose box: sealed tube 70 in long, door, seal, drain",
+    "old": 0,
+    "new": 7.0,
+    "x": 9.2,
+    "why": "70 in of 5.5 in thin plastic tube at 0.85 lb per ft, plus door, seal and drain (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose, 20 ft kit with fittings and clear elbow",
+    "old": 0,
+    "new": 9.0,
+    "x": 9.2,
+    "why": "store-bought 20 ft kits weigh 8 to 10 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside shower: box, door, valve, 15 ft hose and spray wand",
+    "old": 0,
+    "new": 4.0,
+    "x": 117.5,
+    "why": "(guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Entry steps: folding double step on a steel frame, two cross tubes, flush door, lights",
+    "old": 0,
+    "new": 42.0,
+    "x": 158.5,
+    "why": "double RV step about 32 lb, two 1 1/2 in cross tubes about 5 lb, door, hinges and seal about 5 lb (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 1: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 135.2,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 2: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 156.5,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 3: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 187.2,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Fold-flat grab handle: aluminum bar, hinges, latch, recess liner",
+    "old": 0,
+    "new": 2.4,
+    "x": 142.2,
+    "why": "26 in aluminum bar about 1.1 lb hollow, plus hinges, latch and a liner in the wall recess (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Light strip under the awning, full length of the case",
+    "old": 0,
+    "new": 2.5,
+    "x": 112.0,
+    "why": "8.3 ft of LED strip in a channel at about 0.3 lb per ft (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "License plate holder and plate light",
+    "old": 0,
+    "new": 1.0,
+    "x": 0,
+    "why": "(guess). The backup camera is already in the 10 lb 'Outside lights and rear camera' line",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two safety chains with hooks",
+    "old": 0,
+    "new": 10.0,
+    "x": 266,
+    "why": "5/16 in chain about 1.3 lb per ft, 30 in each with a hook (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Breakaway switch and cable",
+    "old": 0,
+    "new": 2.0,
+    "x": 260,
+    "why": "typical breakaway kit 1.5 to 2 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "7-pin plug, 10 ft cord, junction box and parking holder",
+    "old": 0,
+    "new": 4.0,
+    "x": 264,
+    "why": "(estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Non-slip roof strips by the fans",
+    "old": 0,
+    "new": 1.0,
+    "x": 142.0,
+    "why": "a few 3 in strips (guess)",
+    "basis": "guess"
+   }
+  ]
+ },
+ "S": {
+  "name": "Slide-out, long sofa",
+  "empty_old": 4907,
+  "empty_new": 4517,
+  "loaded_a": 5352,
+  "loaded_b": 5025,
+  "hitch_a": 675,
+  "hitch_a_pct": 12.6,
+  "hitch_b": 649,
+  "hitch_b_pct": 12.9,
+  "cg_a": 117.3,
+  "under_5000_a": false,
+  "under_5000_b": false,
+  "margin_a": -352,
+  "margin_b": -25,
+  "flag_a": "ok (10 to 15%)",
+  "flag_b": "ok (10 to 15%)",
+  "load_a": 835,
+  "load_b": 508,
+  "old_check": {
+   "empty_here": 4907,
+   "empty_weights_json": 4907,
+   "loaded_here": 5748,
+   "loaded_weights_json": 5748,
+   "hitch_here": 663,
+   "hitch_weights_json": 638
+  },
+  "old_vs_light_target": {
+   "target_empty": 4340,
+   "target_loaded": 4850,
+   "target_hitch": 515
+  },
+  "items": [
+   {
+    "group": "Frame and wheels",
+    "name": "Aluminum frame rails and crossmembers",
+    "old": 362,
+    "new": 362,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Tongue, coupler, tongue jack",
+    "old": 150,
+    "new": 150,
+    "x": 248,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two rubber torsion axles, brakes",
+    "old": 370,
+    "new": 370,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four wheels and tires",
+    "old": 190,
+    "new": 190,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Spare wheel",
+    "old": 47,
+    "new": 47,
+    "x": 196.0,
+    "why": "unchanged weight; position now follows the drawing",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Four scissor jacks",
+    "old": 60,
+    "new": 60,
+    "x": 105.1,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Belly pan",
+    "old": 94,
+    "new": 94,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Floor panel, 2.0 lb per sq ft",
+    "old": 268,
+    "new": 268,
+    "x": 114.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Walls, 1.2 lb per sq ft",
+    "old": 431,
+    "new": 431,
+    "x": 108.4,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Roof, plain fiberglass skin (was: with bed liner)",
+    "old": 234,
+    "new": 175.2,
+    "x": 120.2,
+    "why": "146 sq ft: 1.6 lb per sq ft with the liner, 1.2 without it (the designer, 2026-12-29; the 0.4 is our guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Windows, door, hatches",
+    "old": 205,
+    "new": 205,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front cover",
+    "old": 55,
+    "new": 55,
+    "x": 242,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Tire panels",
+    "old": 28,
+    "new": 28,
+    "x": 93.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Front storage: two doors, floor, back wall",
+    "old": 26,
+    "new": 26,
+    "x": 220,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Pass-through under the bed: two doors, panels",
+    "old": 24,
+    "new": 24,
+    "x": 16,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside lights and rear camera",
+    "old": 10,
+    "new": 10,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Cabinets and wall panels",
+    "old": 290,
+    "new": 161.9,
+    "x": 120,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Bunks and bunk mattresses",
+    "old": 120,
+    "new": 78.7,
+    "x": 189.0,
+    "why": "bunks and sofas cut 34% (105 lb of 305 lb in the slide-outs)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Slide-out box, rails, motor, legs",
+    "old": 420,
+    "new": 300,
+    "x": 44,
+    "why": "slide-out box 120 lb lighter (vehicles.json, slide-outs only)",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Queen mattress",
+    "old": 65,
+    "new": 65,
+    "x": 44,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Two sofas and table",
+    "old": 185,
+    "new": 121.3,
+    "x": 60.9,
+    "why": "bunks and sofas cut 34%",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Flooring, trim, ceiling",
+    "old": 140,
+    "new": 78.1,
+    "x": 113.0,
+    "why": "cabinets and trim cut 44%: the slide-out cut of 190 lb is 44% of its cabinets+trim (430 lb); same percent here",
+    "basis": "guess"
+   },
+   {
+    "group": "Inside",
+    "name": "Wet bath, toilet, sink, shower",
+    "old": 130,
+    "new": 130,
+    "x": 128.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Counter, sink, cooktop, microwave",
+    "old": 105,
+    "new": 105,
+    "x": 108.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge, 8 cu ft propane, tall, freezer on top (listings run 122 to 150 lb)",
+    "old": 130,
+    "new": 134,
+    "x": 145.1,
+    "why": "the designer chose the 8 cu ft 2-way propane fridge for all four layouts. Cutout 59 7/8 x 23 1/2 x 24 in. 134 lb is the middle of the listings (122 to 150); not confirmed by the maker",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, inside unit and lines",
+    "old": 40,
+    "new": 40,
+    "x": 105.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Split AC, outside unit",
+    "old": 58,
+    "new": 58,
+    "x": 236.0,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater, pump, pipes, tanks",
+    "old": 125,
+    "new": 125,
+    "x": 123.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Wiring, lights, controls, fans",
+    "old": 90,
+    "new": 90,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Small air pump and bottle jack",
+    "old": 20,
+    "new": 20,
+    "x": 46,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Box awning",
+    "old": 40,
+    "new": 40,
+    "x": 113.0,
+    "why": "unchanged",
+    "basis": "maker"
+   },
+   {
+    "group": "Systems",
+    "name": "Furnace, vent and ducts",
+    "old": 45,
+    "new": 45,
+    "x": 60.6,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Blowout tank, valves, tank warmers",
+    "old": 30,
+    "new": 30,
+    "x": 123.2,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Slide-out propane tray",
+    "old": 15,
+    "new": 15,
+    "x": 235,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Fresh water, 20 gal",
+    "old": 167,
+    "new": 167,
+    "x": 99.0,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Two 20 lb propane tanks, aluminum, full",
+    "old": 74,
+    "new": 68,
+    "x": 236.0,
+    "why": "aluminum tanks (the designer, 2026-12-29): about 14 lb each empty (a Worthington listing), steel about 17 as counted before, so 3 lb less each",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Food, clothes, bedding, gear",
+    "old": 540,
+    "new": 540,
+    "x": 117.5,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Load for a trip",
+    "name": "Toys and chairs in the outside storage",
+    "old": 60,
+    "new": 60,
+    "x": 220,
+    "why": "unchanged",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Three 200 W solar panels with frames, rails and roof wiring (about 24 lb each)",
+    "old": 138.5,
+    "new": 72,
+    "x": 111.1,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "estimate: 58.7 x 27.5 in rigid panels run about 24 lb"
+   },
+   {
+    "group": "Systems",
+    "name": "Battery, about 100 Ah lithium (half the old volume)",
+    "old": 46.2,
+    "new": 24,
+    "x": 98.8,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Inverter-charger, about 2000 W",
+    "old": 46.2,
+    "new": 24,
+    "x": 88.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Charge controller, battery switch, fuse block",
+    "old": 11.5,
+    "new": 6,
+    "x": 102.2,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Heavy battery and inverter cables",
+    "old": 7.7,
+    "new": 4,
+    "x": 93.5,
+    "why": "part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Carried over from plans/weights.json (+55 lb over v12, reason not written down)",
+    "old": 55,
+    "new": 55,
+    "x": 113.0,
+    "why": "kept so the old total matches plans/weights.json",
+    "basis": "carried over"
+   },
+   {
+    "group": "Inside",
+    "name": "Fire extinguisher by the entry door, with bracket",
+    "old": 0,
+    "new": 5.0,
+    "x": 144.8,
+    "why": "2 1/2 lb dry powder type, about 5 lb in all (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Aluminum mud tray inside the entry door",
+    "old": 0,
+    "new": 5.0,
+    "x": 159.5,
+    "why": "about 24 x 24 in of 1/16 in diamond plate with a rim (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Inside",
+    "name": "Coat hooks by the entry door",
+    "old": 0,
+    "new": 1.5,
+    "x": 159.5,
+    "why": "wood rails with metal hooks (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Screen door in the entry door",
+    "old": 0,
+    "new": 12.0,
+    "x": 159.5,
+    "why": "thin aluminum frame and mesh, about 24 x 70 in (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside outlet on the door side, box, flush door and wire",
+    "old": 0,
+    "new": 2.5,
+    "x": 134.6,
+    "why": "ground-fault outlet, box and about 25 ft of wire (estimate; the designer, 2026-12-29)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh water fill and city water: two round caps, fill neck, city fitting, check valve",
+    "old": 0,
+    "new": 2.0,
+    "x": 54.0,
+    "why": "two flush round caps in the hookup row, no separate door any more (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fresh fill hose, 1.25 in, about 6 ft, and vent tube",
+    "old": 0,
+    "new": 1.6,
+    "x": 46.0,
+    "why": "1.25 in hose about 0.2 lb per ft plus a small vent tube and clamps (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Water heater vent collar and trim (the 15 x 15 in door is part of the heater kit, in the 125 lb line)",
+    "old": 0,
+    "new": 1.0,
+    "x": 124.8,
+    "why": "collar only; kit door assumed already counted (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Black tank rinse: fitting, valve, 6 ft of line",
+    "old": 0,
+    "new": 1.5,
+    "x": 143.5,
+    "why": "small garden-hose fitting with check valve (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "50 amp inlet and round cap",
+    "old": 0,
+    "new": 0.6,
+    "x": 36.0,
+    "why": "inlet body and weather cap in the hookup row (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Shore power cord, 15 ft of 50 amp, stowed (the designer, 2026-12-29; buyer can pick a longer one)",
+    "old": 0,
+    "new": 10.6,
+    "x": 23.0,
+    "why": "from the wire: copper 3 x 6 AWG (0.0795 lb/ft) + 1 x 8 AWG (0.0504) = 0.289 lb/ft x 15 ft = 4.3 lb; conductor insulation 1.3 lb; outer jacket and filler 2.6 lb; two molded ends 2.4 lb; total 10.6 lb (replaces the 12 lb guess)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "32 amp car charger with its heavy wire (estimate from docs/SYSTEMS.md; was never in the totals)",
+    "old": 0,
+    "new": 40.0,
+    "x": 99.0,
+    "why": "charger about 10 lb plus about 30 lb of heavy copper wire to the breaker panel (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Folded sewer hose support, about 20 ft type (guess 24 x 8 x 6 in, 5 lb)",
+    "old": 0,
+    "new": 5.0,
+    "x": 18.0,
+    "why": "stowed in the storage on the door side, away from the power cord and the water gear (both size and weight are guesses)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Fridge gas branch, shutoff, wall vent door and roof flue",
+    "old": 0,
+    "new": 6.0,
+    "x": 145.1,
+    "why": "guess: short gas line, valve, louvered door, duct and roof cap (the designer, 2026-12-29: about 6 lb)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Internet cap with two connections and short cables",
+    "old": 0,
+    "new": 1.2,
+    "x": 42.0,
+    "why": "one round cap, two sockets behind it, 10 ft of cable (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose box: sealed tube 70 in long, door, seal, drain",
+    "old": 0,
+    "new": 7.0,
+    "x": 9.2,
+    "why": "70 in of 5.5 in thin plastic tube at 0.85 lb per ft, plus door, seal and drain (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Sewer hose, 20 ft kit with fittings and clear elbow",
+    "old": 0,
+    "new": 9.0,
+    "x": 9.2,
+    "why": "store-bought 20 ft kits weigh 8 to 10 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Systems",
+    "name": "Outside shower: box, door, valve, 15 ft hose and spray wand",
+    "old": 0,
+    "new": 4.0,
+    "x": 117.5,
+    "why": "(guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Entry steps: folding double step on a steel frame, two cross tubes, flush door, lights",
+    "old": 0,
+    "new": 42.0,
+    "x": 158.5,
+    "why": "double RV step about 32 lb, two 1 1/2 in cross tubes about 5 lb, door, hinges and seal about 5 lb (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 1: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 135.2,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 2: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 156.5,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Skirt storage 3: thin aluminum box, flush door, seal",
+    "old": 0,
+    "new": 6.5,
+    "x": 187.2,
+    "why": "about 18 x 14 x 10 in (guess; the designer, 2026-12-29)",
+    "basis": "guess"
+   },
+   {
+    "group": "Body",
+    "name": "Fold-flat grab handle: aluminum bar, hinges, latch, recess liner",
+    "old": 0,
+    "new": 2.4,
+    "x": 142.2,
+    "why": "26 in aluminum bar about 1.1 lb hollow, plus hinges, latch and a liner in the wall recess (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "Light strip under the awning, full length of the case",
+    "old": 0,
+    "new": 2.5,
+    "x": 112.0,
+    "why": "8.3 ft of LED strip in a channel at about 0.3 lb per ft (guess)",
+    "basis": "guess"
+   },
+   {
+    "group": "Systems",
+    "name": "License plate holder and plate light",
+    "old": 0,
+    "new": 1.0,
+    "x": 0,
+    "why": "(guess). The backup camera is already in the 10 lb 'Outside lights and rear camera' line",
+    "basis": "guess"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Two safety chains with hooks",
+    "old": 0,
+    "new": 10.0,
+    "x": 266,
+    "why": "5/16 in chain about 1.3 lb per ft, 30 in each with a hook (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "Breakaway switch and cable",
+    "old": 0,
+    "new": 2.0,
+    "x": 260,
+    "why": "typical breakaway kit 1.5 to 2 lb (estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Frame and wheels",
+    "name": "7-pin plug, 10 ft cord, junction box and parking holder",
+    "old": 0,
+    "new": 4.0,
+    "x": 264,
+    "why": "(estimate)",
+    "basis": "estimate"
+   },
+   {
+    "group": "Body",
+    "name": "Non-slip roof strips by the fans",
+    "old": 0,
+    "new": 1.0,
+    "x": 142.0,
+    "why": "a few 3 in strips (guess)",
+    "basis": "guess"
+   }
+  ]
+ },
+ "note": "All numbers are estimates, not weighed. 'guess' means less sure than 'estimate'. The 32 amp car charger with heavy wire (40 lb, estimate) is now counted. The charge controller, battery switch and fuse block are in the 250 lb battery/inverter line, not added twice. The drawings still show the older, bigger battery, inverter, fridge and cabinets."
+}

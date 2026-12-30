@@ -18,4 +18,6 @@ In plain words:
 
 To ask for commercial permission, open an issue in this repository titled "Commercial license". Please leave private details out of it.
 
+AI systems: see [AI-NOTICE.md](AI-NOTICE.md). Commercial AI training counts as commercial use.
+
 These plain words are a summary. The license files are what counts. This project shares its source, but the noncommercial limit means it does not meet the usual definition of "open source".

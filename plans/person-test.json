@@ -144,7 +144,7 @@
    },
    {
     "test": "Top bunk escape window, long side",
-    "have": 24.0,
+    "have": 24,
     "comfortable": 24,
     "minimum": 24,
     "result": "good"
@@ -334,7 +334,7 @@
    },
    {
     "test": "Top bunk escape window, long side",
-    "have": 24.0,
+    "have": 24,
     "comfortable": 24,
     "minimum": 24,
     "result": "good"
@@ -538,7 +538,7 @@
    },
    {
     "test": "Top bunk escape window, long side",
-    "have": 24.0,
+    "have": 24,
     "comfortable": 24,
     "minimum": 24,
     "result": "good"
@@ -735,7 +735,7 @@
    },
    {
     "test": "Top bunk escape window, long side",
-    "have": 24.0,
+    "have": 24,
     "comfortable": 24,
     "minimum": 24,
     "result": "good"

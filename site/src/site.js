@@ -39,9 +39,11 @@ document.querySelectorAll('[data-tool]').forEach((t) => {
     $('[data-usd]').textContent = '$' + f(ev ? mi * (a.kwh - b.kwh) * D.kwh : mi * (1 / a.mpg - 1 / b.mpg) * price);
     $('[data-f2]').textContent = ev ? 'Charging stops on a 500 mile day' : 'Miles per gallon';
     $('[data-stops]').textContent = ev ? (a.stops === b.stops ? `${b.stops} either way` : `${b.stops}, not ${a.stops}`) : `${b.mpg.toFixed(1)}, not ${a.mpg.toFixed(1)}`;
-    const room = c.tow - lb;
-    $('[data-fit]').textContent = room < 0 ? `No. Its limit is ${f(c.tow)} lb.${{ full: ' Try the light build.', off: ' Try the standard axles.', light: '' }[w]}`
-      : room < lb * 0.05 ? `Just barely. Its limit is ${f(c.tow)} lb, with no room to pack more.` : `Yes. Its limit is ${c.towtxt.replace(/^(Up|About)/, (w) => w.toLowerCase())}.`;
+    const room = c.tow - lb, about = f(Math.round(lb / 10) * 10), spare = f(Math.floor(room / 100) * 100);
+    $('[data-fit]').textContent = room < -50 ? `No. This camper is about ${about} lb and its limit is ${f(c.tow)} lb.${{ full: ' Try traveling light.', off: ' Try the standard axles.', light: '' }[w]}`
+      : room < 100 ? `Too close. This camper is about ${about} lb, right at its limit.`
+      : /^Up to/.test(c.towtxt) ? `Yes, if yours has the top limit of ${f(c.tow)} lb.`
+      : room < lb * 0.05 ? `Just barely, with only about ${spare} lb to spare.` : `Yes, with about ${spare} lb to spare.`;
   };
   t.querySelectorAll('[data-k]').forEach((q) => q.addEventListener('click', () => {
     t.dataset.kind = q.dataset.k;
@@ -53,8 +55,21 @@ document.querySelectorAll('[data-tool]').forEach((t) => {
   t.addEventListener('input', go); go();
 });
 
+// side graphics
+document.querySelectorAll('[data-pick]').forEach((t) => t.querySelectorAll('[data-g]').forEach((q) => q.addEventListener('click', () => {
+  t.querySelectorAll('[data-g]').forEach((x) => x.setAttribute('aria-pressed', x === q));
+  t.querySelectorAll('[data-art]').forEach((x) => { x.hidden = x.dataset.art !== q.dataset.g; x.querySelector('img').loading = 'eager'; });
+})));
+
 // contact form
 const fm = document.querySelector('form[data-contact]');
+const note = (q) => {
+  const d = Object.fromEntries(new FormData(q));
+  if (!q.dataset.key) return d;
+  const { website, about, ...rest } = d;   // website is the trap field for robots
+  const topic = q.querySelector('#about').selectedOptions[0].textContent;
+  return { access_key: q.dataset.key, subject: `Kammper: ${topic}`, from_name: 'Kammper website', botcheck: website, about: topic, ...rest };
+};
 if (fm) {
   const want = new URLSearchParams(location.search).get('about'), say = fm.querySelector('.form-say'), pick = fm.querySelector('#about');
   if ([...pick.options].some((q) => q.value === want)) pick.value = want;
@@ -63,7 +78,7 @@ if (fm) {
     if (!fm.dataset.contact) { say.textContent = 'This is a preview, so the form does not send yet.'; return; }
     const b = fm.querySelector('button'); b.disabled = true; say.textContent = 'Sending';
     try {
-      const r = await fetch(fm.dataset.contact, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(fm))) });
+      const r = await fetch(fm.dataset.contact, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(note(fm)) });
       if (!r.ok) throw new Error(r.status);
       fm.reset(); say.textContent = 'Thank you. Your note is on its way.';
     } catch { say.textContent = 'That did not go through. Please try again in a minute.'; }
