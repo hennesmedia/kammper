@@ -2,5 +2,6 @@
  "public": true,
  "url": "https://kammper.pages.dev",
  "contact": "",
+ "google_verify": "jz88sUQcx1pYrIB4G-PsWKdW7_eYO5PsEvQNVgUwMAQ",
  "note": "Public since 2026-12-30. public false keeps search engines out again (also put noindex back in the headers file)."
 }

@@ -203,6 +203,7 @@ def head(t, desc, on=False, path="index.html", img="home-wide", ld=()):
         im = Image.open(ME / "final/tow-trail.png").convert("RGB"); k = im.width / 1664
         im.crop([round(v * k) for v in (330, 160, 1206, 620)]).resize((1200, 630), Image.LANCZOS).save(D / "img" / og, quality=88)
     m = '<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="/ai.txt">' if SET["public"] else '<meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="/ai.txt">'
+    if SET.get("google_verify"): m += f'<meta name="google-site-verification" content="{SET["google_verify"]}">'  # keep: Google checks it again now and then
     if url:
         m += f'<link rel="canonical" href="{here}"><meta property="og:url" content="{here}"><meta property="og:image" content="{url}/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Kammper travel trailer"><meta name="twitter:image" content="{url}/img/{og}"><meta name="twitter:card" content="summary_large_image">'
     crumb = [] if path == "index.html" or not url else [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kammper", "item": url + "/"}, {"@type": "ListItem", "position": 2, "name": t.split(" | ")[0], "item": here}]}]
