@@ -35,7 +35,7 @@ M=dict(ply=mat("Birch ply",(.68,.48,.28),.45,noise=(3,45,45),c2=(.55,.36,.19)),
  counter=mat("Counter",(.72,.71,.69),.25,noise=(60,60,60),c2=(.62,.61,.6)), black=mat("Black glass",(.012,.012,.014),.08),
  ring=mat("Cooktop ring",(.25,.25,.26),.3), steel=mat("Stainless",(.62,.63,.65),.28,1,noise=(4,300,4),bump=.05),
  dark=mat("Dark metal",(.04,.04,.042),.4,.8), porc=mat("Porcelain",(.9,.9,.89),.12), wetfl=mat("Shower floor",(.42,.44,.45),.4,noise=(50,50,50),c2=(.35,.37,.38)),
- cap=mat("Wall cut",(.06,.062,.066),.7), skin_=mat("White shell",(.86,.87,.87),.3), glass=mat("Window",(.12,.2,.24),.08),
+ shade=mat("Shade cloth",(.5,.48,.43),.95), cap=mat("Wall cut",(.06,.062,.066),.7), skin_=mat("White shell",(.86,.87,.87),.3), glass=mat("Window",(.12,.2,.24),.08),
  ground=mat("Concrete pad",(.34,.335,.32),.95,noise=(1.6,1.6,1.6),c2=(.27,.265,.255)), alu=mat("Aluminum",(.6,.61,.62),.4,1),
  led=mat("LED",(1,.72,.45),.5,emit=7), plate=mat("Plate",(.85,.84,.8),.25), leaf=mat("Leaf",(.07,.2,.05),.6),
  screen=mat("Laptop",(.3,.31,.33),.4,.6), rug=mat("Rug",(.46,.43,.38),1,noise=(160,160,160),c2=(.36,.33,.29),bump=.8),
@@ -173,7 +173,9 @@ slide=P.get("slide")
 if slide:
     for y0,y1 in ((48-half(0),slide["y"][0]),(slide["y"][1],48+half(0))): box("Rear post",0,WT,y0,y1,-14,HC,"skin_"); box("Rear cut",0,WT,y0,y1,HC,HT,"cap")
     box("Rear wall low",0,WT,slide["y"][0],slide["y"][1],-14,12.4,"skin_")
-else: box("Rear wall",0,WT,48-half(0),48+half(0),-14,HC,"skin_"); box("Rear cut",0,WT,48-half(0),48+half(0),HC,HT,"cap")
+else:
+    r_=P["rear_window"]; h_=HC(0) if callable(HC) else HC; g1=min(r_[3],h_); [box("Rear wall",0,WT,*q,"skin_") for q in ((48-half(0),r_[0],-14,h_),(r_[1],48+half(0),-14,h_),(r_[0],r_[1],-14,r_[2]),(r_[0],r_[1],r_[3],h_)) if q[3]-q[2]>.1]
+    box("Rear glass",.8,1.3,r_[0],r_[1],r_[2],g1,"glass"); box("Rear cut",0,WT,48-half(0),48+half(0),HC,HT,"cap")
 nx=[NF]+[x for x in xs if x>NF]     # nose: the real sloped roof skin over the front storage
 if PID in "RT":      # nose cut open to show the gear: propane and AC, each in its own sealed bay
     NC=22; prism("Nose floor",[(x,48-half(x)+.05) for x in nx]+[(x,48+half(x)-.05) for x in nx[::-1]],-14,.2,"counter")
@@ -260,7 +262,17 @@ for it in P["items"]:
         box("Kitchen base",x0,x1,y0+1,y1,3,34.5,"ply",.2); box("Toe kick",x0,x1,y0+3,y1,0,3,"grey")
         box("Counter",x0-.2,x1+.2,y0,y1,34.5,36,"counter",.25); pulls(x0,x1,y0+.4,30,3)
         thin=y1-y0<20; sx=x0+3.5; sy0=y0+(1.8 if thin else 5)      # sink with glass lid 16.7 x 14.7, lid standing open at the back
-        box("Sink rim",sx,sx+16.7,sy0,sy0+14.7,36,36.2,"steel",1.6); box("Sink bowl",sx+1.65,sx+15.05,sy0+1.6,sy0+10.8,36.15,36.25,"dark",1.4); box("Sink bottom",sx+2.5,sx+14.2,sy0+2.4,sy0+10,36.2,36.3,"steel",1.2); cyl("Drain",sx+8.35,sy0+6.2,36.25,36.4,.8,"dark")
+        sd=7      # a real bowl, 7 in deep, cut into the counter (the designer: it looked shallow)
+        b0,b1,c0,c1=sx+1.5,sx+15.2,sy0+1.5,sy0+11; rim=box("Sink rim",sx,sx+16.7,sy0,sy0+14.7,36,36.2,"steel",1.6); cut_=box("Sink hole",b0,b1,c0,c1,36-sd-.1,40,"steel",1.6); cut_.hide_render=True; cut_.hide_viewport=False
+        bpy.context.view_layer.update()
+        for o in [o for o in bpy.data.objects if o.name.startswith(("Counter","Kitchen base","Sink rim"))]:
+            q_=o.modifiers.new("sink","BOOLEAN"); q_.operation="DIFFERENCE"; q_.object=cut_; q_.solver="EXACT"
+        dg_=None; bpy.context.view_layer.update(); dg_=bpy.context.evaluated_depsgraph_get()
+        for o in [o for o in bpy.data.objects if o.name.startswith(("Counter","Kitchen base","Sink rim"))]: me_=bpy.data.meshes.new_from_object(o.evaluated_get(dg_)); o.modifiers.clear(); o.data=me_
+        bpy.data.objects.remove(cut_)
+        bowl=box("Sink bowl",b0+.02,b1-.02,c0+.02,c1-.02,36-sd,36.18,"steel",1.6); bm=bmesh.new(); bm.from_mesh(bpy.data.meshes.new_from_object(bowl.evaluated_get(bpy.context.evaluated_depsgraph_get())))
+        zt_=max(v.co.z for v in bm.verts); bmesh.ops.delete(bm,geom=[f for f in bm.faces if min(v.co.z for v in f.verts)>zt_-.004],context="FACES"); bowl.modifiers.clear(); bm.to_mesh(bowl.data); bm.free()
+        cyl("Drain",(b0+b1)/2,(c0+c1)/2,36-sd+.02,36-sd+.14,1.6,"ring"); cyl("Drain hole",(b0+b1)/2,(c0+c1)/2,36-sd+.14,36-sd+.2,1.0,"dark")
         cyl("Faucet",sx+8.35,sy0+12.6,36,38.6,.7,"steel"); box("Spout",sx+7.95,sx+8.75,sy0+7,sy0+12.6,38.2,38.9,"steel",.25); box("Sink lid",sx+.4,sx+16.3,sy0+14.6,sy0+15.1,36.5,49,"black",.2)
         if thin:       # Suburban SDN2: 18.25 x 13.5 in top, burners side by side, hole 4 in from the back wall
             cx=x0+27.5; cy=y1-3.1-13.5; box("Cooktop",cx,cx+18.25,cy,cy+13.5,35,36.9,"black",.4)
@@ -401,6 +413,13 @@ for it in P["items"]:
 ac=P["ac"]
 if "head" in ac: a,b_=ac["head"]; box("Split AC inside unit",a,b_,48-inner(a),48-inner(a)+7.5,*((ac["z"][0],ac["z"][1]) if FULL else (46,58)),"porc",1.4,seg=5); box("AC louver",a+1.5,b_-1.5,48-inner(a)+7.2,48-inner(a)+7.8,*((ac["z"][0]+1,ac["z"][0]+3) if FULL else (47,49)),"dark")
 else: a,b_=ac["head_bath_wall"]; box("Split AC inside unit",ac["x"]-7.5,ac["x"],a,b_,46,58,"porc",1.4,seg=5) if MODE!="road" else None
+# drawers and lift-up bins under the seats, where nothing else lives (the designer, 2026-12-30)
+for q in P.get("seat_storage",[]):
+    (a_,b_),(c_,d_)=q["x"],q["y"]; it_=next((i for i in P["items"] if i["k"] in ("bench","sofa","ubench") and i["x"][0]-.1<=a_ and b_<=i["x"][1]+.1 and i["y"][0]-.1<=c_ and d_<=i["y"][1]+.1),None)
+    if not it_ or MODE=="road": continue
+    if q["face"]=="lid": box("Seat lid pull",it_["x"][1]-.1,it_["x"][1]+.35,(c_+d_)/2-3,(c_+d_)/2+3,10.6,11.4,"black",.1); continue
+    s_,yf_=(1,it_["y"][1]) if q["face"]=="y+" else (-1,it_["y"][0]); Y_=lambda a,b:sorted((yf_+s_*a,yf_+s_*b))
+    box("Seat drawer gap",a_-.15,b_+.15,*Y_(-.1,.12),1.05,10.95,"dark"); box("Seat drawer",a_,b_,*Y_(-.1,.6),1.2,10.8,"ply",.1); box("Seat drawer pull",(a_+b_)/2-3,(a_+b_)/2+3,*Y_(.6,1.2),8.6,9.4,"black",.2)
 # slide box
 if slide:
     off=slide["travel"] if MODE=="road" else 0; X0,X1=slide["x"][0]+off,slide["x"][1]+off; Y0,Y1=slide["y"]; u=slide["under"]; X1=-1 if MODE=="under" else X1      # under: bed cut off at the back wall
@@ -487,12 +506,37 @@ if FULL:
             box("Propane and CO alarm",a+2,a+7,i["y"][0]+.2,i["y"][0]+1.1,5,8.6,"porc",.25)
     cyl("Smoke alarm",sum(P["door"])/2,40,76.6,77.6,2.6,"porc")
     for y in (14,82): box("Ceiling LED",62 if PID=="R" else 60,L-62,y-.4,y+.4,77.2,77.5,"led")
+    # roller shades in every window (the designer, 2026-12-30): a slim case on top, blackout shade pulled down part way, a bug screen shares the frame
+    sh_=.42 if MODE=="night" else .2
+    def shade_wall(s,a,b,z0,z1):
+        Q=lambda i0,i1,e=0:[(a-e,48+s*(inner(a-e)-i0)),(b+e,48+s*(inner(b+e)-i0)),(b+e,48+s*(inner(b+e)-i1)),(a-e,48+s*(inner(a-e)-i1))]; zs=z1-(z1-z0)*sh_
+        prism("Shade case",Q(.05,1.9,.5),z1,z1+2.1,"porc"); prism("Shade cloth",Q(.7,.8),zs,z1,"shade"); prism("Shade bar",Q(.55,1.0),zs-.6,zs,"porc")
+        for e0,e1 in ((a-.5,a+.15),(b-.15,b+.5)): prism("Shade track",[(e0,48+s*(inner(e0)-.05)),(e1,48+s*(inner(e1)-.05)),(e1,48+s*(inner(e1)-1.1)),(e0,48+s*(inner(e0)-1.1))],z0-.5,z1,"porc")
+    for w in WIN: shade_wall(-1 if w[0]=="curb" else 1,*w[1:5])
+    def shade_back(x,y0,y1,z0,z1):
+        zs=z1-(z1-z0)*sh_; box("Shade case",x+.02,x+1.6,y0-.5,y1+.5,z1,z1+1.25,"porc",.2); box("Shade cloth",x+.6,x+.7,y0,y1,zs,z1,"shade"); box("Shade bar",x+.45,x+.95,y0,y1,zs-.6,zs,"porc",.1)
+        for y in (y0-.5,y1-.15): box("Shade track",x+.02,x+1.0,y,y+.65,z0-.5,z1,"porc")
+    if P.get("rear_window"): shade_back(slide["x"][0]+(slide["travel"] if MODE=="road" else 0)+1 if slide else WT,*P["rear_window"])
     if slide:      # bed box walls with a window each side, and its roof
         u=slide["under"]; zt=slide["top"]; w0,w1=X0+20,min(X0+54,-13)
         for y in (Y0,Y1-1):
             for q in ((X0,w0,u-1.5,zt),(w1,X1,u-1.5,zt),(w0,w1,u-1.5,30),(w0,w1,47,zt)): box("Slide wall",q[0],q[1],y,y+1,q[2],q[3],"skin_")
             box("Slide glass",w0,w1,y+.3,y+.7,30,47,"glass")
-        box("Slide wall end",X0,X0+1,Y0,Y1,u-1.5,zt,"skin_"); box("Slide roof",X0,X1,Y0,Y1,zt-1,zt,"skin_"); box("Slide LED",X0+1.2,X0+1.6,Y0+8,Y1-8,50,50.4,"led")
+            yi,sg=(y+1,1) if y==Y0 else (y,-1); zs=47-17*sh_; S_=lambda n,d0,d1,z0,z1,a0=w0,a1=w1,m="porc": box(n,a0,a1,*sorted((yi+sg*d0,yi+sg*d1)),z0,z1,m)
+            S_("Shade case",.02,1.5,47,48.8,w0-.5,w1+.5); S_("Shade cloth",.5,.6,zs,47,m="shade"); S_("Shade bar",.4,.9,zs-.6,zs); S_("Shade track",.02,1,29.5,47,w0-.5,w0+.15); S_("Shade track",.02,1,29.5,47,w1-.15,w1+.5)
+        r_=P.get("rear_window")
+        for q in ((Y0,r_[0],u-1.5,zt),(r_[1],Y1,u-1.5,zt),(r_[0],r_[1],u-1.5,r_[2]),(r_[0],r_[1],r_[3],zt)): box("Slide wall end",X0,X0+1,*q,"skin_")
+        box("Slide glass back",X0+.3,X0+.7,*r_,"glass"); box("Slide roof",X0,X1,Y0,Y1,zt-1,zt,"skin_"); box("Slide LED",X0+1.2,X0+1.6,Y0+8,Y1-8,52.2,52.6,"led")
+        # oak frame around the bed opening, with cabinets in the space over the slide-out (the designer, 2026-12-30). The box parks right under them, 1 1/4 in clear.
+        cz=lambda x:top(x)-.1; CB=P["over_slide"]; f0,f1=CB["x"]; w_=inner(f1)-.3; zb=CB["z"]
+        prism("Over-slide cabinet",[(f0,48-inner(f0)+.3),(f1-.8,48-w_),(f1-.8,48+w_),(f0,48+inner(f0)-.3)],zb,cz,"ply")
+        nd=4; dw=(2*w_-1)/nd
+        for k in range(nd):
+            y_=48-w_+.5+dw*k; box("Over-slide door",f1-.8,f1,y_+.12,y_+dw-.12,zb+.25,cz(f1)-.9,"ply",.12); box("Over-slide finger pull",f1-.35,f1+.03,y_+dw/2-3,y_+dw/2+3,zb+.35,zb+1.1,"black",.1)
+        box("Over-slide LED",f1-3,f1-2.4,Y0+4,Y1-4,zb-.25,zb,"led")
+        for y0,y1 in ((48-w_,Y0-.5),(Y1+.5,48+w_)): box("Slide side trim",f1-.8,f1,y0,y1,.2,zb,"ply")
+        if MODE!="road":
+            for q in ((Y0-.05,Y0+1.6,u+6,zt),(Y1-1.6,Y1+.05,u+6,zt),(Y0+1.6,Y1-1.6,zt-1.6,zt)): box("Slide edge trim",X1-.6,X1+.25,*q,"ply",.1)
         prism("Rear wall over bed",[(0,48-inner(0)),(WT,48-inner(WT)),(WT,48+inner(WT)),(0,48+inner(0))],zt,lambda x:top(x)+.5,"skin_")
     for sd in (-1,1):
         for a,b_ in zip(nx,nx[1:]): prism("Nose wall high",[(a,48+sd*half(a)),(b_,48+sd*half(b_)),(b_,48+sd*inner(b_)),(a,48+sd*inner(a))],0,lambda x:top(x)+2,"skin_")

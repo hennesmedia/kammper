@@ -150,7 +150,7 @@ INFO = dict(
     R=dict(slug="fixed-bed", tag="A queen bed that is always made", img="R-lake", sl="Sleeps 4",
            txt="Nothing slides, so there is nothing to set up. A queen across the back, a table for four, a full kitchen, and two bunks up front.",
            d=["Queen bed, 60 by 80 in, with storage under it", "Dinette for four by a big window",
-              "Shower on one side, toilet and sink on the other", "The simplest of the four to build", "Two steps fold away behind a flush door, with a light under each one"],
+              "Shower on one side, toilet and sink on the other", "The simplest of the four to build", "Wide window behind the bed", "Drawers under both dinette seats", "Pull-down shades on every window", "Two steps fold away behind a flush door, with a light under each one"],
            shots=[("back", "The queen bed across the back"), ("front", "Looking toward the bunks"),
                   ("kitchen", "Kitchen, with the tall fridge raised over the wheels"), ("table", "Table for four"),
                   ("bunks", "Two bunks, 33 by 80 in")],
@@ -159,7 +159,7 @@ INFO = dict(
            txt="At camp the queen bed rolls out the back and leaves a sofa on three sides. The table drops down to make a second bed.",
            d=["Sofa on three sides, with a way out on both sides of the table",
               "Queen bed slides out 53 in and stands on two legs", "Storage right across the camper under the bed",
-              "Shower on one side, toilet and sink on the other", "Two steps fold away behind a flush door, with a light under each one"],
+              "Shower on one side, toilet and sink on the other", "Wide window over the pillows, and cabinets above the bed", "Drawers and a lift-up bin under the seats", "Pull-down shades on every window", "Two steps fold away behind a flush door, with a light under each one"],
            shots=[("back", "Sofa on three sides, bed out behind it"), ("front", "Looking toward the bunks"),
                   ("kitchen", "Kitchen"), ("table", "The table, with a way out on both sides"),
                   ("bunks", "Two bunks, 33 by 80 in"), ("bath", "Toilet and sink")],
@@ -167,14 +167,14 @@ INFO = dict(
     L=dict(slug="l-sofa", tag="An open walk to the bed", img="L-liveoak", sl="Sleeps 4, plus one on the sofa",
            txt="The same slide-out bed with an L-shaped sofa. One side stays open, so you can walk straight from the door to the bed.",
            d=["L sofa and a square table with round corners", "Clear walkway to the queen bed",
-              "Two big windows by the table", "Shower on one side, toilet and sink on the other", "Two steps fold away behind a flush door, with a light under each one"],
+              "Two big windows by the table", "Shower on one side, toilet and sink on the other", "Wide window over the pillows, and cabinets above the bed", "Drawers and a lift-up bin under the seats", "Pull-down shades on every window", "Two steps fold away behind a flush door, with a light under each one"],
            shots=[("back", "Open walkway to the bed"), ("front", "Looking toward the bunks"), ("kitchen", "Kitchen"),
                   ("table", "The L sofa and table")],
            camp=[("L-oregon", "A windy bluff over the Pacific"), ("L-liveoak", "Dinner under the live oaks")], road=("tow-pickup", "Behind an electric pickup")),
     S=dict(slug="long-sofa", tag="The biggest table", img="S-parkway", sl="Sleeps 5",
            txt="Three sit along the wall and one at the end. The bathroom is one wet room, which makes space for a longer sofa and a closet.",
            d=["Sofa 6 ft 3 in long that turns into a bed", "Table 43 in long, with legs that fold",
-              "One wet bath instead of two rooms", "Fridge and a closet by the door", "Two steps fold away behind a flush door, with a light under each one"],
+              "One wet bath instead of two rooms", "Fridge and a closet by the door", "Wide window over the pillows, and cabinets above the bed", "Drawers and a lift-up bin under the seats", "Pull-down shades on every window", "Two steps fold away behind a flush door, with a light under each one"],
            shots=[("back", "Long sofa on the left, bed out behind"), ("front", "Looking toward the bunks"),
                   ("kitchen", "Kitchen and fridge"), ("table", "The long table")],
            camp=[("S-parkway", "Rhododendron season"), ("S-joshua", "Sunset with the Joshua trees")], road=("tow-coast", "On the coast highway")))
@@ -308,7 +308,7 @@ s += f"""<section class="hero day" data-tone="light" data-day="BASEday/">{day()}
 <section class="sec wrap" id="save"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>See what the shape saves you</h2><p class="lead half-r" data-r style="--i:1">Same size and weight as an ordinary trailer. Only the shape is different. Pick what you drive.</p></div>{SA.tool()}<p class="small muted" style="margin-top:1.2rem">Estimates at 65 mph on flat road. <a class="txt" href="savings.html">How we worked it out, and every vehicle side by side</a></p></section>
 <section class="sec wrap"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>What the shape gives you</h2><p class="lead half-r" data-r style="--i:1">Kammper against an ordinary trailer of the same size and weight. All of it comes from our computer wind test, on flat road.</p></div>{SA.advantage()}</section>
 <section class="dark"><div class="wrap sec"><div class="grid" style="align-items:center"><div class="col-l" data-r><h2>Torque is easy. Air is the hard part.</h2><p class="lead" style="margin-top:1.4rem">An electric truck barely feels a trailer pulling away from a light. The long, steady stretch is what drains it.</p><p style="margin-top:1.2rem">At highway speed about {100 * EV0["air"] / EV0["hp"]:.0f}% of the work is pushing air. A boxy trailer makes that worse every mile, so the shape matters most on the longest days.</p></div><div class="col-r" data-r style="--i:1">{SA.curve()}</div></div></div><div class="clip" data-r>{pic("tow-pickup", "Electric pickup towing the Kammper aerodynamic travel trailer on a country road")}</div></section>
-<section class="dark" id="air"><div class="wrap sec" style="padding-top:0"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>Watch the air go around it</h2><p class="lead half-r" data-r style="--i:1">Same SUV, same 65 mph, same size trailer. Pale lines are fast air. Blue is slow, tumbling air that pulls you back.</p></div>{smoke("T")}<div class="btns">{btn("See the whole wind test", "wind.html", "alt")}</div></div></section>
+<section class="dark" id="air"><div class="wrap sec"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>Watch the air go around it</h2><p class="lead half-r" data-r style="--i:1">Same SUV, same 65 mph, same size trailer. Pale lines are fast air. Blue is slow, tumbling air that pulls you back.</p></div>{smoke("T")}<div class="btns">{btn("See the whole wind test", "wind.html", "alt")}</div></div></section>
 <section class="sec wrap"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>Four campers, one shape</h2><p class="lead half-r" data-r style="--i:1">Each one has a kitchen, a shower, a toilet and two real bunks. Pick how you want to sleep and sit.</p></div><div class="four">{"".join(f'<a href="models/{INFO[k]["slug"]}.html" data-r style="--i:{i}"><div>{pic(INFO[k]["img"], PL[k]["name"] + " travel trailer at a campsite", sizes="(max-width:736px) 100vw, 48vw")}</div><h3>{PL[k]["name"]}</h3><p>{INFO[k]["tag"]}. {INFO[k]["sl"]}.</p></a>' for i, k in enumerate("URLS"))}</div><div class="btns" style="margin-top:2.4rem">{btn("Compare all four", "campers.html", "dark")}</div></section>
 """
 CH = [("A nose that leans back", "Air climbs over it instead of hitting a wall. No front window to break."),

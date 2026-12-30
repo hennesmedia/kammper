@@ -17,7 +17,7 @@ def mat(n,c,r=.4,m=0,e=0):
     M=bpy.data.materials.new(n); M.use_nodes=True; b=M.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value=(*c,1); b.inputs["Roughness"].default_value=r; b.inputs["Metallic"].default_value=m
     if e: b.inputs["Emission Color"].default_value=(*c,1); b.inputs["Emission Strength"].default_value=e
     return M
-M=dict(white=mat("White",(.84,.85,.84),.28),grey=mat("Charcoal",(.075,.08,.085),.45),org=mat("Orange line",(.75,.2,.03),.4),glass=mat("Dark glass",(.012,.016,.02),.04),blk=mat("Black",(.02,.02,.02),.5),rub=mat("Rubber",(.018,.018,.018),.85),alu=mat("Aluminum",(.6,.61,.62),.35,1),sol=mat("Solar",(.01,.015,.04),.12),red=mat("Tail light",(1,.05,.02),.4,e=3),gr=mat("Ground",(.33,.33,.32),.9),roof=mat("Fiberglass roof",(.88,.89,.87),.2),grip=mat("Non-slip strip",(.3,.31,.32),.92))
+M=dict(white=mat("White",(.84,.85,.84),.28),grey=mat("Charcoal",(.075,.08,.085),.45),org=mat("Orange line",(.75,.2,.03),.4),glass=mat("Dark glass",(.012,.016,.02),.04),blk=mat("Black",(.02,.02,.02),.5),rub=mat("Rubber",(.018,.018,.018),.85),alu=mat("Aluminum",(.6,.61,.62),.35,1),sol=mat("Solar",(.008,.011,.022),.38),solf=mat("Solar frame black",(.015,.015,.017),.45),soll=mat("Solar cell lines",(.07,.075,.085),.5),smoke=mat("Smoked vent lid",(.035,.037,.04),.3),red=mat("Tail light",(1,.05,.02),.4,e=3),gr=mat("Ground",(.33,.33,.32),.9),roof=mat("Fiberglass roof",(.88,.89,.87),.2),grip=mat("Non-slip strip",(.3,.31,.32),.92))
 GRAPHIC=__import__("os").environ.get("KAM_GRAPHIC")      # side graphic from graphics/<name>.png, printed straight onto the white sides (doors and hatches too)
 if GRAPHIC:
     t_=M["white"].node_tree; n_=t_.nodes; l_=t_.links; ge_=n_.new("ShaderNodeNewGeometry"); sp_x=n_.new("ShaderNodeSeparateXYZ"); l_.new(ge_.outputs["Position"],sp_x.inputs[0]); cb_=n_.new("ShaderNodeCombineXYZ")
@@ -139,12 +139,15 @@ SOL,FAN,CAP,HV={"T":([(61,88.5,yt(20),yt(78.7)),(89.5,117,yt(20),yt(78.7)),(118,
  "F":([(147,205.7,33,60.4),(147,205.7,60.6,88),(86,144.7,10,37.5)],[(78,95,66,83,4.1),(120,137,60,77,5)],[(98,56),(103,56)],136)}[PID]
 def wedge(x,ya,yb,h,ln,m="blk"): mesh("Fairing",[(x,ya,RT),(x,yb,RT),(x,ya,RT+h),(x,yb,RT+h),(x+ln,ya,RT),(x+ln,yb,RT)],[(0,1,3,2),(2,3,5,4),(0,2,4),(1,3,5),(0,1,5,4)],m)
 for a,b_,c_,d_ in SOL:
-    box("Solar frame",a,b_,c_,d_,RT+1,RT+2.38,"alu",.1); box("Solar panel",a+.5,b_-.5,c_+.5,d_-.5,RT+2.2,RT+2.42,"sol"); [box("Cell line",a+.5+(b_-a-1)*k_/10-.05,a+.5+(b_-a-1)*k_/10+.05,c_+.6,d_-.6,RT+2.42,RT+2.44,"alu") for k_ in range(1,10)]
+    box("Solar frame",a,b_,c_,d_,RT+1,RT+2.38,"solf",.1); box("Solar panel",a+.6,b_-.6,c_+.6,d_-.6,RT+2.2,RT+2.42,"sol")      # black frame, dark matte glass, thin lines between the cells
+    nx_,ny_=(max(2,round((v_)/6.6)) for v_ in (b_-a-1.2,d_-c_-1.2))
+    for k_ in range(1,nx_): x_=a+.6+(b_-a-1.2)*k_/nx_; box("Cell line",x_-.05,x_+.05,c_+.7,d_-.7,RT+2.42,RT+2.435,"soll")
+    for k_ in range(1,ny_): y_=c_+.6+(d_-c_-1.2)*k_/ny_; box("Cell line",a+.7,b_-.7,y_-.05,y_+.05,RT+2.42,RT+2.435,"soll")
     for x in (a+8,b_-10): box("Solar rail",x,x+1.5,c_+1,d_-1,RT,RT+1,"alu")
 wedge(148.8,yt(28.4),yt(83.6),2.3,4) if PID=="R" else wedge(145.6,yt(25.3),yt(84),2.3,4) if PID=="T" else wedge(xs[2]-.2,33,88,2.3,4) if PID=="F" else wedge(155.8,33,88,2.3,4)
 if PID=="F": wedge(144.8,10,32.8,2.3,4)
-for a,b_,c_,d_,h_ in FAN: box("Roof fan",a,b_,c_,d_,RT,RT+h_,"white",1.3); wedge(b_+.1,c_,d_,h_-1,5,"white")
-for x,y in CAP: box("Sewer vent",x-1.7,x+1.7,y-1.7,y+1.7,RT,RT+3,"white",.8)
+for a,b_,c_,d_,h_ in FAN: box("Roof fan",a,b_,c_,d_,RT,RT+h_-1.2,"white",.6); box("Roof fan lid",a+.7,b_-.7,c_+.7,d_-.7,RT+h_-1.25,RT+h_,"smoke",.55); [box("Roof fan rib",a+1.6,b_-1.6,y_-.12,y_+.12,RT+h_-.02,RT+h_+.1,"smoke",.05) for y_ in (c_+(d_-c_)*k_/4 for k_ in (1,2,3))]; wedge(b_-.3,c_+.6,d_-.6,h_-1.3,5,"white")
+for x,y in CAP: [(bpy.ops.mesh.primitive_cylinder_add(vertices=40,radius=r_*IN,depth=h_*IN,location=(x*IN,(48+(y-48)*KY)*IN,(z_+h_/2)*IN)),setattr(bpy.context.object,"name","Sewer vent"),bpy.context.object.data.materials.append(M["white"])) for r_,z_,h_ in ((2.3,RT,.4),(1.1,RT+.3,1.9),(1.8,RT+2.1,.8))]      # round pipe with a rain cap
 panel("road",HV,HV+11.5,63,68.2,"white",.6,.9); [panel("road",HV+1,HV+10.5,z,z+.5,"blk",.1,1) for z in (64.2,65.6,67)]
 # box awning in a step cut into the roof corner; Fiamma F45s case is 136 x 85 mm, face level with the wall
 aw0,aw1=(63,154) if PID=="S" else (62,183) if PID=="R" else (62,162) if PID=="T" else (62,200); az1=top(100)-.4; az0=az1-5.35
@@ -301,6 +304,17 @@ if SLD:
     for y in (Y0+7,Y1-7):          # hinged telescoping legs with a brace, like a VW van bed slide
         rod((SX-68,y,12.5),(SX-72,y,-8),1.3); rod((SX-71.6,y,-6),(SX-76,y,-27.4),1); rod((SX-48,y,12.5),(SX-70.6,y,-1),.6); sl.append(box("Foot",SX-79,SX-73,yt(y-3),yt(y+3),-28,-27.3,"blk",.2))
 else: sl=[]
+# wide window in the back (the designer, 2026-12-30): 48 x 18, over the bed; on the slide-outs it rides out with the bed box
+def rear_pane(n,x,y0,y1,z0,z1,m,r,d):      # rounded sheet facing back, true inches
+    pts=[]
+    for cy_,cz_,a0 in ((y1-r,z1-r,0),(y0+r,z1-r,90),(y0+r,z0+r,180),(y1-r,z0+r,270)):
+        for k_ in range(9): a_=math.radians(a0+k_*90/8); pts.append((cy_+r*math.cos(a_),cz_+r*math.sin(a_)))
+    N_=len(pts); return mesh(n,[(x,yt(y),z) for y,z in pts]+[(x-d,yt(y),z) for y,z in pts],[tuple(range(N_)),tuple(range(N_,2*N_))]+[(i,(i+1)%N_,N_+(i+1)%N_,N_+i) for i in range(N_)],m)
+if P.get("rear_window"):
+    RW=P["rear_window"]
+    def rear_win(x,tag): return [rear_pane(tag+" window frame",x,RW[0]-.8,RW[1]+.8,RW[2]-.8,RW[3]+.8,"blk",2.8,.14),rear_pane(tag+" window",x-.1,*RW,"glass",2.2,.14)]
+    if SLD: rear_face=rear_win(-2.55,"Slide face"); sl+=rear_win(SX-80,"Slide back")
+    else: rear_win(0,"Rear")
 
 # ---- v13: parts from the designer's walk-around. Positions come from plans/systems.json, so what is drawn is what the clash test checked. True inches (y 4 door side to 92 road side).
 SYS=js_.loads((kam_.H.parent/"plans/systems.json").read_text(encoding="utf8"))[P["id"]]; SP=SYS["pipes"]; GQ=lambda n:SB[n]["q"]; W_=lambda x:lerp(P["outline"],x); GP=lambda x,s=1:48+s*W_(x)      # GP: where the skin is

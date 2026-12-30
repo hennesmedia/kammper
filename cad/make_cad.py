@@ -44,11 +44,14 @@ def make(p):
             if a>=min(p["axles"])-20 and b<=max(p["axles"])+20: pass
             s=poly(v,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]); s=s-box(min(p["axles"])-14.7,max(p["axles"])+14.7,-2,98,-30,p["tire_panel_z"][1]); add(f"Skirt {i+1} {'door' if sd<0 else 'road'} side",s if not isinstance(s,(list,ShapeList)) else Compound(children=list(s)),"skirt")
     fl=Face(Wire(Polyline(*[(x,48-half(x)+T,0) for x in xs],*[(x,48+half(x)-T,0) for x in xs[::-1]],close=True).edges())); add("Floor panel, 2 in honeycomb",extrude(fl,-p["panel"]["floor"]),"shell")
-    r0=ring(0,T); rear=extrude(Face(Wire(Polyline(*[(0,q[1],q[2]) for q in r0],(0,r0[-1][1],bot(0)+2),(0,r0[0][1],bot(0)+2),close=True).edges())),amount=T,dir=(1,0,0))
+    rw=p["rear_window"]; r0=ring(0,T); rear=extrude(Face(Wire(Polyline(*[(0,q[1],q[2]) for q in r0],(0,r0[-1][1],bot(0)+2),(0,r0[0][1],bot(0)+2),close=True).edges())),amount=T,dir=(1,0,0))
     if not fx:
         q=p["slide"]; rear=rear-box(-2,4,q["y"][0]-.6,q["y"][1]+.6,12,q["top"]+.6); X0,X1=q["x"]; Y0,Y1=q["y"]; u=q["under"]; t=q["wall"]
-        for n,b in (("Slide floor",(X0,X1,Y0,Y1,u-1.5,u)),("Slide roof",(X0,X1,Y0,Y1,q["top"]-t,q["top"])),("Slide side, door side",(X0,X1,Y0,Y0+t,u,q["top"]-t)),("Slide side, road side",(X0,X1,Y1-t,Y1,u,q["top"]-t)),("Slide back",(X0,X0+t,Y0+t,Y1-t,u,q["top"]-t))): add(n,box(*b),"shell")
+        for n,b in (("Slide floor",(X0,X1,Y0,Y1,u-1.5,u)),("Slide roof",(X0,X1,Y0,Y1,q["top"]-t,q["top"])),("Slide side, door side",(X0,X1,Y0,Y0+t,u,q["top"]-t)),("Slide side, road side",(X0,X1,Y1-t,Y1,u,q["top"]-t)),("Slide back",(X0,X0+t,Y0+t,Y1-t,u,q["top"]-t))): add(n,box(*b)-box(X0-2,X0+t+2,*rw) if n=="Slide back" else box(*b),"shell")
+        o=p["over_slide"]; a0,a1=o["x"]; w_=half(a1)-T-.3; add("Cabinets over the slide-out",poly([(a0,48-w_,o["z"]),(a1,48-w_,o["z"]),(a1,48+w_,o["z"]),(a0,48+w_,o["z"]),(a0,48-w_,top(a0)-3),(a1,48-w_,top(a1)-3),(a1,48+w_,top(a1)-3),(a0,48+w_,top(a0)-3)],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]),"wood")
         add("Queen mattress, 60 x 80",box(X0+t+.3,min(X0+t+80.3,X1),Y0+t+.5,Y1-t-.5,u,u+8),"soft")
+    if fx: rear=rear-box(-2,4,*rw)
+    x_=0 if fx else p["slide"]["x"][0]; add(f"Rear window, tempered, {rw[1]-rw[0]:g} x {rw[3]-rw[2]:g}",box(x_+.3,x_+.6,*rw),"glass")
     add("Rear wall",rear,"shell")
     for n,a,b,c,d in D: add(n,box(a+.25,b-.25,48-half(a),48-half(a)+T,c+.25,d-.25),"shell")
     for k,(s_,a,b,c,d) in enumerate(W): y=(48-half((a+b)/2)+.3) if s_=="curb" else (48+half((a+b)/2)-.6); add(f"Window {k+1}, tempered, {b-a:g} x {d-c:g}",box(a,b,y,y+.3,c,d),"glass")

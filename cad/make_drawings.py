@@ -73,6 +73,7 @@ def views(p):
     for x in xs: v.poly(ring(x),"BODY" if x in (100,) or x==xs[1] else "OPENINGS")
     v.dim((4,-28),(92,-28),-8); v.dim((100,-28),(100,80),8); v.dim((100,-28),(100,-18),16); v.rect(7.3,15.3,-28,0,"TIRES"); v.rect(80.7,88.7,-28,0,"TIRES"); v.text(48,30,"Every outline ring, back to front, drawn over each other",2.4); 
     if not fx: v.rect(*p["slide"]["y"],12.5,p["slide"]["top"],"FURNITURE")
+    q=p["rear_window"]; v.rect(*q,"OPENINGS"); v.text(48,(q[2]+q[3])/2+3,f"Rear window {q[1]-q[0]:g} x {q[3]-q[2]:g}",2.4)
     V["End view"]=(v,"Seen from the back.")
     def sysv(gs,lab=True,sidev=False):
         v=View(); c=(lambda q:(q[0],q[2])) if sidev else (lambda q:(q[0],q[1])); 

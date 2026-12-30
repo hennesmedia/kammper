@@ -27,10 +27,10 @@ All of them are 7 ft 4 in wide, with a kitchen, shower, toilet and two real bunk
 
 | | Body | Sleeps | Empty / ready to camp (estimate) | Files |
 |---|---|---|---|---|
-| **Fixed bed** | 20 ft 7 in | 4 | 4,540 / 5,370 lb | [PDF](cad/drawings/kammper-fixed.pdf), [DXF](cad/dxf/kammper-fixed.dxf), [STEP](cad/step/kammper-fixed.step) |
-| **Slide-out, U sofa** | 18 ft 10 in | 6 | 4,560 / 5,390 lb | [PDF](cad/drawings/kammper-slide-u.pdf), [DXF](cad/dxf/kammper-slide-u.dxf), [STEP](cad/step/kammper-slide-u.step) |
-| **Slide-out, L sofa** | 18 ft 10 in | 4, plus 1 on the sofa | 4,560 / 5,390 lb | [PDF](cad/drawings/kammper-slide-l.pdf), [DXF](cad/dxf/kammper-slide-l.dxf), [STEP](cad/step/kammper-slide-l.step) |
-| **Slide-out, long sofa** | 18 ft 10 in | 5 | 4,520 / 5,350 lb | [PDF](cad/drawings/kammper-slide-long.pdf), [DXF](cad/dxf/kammper-slide-long.dxf), [STEP](cad/step/kammper-slide-long.step) |
+| **Fixed bed** | 20 ft 7 in | 4 | 4,570 / 5,400 lb | [PDF](cad/drawings/kammper-fixed.pdf), [DXF](cad/dxf/kammper-fixed.dxf), [STEP](cad/step/kammper-fixed.step) |
+| **Slide-out, U sofa** | 18 ft 10 in | 6 | 4,620 / 5,450 lb | [PDF](cad/drawings/kammper-slide-u.pdf), [DXF](cad/dxf/kammper-slide-u.dxf), [STEP](cad/step/kammper-slide-u.step) |
+| **Slide-out, L sofa** | 18 ft 10 in | 4, plus 1 on the sofa | 4,620 / 5,450 lb | [PDF](cad/drawings/kammper-slide-l.pdf), [DXF](cad/dxf/kammper-slide-l.dxf), [STEP](cad/step/kammper-slide-l.step) |
+| **Slide-out, long sofa** | 18 ft 10 in | 5 | 4,580 / 5,410 lb | [PDF](cad/drawings/kammper-slide-long.pdf), [DXF](cad/dxf/kammper-slide-long.dxf), [STEP](cad/step/kammper-slide-long.step) |
 
 ![The four layouts with the roof off](site/pictures/layouts.jpg)
 
@@ -49,7 +49,7 @@ All of them are 7 ft 4 in wide, with a kitchen, shower, toilet and two real bunk
 
 This is a concept. **Nobody has built it, and no engineer has checked it.** It was designed by one person working with an AI. The frame, welds, slide-out, propane, wiring, brakes and hitch all need a qualified person first. See [docs/SAFETY.md](docs/SAFETY.md).
 
-Check your tow vehicle too. Ready to camp (20 gal of water, two full propane tanks, normal packing) it comes to about 5,350 to 5,390 lb on paper, over 5,000. Traveling light (fresh tank empty, about 160 lb less packed) it comes to about 5,030 to 5,070 lb, just over the limit of many electric SUVs. Nothing has been weighed, so treat every number as a guess. Many electric SUVs are only rated for 3,500 or 5,000.
+Check your tow vehicle too. Ready to camp (20 gal of water, two full propane tanks, normal packing) it comes to about 5,400 to 5,450 lb on paper, over 5,000. Traveling light (fresh tank empty, about 160 lb less packed) it comes to about 5,080 to 5,130 lb, just over the limit of many electric SUVs. Nothing has been weighed, so treat every number as a guess. Many electric SUVs are only rated for 3,500 or 5,000.
 
 ## What is in here
 

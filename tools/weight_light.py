@@ -52,6 +52,7 @@ def build(pid):
     for n_,lb_,x_,bs_ in parts: add("Systems",n_,t["old"]*lb_/130,lb_,x_,"part of the old 'Battery, inverter, charger, solar' line (250 lb), cut to 130 lb in total (vehicles.json); the old split was not recorded, so the old weights here are pro rata. The drawings show the smaller battery",bs_)
     t=g("Fridge"); t.update(name="Fridge, 8 cu ft propane, tall, freezer on top (listings run 122 to 150 lb)",new=FRIDGE_LB,x=bc("Fridge"),why=f"the designer chose the 8 cu ft 2-way propane fridge for all four layouts. Cutout 59 7/8 x 23 1/2 x 24 in. {FRIDGE_LB} lb is the middle of the listings (122 to 150); not confirmed by the maker",basis="guess")
     t=g("Spare wheel"); t.update(x=bc("Spare tire"),why="unchanged weight; position now follows the drawing"+(" (moved forward on the fixed bed)" if fixed else ""))
+    if fixed: t=g("Small air pump and bottle jack"); t.update(x=241,why="rides in the front storage on the fixed bed, to keep over 10% on the hitch with the back window in (2026-12-30)")
     # carry-over so the old column matches plans/weights.json
     add("Frame and wheels","Carried over from plans/weights.json (+55 lb over v12, reason not written down)",55,55,L/2,"kept so the old total matches plans/weights.json","carried over")
     # new outside parts. old = 0
@@ -79,6 +80,10 @@ def build(pid):
        ("Systems","Outside shower: box, door, valve, 15 ft hose and spray wand",4.0,ycl("Outside shower box"),"(guess)","guess"),
        ("Body","Entry steps: folding double step on a steel frame, two cross tubes, flush door, lights",42.0,ycl("Entry steps, folded"),"double RV step about 32 lb, two 1 1/2 in cross tubes about 5 lb, door, hinges and seal about 5 lb (guess; the designer, 2026-12-29)","guess"),
        *[("Body",f"Skirt storage {n+1}: thin aluminum box, flush door, seal",6.5,(a_+b_)/2,"about 18 x 14 x 10 in (guess; the designer, 2026-12-29)","guess") for n,(s_,a_,b_) in enumerate(PL[pid].get("skirt_doors",[]))],
+       ("Body","Rear window, 48 x 18, double pane, with screen",14.0,0 if pid=="R" else 1,"about 6 sq ft at 2.5 lb plus frame, less the wall panel cut out (guess; the designer, 2026-12-30)","guess"),
+       *([("Body","Cabinets over the slide-out, 4 light doors, oak trim, light strip",24.0,22,"honeycomb panels, about 15 sq ft at 1.1 lb plus hinges, trim and light (guess; the designer, 2026-12-30)","guess")] if PL[pid].get("over_slide") else []),
+       ("Inside","Roller shades with bug screens, every window",12.0,(.45 if pid=="R" else .3)*L,"about 1.5 to 2.5 lb a window (guess; the designer, 2026-12-30)","guess"),
+       *[("Inside",f"Seat storage {n+1}: drawer or bin",3.0,sum(q["x"])/2,"thin ply and slides or a lid (guess; the designer, 2026-12-30)","guess") for n,q in enumerate(PL[pid].get("seat_storage",[]))],
        ("Body","Fold-flat grab handle: aluminum bar, hinges, latch, recess liner",2.4,ycl("Grab handle recess"),"26 in aluminum bar about 1.1 lb hollow, plus hinges, latch and a liner in the wall recess (guess)","guess"),
        ("Systems","Light strip under the awning, full length of the case",round(.3*awl,1),(aw[0]+aw[1])/2,f"{round(awl,1)} ft of LED strip in a channel at about 0.3 lb per ft (guess)","guess"),
        ("Systems","License plate holder and plate light",1.0,0,"(guess). The backup camera is already in the 10 lb 'Outside lights and rear camera' line","guess"),

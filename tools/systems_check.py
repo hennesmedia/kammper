@@ -35,11 +35,12 @@ def build(p):
     if f: sz=(-16.6,-10.1)
     b("Spare tire","tire",*sx,34,62,*sz)
     # kitchen
-    b("Sink","steel",G0+3.5,G0+20.2,74.3,89,30.1,36); b("Cooktop","steel",G0+27.5,G0+45.7,73.9,87.4,33,36.9); DZ=7.85; b("Water heater","hot",G1-14,G1-1.5,75.5,90,7+DZ,19.5+DZ); hx=G1-14
+    for n_,q_ in enumerate(p.get("seat_storage",[])): b(f"Seat storage {n_+1}","steel",*q_["x"],*q_["y"],.4,11)      # drawers and bins under the seats
+    b("Sink","steel",G0+3.5,G0+20.2,74.3,89,28.9,36); b("Cooktop","steel",G0+27.5,G0+45.7,73.9,87.4,33,36.9); DZ=7.85; b("Water heater","hot",G1-14,G1-1.5,75.5,90,7+DZ,19.5+DZ); hx=G1-14
     b("Water pump","fresh",hx-12.6,hx-2.8,73.6,79,.3,6.3) if not s or 1 else 0
     if f: b("Battery","elec",229.2,239.2,12.5,23,4.4,13.4)      # in the front storage, behind its own door: weight near the hitch (2026-12-29). About half the old volume; sizes are guesses
     if f: b("Inverter-charger","elec",229.2,235.7,25,48,4.4,19.4)      # stands against the bunk wall
-    else: b("Battery","elec",G0+9,G0+19.5,79.6,89.6,6.4,15.4); b("Inverter-charger","elec",G0+.4,G0+7,75,90,8,29.8)
+    else: b("Battery","elec",G0+9,G0+19.5,79.6,89.6,6.4,15.4); b("Inverter-charger","elec",G0+.4,G0+7,75,90,6.6,28.4)
     b("Breaker panel","elec",G1-9,G1-1,88,90.4,60,74)
     # car charger (32 amp, 240 volt) and the 50 amp plug, flush in the road-side wall by the power gear, far from the propane
     b("Car charger","elec",G0+9.5,G0+19.5,86.6,90.2,17,28.5)
@@ -54,12 +55,12 @@ def build(p):
     else:
         q=it("shower"); dx=q["x"][0]+8; run("Shower drain","gray",.95,[(dx,79,3),(dx,79,-1.5),(dx,70,-2.4),(bx-4,69,-3),(bx-4,69,-5)],"Gray tank|Frame rail, road side|Black tank|Kitchen sink drain")
     kx=G0+12; ky=77 if f else 77
-    run("Kitchen sink drain","gray",.95,[(kx,78,30.2),(kx,78,20.8),(G1-15.8,78,19.6 if not f else 18),(G1-15.8,78,8.2),(G1-15.8,73.4,7.4),(G1-15.8,71.9,-1.8),(bx-10,69,-3.1),(bx-10,69,-5)],"Sink|Gray tank|Frame rail, road side|Battery")
+    run("Kitchen sink drain","gray",.95,[(kx,78,29),(kx,78,20.8),(G1-15.8,78,19.6 if not f else 18),(G1-15.8,78,8.2),(G1-15.8,73.4,7.4),(G1-15.8,71.9,-1.8),(bx-10,69,-3.1),(bx-10,69,-5)],"Sink|Gray tank|Frame rail, road side|Battery")
     run("Black outlet","black",1.6,[(bx+4,66,-14.6),(bx+4,74,-15.9),(bx+4,91.5,-16.3)],"Black tank"); run("Gray outlet","gray",1.2,[(bx-4,66,-14.4),(bx-4,75,-15.7),(bx+4,83,-16)],"Gray tank|Black outlet|Black tank")
     # water: blue cold, red hot
     P=(hx-6,76); run("Tank to pump","fresh",.45,[(fx+20,62,-14),(fx+20,70,-14),(P[0]-2,70.6,-10.6),(P[0]-2,70.6,-2),(P[0]-2,74.5,1)],"Fresh tank|Water pump|Frame rail, road side")
-    run("Cold to water heater","fresh",.4,[(P[0]+3,78,5.5),(hx+3,78.5,6.6),(hx+3,80,8+DZ)],"Water pump|Water heater|Tire cover road side"); run("Cold to kitchen sink","fresh",.4,[(P[0],77,5),(P[0],74.4,7),(P[0],74.4,26),(G0+14,74.8,28.5),(G0+14,79,31)],"Water pump|Sink|Cooktop|Kitchen sink drain")
-    run("Hot to kitchen sink","hot",.4,[(hx+2,76.5,17+DZ),(hx-1.2,75.6,17+DZ),(hx-1.2,75.6,27.6),(G0+18,75.8,29.4),(G0+18,79,31)],"Water heater|Sink|Cooktop|Cold to kitchen sink|Kitchen sink drain")
+    run("Cold to water heater","fresh",.4,[(P[0]+3,78,5.5),(hx+3,78.5,6.6),(hx+3,80,8+DZ)],"Water pump|Water heater|Tire cover road side"); run("Cold to kitchen sink","fresh",.4,[(P[0],77,5),(P[0],74.4,7),(P[0],74.4,26),(G0+14,74.8,27.4),(G0+14,79,29.4)],"Water pump|Sink|Cooktop|Kitchen sink drain")
+    run("Hot to kitchen sink","hot",.4,[(hx+2,76.5,17+DZ),(hx-1.2,75.6,17+DZ),(hx-1.2,75.6,26.6),(G0+18,75.8,28),(G0+18,79,29.4)],"Water heater|Sink|Cooktop|Cold to kitchen sink|Kitchen sink drain")
     wy=22 if not s else 22
     run("Cold to bathroom","fresh",.4,[(P[0]+1,74.2,3),(P[0]+1,72.6,-1),(cw,60,-1.4),(cw,28,-1.4),(cw,12,-1.4),(cw,7,10),(cw,7,26)],"Water pump|Tank to pump|Tire cover door side|Kitchen sink drain"); run("Cold to toilet","fresh",.35,[(cw,30,-1.4),(tx-4,30,-1.2),(tx-4,20,-1.2),(tx-4,14,2)],"Cold to bathroom|Toilet|Bathroom sink drain|Toilet drop|Shower drain|Hot to bathroom")
     run("Hot to bathroom","hot",.4,[(hx+1,75.6,17.5),(hx+1,75.6,12),(hx-.8,73.9,10),(hx-.8,72.4,-1),(hw,58,-1.4),(hw,12,-1.4),(hw,7,10),(hw,7,26)],"Water heater|Water pump|Cold to bathroom|Tire cover door side|Hot to kitchen sink|Kitchen sink drain|Cold to kitchen sink")

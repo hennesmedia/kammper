@@ -2,12 +2,12 @@
  "models": {
   "R": {
    "name": "Fixed bed",
-   "loaded": 5373,
+   "loaded": 5405,
    "ordinary": {
     "drag_area": 3.54,
     "hp": 93,
     "air_hp": 70,
-    "mpg": 8.1,
+    "mpg": 8.0,
     "gal_per_1000": 124,
     "kwh_per_mile": 1.26,
     "range_miles": 87
@@ -16,9 +16,9 @@
     "drag_area": 2.06,
     "hp": 64,
     "air_hp": 41,
-    "mpg": 11.8,
+    "mpg": 11.7,
     "gal_per_1000": 85,
-    "kwh_per_mile": 0.87,
+    "kwh_per_mile": 0.88,
     "range_miles": 126
    },
    "saves": {
@@ -31,14 +31,14 @@
   },
   "U": {
    "name": "Slide-out, U sofa",
-   "loaded": 5392,
+   "loaded": 5451,
    "ordinary": {
     "drag_area": 3.53,
     "hp": 93,
     "air_hp": 70,
     "mpg": 8.1,
     "gal_per_1000": 124,
-    "kwh_per_mile": 1.25,
+    "kwh_per_mile": 1.26,
     "range_miles": 88
    },
    "final": {
@@ -60,7 +60,36 @@
   },
   "L": {
    "name": "Slide-out, L sofa",
-   "loaded": 5392,
+   "loaded": 5448,
+   "ordinary": {
+    "drag_area": 3.53,
+    "hp": 93,
+    "air_hp": 70,
+    "mpg": 8.1,
+    "gal_per_1000": 124,
+    "kwh_per_mile": 1.26,
+    "range_miles": 88
+   },
+   "final": {
+    "drag_area": 2.15,
+    "hp": 66,
+    "air_hp": 43,
+    "mpg": 11.4,
+    "gal_per_1000": 88,
+    "kwh_per_mile": 0.9,
+    "range_miles": 122
+   },
+   "saves": {
+    "gal_per_1000": 36,
+    "fuel_pct": 29,
+    "range_pct": 39,
+    "drag_pct": 39,
+    "dollars_per_1000": 120
+   }
+  },
+  "S": {
+   "name": "Slide-out, long sofa",
+   "loaded": 5411,
    "ordinary": {
     "drag_area": 3.53,
     "hp": 93,
@@ -85,35 +114,6 @@
     "range_pct": 39,
     "drag_pct": 39,
     "dollars_per_1000": 120
-   }
-  },
-  "S": {
-   "name": "Slide-out, long sofa",
-   "loaded": 5352,
-   "ordinary": {
-    "drag_area": 3.53,
-    "hp": 93,
-    "air_hp": 70,
-    "mpg": 8.1,
-    "gal_per_1000": 124,
-    "kwh_per_mile": 1.25,
-    "range_miles": 88
-   },
-   "final": {
-    "drag_area": 2.15,
-    "hp": 66,
-    "air_hp": 43,
-    "mpg": 11.4,
-    "gal_per_1000": 87,
-    "kwh_per_mile": 0.9,
-    "range_miles": 122
-   },
-   "saves": {
-    "gal_per_1000": 37,
-    "fuel_pct": 30,
-    "range_pct": 39,
-    "drag_pct": 39,
-    "dollars_per_1000": 124
    }
   }
  },

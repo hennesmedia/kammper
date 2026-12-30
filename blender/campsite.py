@@ -23,14 +23,14 @@ G["open_steps"](); G["open_grab"]()
 OPEN=SL and "closed" not in A
 if SL:
     for q in G["sl"]: q.hide_render=not OPEN
-    G["face"].hide_render=OPEN
+    G["face"].hide_render=OPEN; [setattr(o_,"hide_render",OPEN) for o_ in G.get("rear_face",[])]
 M=G["M"]
 # ---- better paint and glass
 def P_(m): return M[m].node_tree.nodes["Principled BSDF"].inputs
 P_("white")["Base Color"].default_value=(.78,.78,.765,1); P_("white")["Roughness"].default_value=.32; P_("white")["Coat Weight"].default_value=.5; P_("white")["Coat Roughness"].default_value=.08
 P_("roof")["Base Color"].default_value=(.7,.7,.69,1); P_("roof")["Roughness"].default_value=.6
 P_("grey")["Base Color"].default_value=(.02,.03,.055,1) if SITE=="lake" else (.045,.048,.052,1); P_("grey")["Roughness"].default_value=.75; P_("grey")["Coat Weight"].default_value=0; P_("grey")["Specular IOR Level"].default_value=.2
-P_("glass")["Roughness"].default_value=.02; P_("sol")["Coat Weight"].default_value=1.
+P_("glass")["Roughness"].default_value=.02; P_("sol")["Specular IOR Level"].default_value=.12
 P_("amb")["Emission Strength"].default_value=.4; P_("red")["Emission Strength"].default_value=.25; P_("redm")["Emission Strength"].default_value=.25
 b=[o for o in camp if o.name.startswith("Body")][0]; bv=b.modifiers.new("b","BEVEL"); bv.width=.9*IN; bv.segments=4; bv.limit_method="ANGLE"; bv.angle_limit=math.radians(9); bv.harden_normals=True
 for f in b.data.polygons: f.use_smooth=True
@@ -47,16 +47,16 @@ if LIT:
 def rod(a,b_,r,m="alu"):
     a_,c_=Vector(a)*IN,Vector(b_)*IN; bpy.ops.mesh.primitive_cylinder_add(vertices=20,radius=r*IN,depth=(c_-a_).length,location=(a_+c_)/2,rotation=(c_-a_).to_track_quat("Z","Y").to_euler()); o=bpy.context.object; o.data.materials.append(M[m]); return o
 if "noawn" not in A:
-    M["cloth"]=G["mat"]("Awning cloth",(.42,.43,.42),.9); pr=86; aw0,aw1,az0=G["aw0"],G["aw1"],G["az0"]; zf=az0-pr*.16; n=24
+    M["barw"]=G["mat"]("Awning bar white",(.78,.78,.765),.28); M["cloth"]=G["mat"]("Awning cloth",(.17,.175,.18),.95); pr=86; aw0,aw1,az0=G["aw0"],G["aw1"],G["az0"]; zf=az0-pr*.16; n=24
     v=[]; f=[]
     for i in range(n+1):
-        for k in range(9): t=k/8; x=aw0+2+(aw1-aw0-4)*i/n; v.append((x,4-(pr+4)*t,az0+4+(zf+2.4-az0-4)*t-1.6*math.sin(math.pi*t)))
+        for k in range(9): t=k/8; x=aw0+2+(aw1-aw0-4)*i/n; v.append((x,4-(pr+4)*t,az0+4+(zf+2.4-az0-4)*t-1.1*math.sin(math.pi*t)))
     for i in range(n):
         for k in range(8): f.append((i*9+k,i*9+k+1,i*9+10+k,i*9+9+k))
     c=G["mesh"]("Cloth",[(x,48+(y-4.05-48+4)/G["KY"] if 0 else 48+(y+0-48)/G["KY"],z) for x,y,z in v],f,"cloth"); [setattr(q,"use_smooth",True) for q in c.data.polygons]
-    G["box"]("Front bar",aw0+.6,aw1-.6,48+(-pr-1.6-48)/G["KY"],48+(-pr-48)/G["KY"],zf,zf+3.6,"white",.4)
+    G["box"]("Front bar",aw0+.6,aw1-.6,48+(-pr-1.6-48)/G["KY"],48+(-pr-48)/G["KY"],zf,zf+3.6,"barw",.4)
     for x,s_ in ((aw0+6,1),(aw1-6,-1)):
-        rod((x,-pr-.8,zf+.5),(x,-pr-.8,-33),.6); e=(x+s_*18,-pr*.5,(az0+zf)/2+1.2); rod((x,4,az0+1.5),e,.7); rod(e,(x,-pr,zf+1.4),.7)
+        rod((x,-pr-.8,zf+.5),(x,-pr-.8,-33),.6); e=(x+s_*18,-pr*.5,(az0+zf)/2+.3); rod((x,4,az0+2.2),e,.7); rod(e,(x,-pr,zf+.7),.7)      # arms hug the underside of the cloth: a gap there looks like a see-through awning
     if LIT:
         d=bpy.data.lights.new("Awning LED","AREA"); d.shape="RECTANGLE"; d.size=(aw1-aw0)*IN*.9; d.size_y=.03; d.energy=34; d.color=(1,.56,.26); o=bpy.data.objects.new("Awning LED",d); sc.collection.objects.link(o); o.location=((aw0+aw1)/2*IN,1.5*IN,(az0-1)*IN); o.rotation_euler=(math.radians(-22),0,0)
 # ---- stabilizers and tongue jack down on the real ground (its shape is worked out here)
@@ -244,7 +244,7 @@ if "film" in A:      # film <slide|orbit> <seconds>
         for o_ in G["sl"]:
             if o_.name.startswith(("Leg","Foot")): o_.parent=hinge; o_.matrix_parent_inverse=Matrix.Translation(-hinge.location)
             else: o_.parent=box_
-        G["face"].hide_render=True
+        G["face"].hide_render=True; [setattr(o_,"hide_render",True) for o_ in G.get("rear_face",[])]
         for f_ in range(1,N+1):
             u=(f_-1)/(N-1); box_.location.x=y_["travel"]*IN*(1-ez(clamp((u-.08)/.5))); box_.keyframe_insert("location",frame=f_); k=ez(clamp((u-.6)/.25)); hinge.rotation_euler=(0,math.radians(-84*(1-k)),0); hinge.scale=(1,1,.55+.45*ez(clamp((u-.72)/.18))); hinge.keyframe_insert("rotation_euler",frame=f_); hinge.keyframe_insert("scale",frame=f_)
     P0=Vector(p); Q0=Vector(q)

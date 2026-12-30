@@ -25,7 +25,7 @@ LAB="a golden Labrador"; WARM="The trailer's windows glow warm. "
 RD="The road is ordinary old asphalt with faded lines, its edge is uneven, with gravel and dirt washed onto it and tufts of grass and weeds growing in. "
 D|={
 "home-tall":DUSK+f"A mountain campsite in the Blue Ridge, dark trees and soft blue ridges far away, a bit of pink low in the sky. {WARM}A couple sits in two camp chairs by a small campfire in a ring of stones, {LAB} lies next to them. Uneven gravel and patchy grass. Open calm sky above. ",
-"R-top-wide":MIST+f"An Appalachian river campsite in October, red, orange and gold trees on the far bank, a shallow rocky river behind the trailer, wet fallen leaves on the ground. A father sits at a wooden picnic table with a mug, {LAB} lies beside the table. Open sky above. ",
+"R-top-wide":MIST+f"An Appalachian river campsite in October, red, orange and gold trees on the far bank, a shallow rocky river behind the trailer, wet fallen leaves on the ground. A father sits at a wooden picnic table with a mug, {LAB} lies on the ground next to the bench. The table top is empty. Open sky above. ",
 "R-top-tall":MIST+f"An Appalachian river campsite in October, red, orange and gold trees on the hills behind, wet fallen leaves on the ground. A father and daughter sit at a wooden picnic table, {LAB} sits beside them. Open sky above. ",
 "L-top-wide":AFTER+f"An Atlantic barrier island campsite, tall sand dunes with sea oats behind the trailer, a strip of ocean, plain uneven sand with footprints. {WARM}Left of the trailer a mother in a light shirt and long trousers walks with a small boy in a t-shirt and shorts, seen from behind, {LAB} walks beside them. Nothing else stands on the sand. Open sky above. ",
 "L-top-tall":AFTER+f"An Atlantic barrier island campsite, tall sand dunes with sea oats behind the trailer, plain uneven sand. {WARM}A mother and a small boy in a t-shirt and shorts stand near the awning looking at the dunes. Open sky above. ",
@@ -41,7 +41,7 @@ D|={
 "L-oregon":AFTER+f"A grassy bluff above the Pacific, waves and sea stacks far below, wind-shaped shore pines, gray-pink evening clouds. {WARM}A woman in a red rain jacket and {LAB} walk toward the trailer. ",
 "L-liveoak":DUSK+f"A sandy campsite under giant coastal live oaks with hanging Spanish moss, marsh and water behind. {WARM}A family of four eats at a wooden picnic table. ",
 "S-parkway":AFTER+f"A southern Appalachian forest in early summer, pink rhododendron in bloom, green mossy rocks, tall trees. {WARM}A young couple cooks on a small camp stove at a wooden picnic table, {LAB} sits watching. ",
-"S-joshua":SUN+f"The Mojave desert seen from slightly above, Joshua trees, low piles of boulders far away, sandy ground. {WARM}Three friends sit on camp chairs. ",
+"S-joshua":SUN+f"The Mojave desert seen from slightly above, Joshua trees, low piles of boulders far away, sandy ground. A soft, even pink and orange evening sky with a few faint clouds. {WARM}Three friends sit on camp chairs. ",
 "tow-desert":AFTER+"An empty two-lane desert highway, red mesas and mountains ahead, low sagebrush. A dark gray electric SUV without any badge pulls the white trailer. "+RD+"No other vehicles. ",
 "tow-parkway":AFTER+"A quiet two-lane Blue Ridge mountain road with fall color on the hills and layered blue mountains far away. A dark gray electric SUV without any badge pulls the white trailer. "+RD+"Beside the road is a rough shoulder of loose gravel and dirt with small stones, weeds and uneven grass. No other trailers or campers anywhere. ",
 "tow-coast":AFTER+"A Pacific coast road with cliffs, ocean and surf beside it, dry golden grass. A dark gray electric SUV without any badge pulls the white trailer. "+RD+"No other vehicles. ",
@@ -106,7 +106,14 @@ def phone(img,blur,grain,con,sat,seed=1):
 def skirt(a,k):
     v,lo=a.max(2),a.min(2); s=(v-lo)/np.maximum(v,1e-3); st=lambda x,e0,e1:(lambda t:t*t*(3-2*t))(np.clip((x-e0)/(e1-e0),0,1))
     w=k*(1-st(v,.52,.66))*(1-st(s,.68,.8)); w=np.asarray(Image.fromarray((w*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32)/255
+    navy=k*(1-st(v,.34,.46))*st(a[...,2]-a[...,0],.015,.05); w=np.maximum(w,np.asarray(Image.fromarray((navy*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32)/255)      # the shaded part of the skirt goes navy under a blue sky: charcoal too
     y=(a*[.2126,.7152,.0722]).sum(2,keepdims=True); g=y*np.array([.97,1.0,1.06],np.float32); return a+(g-a)*(w*.86)[...,None]
+def no_glow(p,m):
+    """A thin pale line around the camper against dark trees: put the local background there instead. Only the upper part, only where it is brighter than what is around it."""
+    h,w=m.shape; bl=lambda q,r:np.asarray(Image.fromarray((np.clip(q,0,1)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32)/255
+    near=np.asarray(Image.fromarray(((m>.02)*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(25))).astype(np.float32)/255; o=1-near; n=bl(o,9); bg=bl(p*o[...,None],9)/np.maximum(n,.02)[...,None]
+    ys=np.where((m>.5).any(1))[0]; y0,y1=ys.min(),ys.max(); up=np.clip((y0+.6*(y1-y0)-np.arange(h))/20,0,1)[:,None]; d=p.mean(2)-bg.mean(2)
+    f=bl(near,1.5)*np.clip((d-.02)/.05,0,1)*np.clip(n/.06,0,1)*up*np.clip((.47-bg.mean(2))/.1,0,1); f=bl(f,.8)[...,None]; return p*(1-f)+bg*f
 MATCH=.55      # how far the camper's light follows the scene (0 = as rendered, 1 = all the way)
 def scene_light(base,photo,m):
     """The camper was lit by the plain 3D scene. Compare that scene with the painted one all around the camper (sky, trees, ground) and give back the exposure and color change (the designer, 2026-12-29: match the light)."""
@@ -134,7 +141,10 @@ def held(n,W,H):
     z=Image.fromarray(z).filter(ImageFilter.GaussianBlur(10)); from PIL import ImageChops
     cam=Image.open(B/f"{n}-mask.png").split()[-1].resize((W,H),Image.LANCZOS)
     if (B/f"{n}-car.png").exists(): cam=ImageChops.subtract(cam,Image.open(B/f"{n}-car.png").split()[-1].resize((W,H),Image.LANCZOS))
-    cam=cam.filter(ImageFilter.MaxFilter(3))
+    # a strip above the roof and a thin edge all around stay as painted: this pass kept inventing air conditioners, racks and extra hitch parts there (2026-12-30)
+    c=np.asarray(cam)>100; up=c.copy(); s=max(8,round(.024*max(W,H)))
+    for q in range(1,s+1): up[:-q]|=c[q:]
+    up=Image.fromarray((up*212).astype(np.uint8)).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(5)); cam=ImageChops.lighter(cam.filter(ImageFilter.MaxFilter(3)),up)
     return ImageChops.lighter(ImageChops.lighter(z,Image.eval(a,lambda v:round(v*PICKUP))),cam)
 def make(n,seed,d=.45,final=False,redo=False):
     global W,H
@@ -164,6 +174,7 @@ def make(n,seed,d=.45,final=False,redo=False):
         for z_,sr_,st_ in Zs: p_=zone_ground(p_,a_,z_,m,sr_,st_,cf.get("hp",1.2))
     if cf.get("clone"): p_=clone_zone(p_,cf["zone"],m)
     b_=np.asarray(Image.open(B/f"{n}.png").convert("RGB").resize((W,H),Image.LANCZOS)).astype(np.float32)/255; g_,c_=scene_light(b_,p_,m); print("light",round(g_,2),[round(v,2) for v in c_],flush=True)
+    p_=no_glow(p_,m)
     cam=fit_camper(skirt(a_,m),m,g_,c_)      # charcoal skirt first, then the light, so the lit windows are not grayed
     c=cam*m[...,None]+p_*(1-m[...,None])
     out=Image.fromarray((np.clip(c,0,1)*255+.5).astype(np.uint8)); out=out.crop((0,0,W,round(H*CROP.get(n,1)))); small=T/f"{n}-{seed}.png"; out.save(small)
