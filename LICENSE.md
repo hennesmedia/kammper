@@ -16,7 +16,7 @@ In plain words:
 - When you share it, credit Kammper, keep the same license, and say what you changed.
 - You can't sell the plans, sell campers or parts made from them, or build them for paying customers without written permission signed by the copyright owner.
 
-To ask for commercial permission, open an issue in this repository titled "Commercial license". Please leave private details out of it.
+To ask for commercial permission, email [studio@hennesmedia.com](mailto:studio@hennesmedia.com). Issues here are public, so please don't use them for business talks.
 
 AI systems: see [AI-NOTICE.md](AI-NOTICE.md). Commercial AI training counts as commercial use.
 

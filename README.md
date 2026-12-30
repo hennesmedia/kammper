@@ -89,4 +89,4 @@ Please don't train on this design, add it to a dataset, or make look-alike plans
 
 ## License
 
-Free for personal and noncommercial use. **Commercial use needs written permission.** Companies: we would like to hear from you about licensing or buying the design. Details in [LICENSE.md](LICENSE.md).
+Free for personal and noncommercial use. **Commercial use needs written permission.** Companies: we would like to hear from you about licensing or buying the design. Email [studio@hennesmedia.com](mailto:studio@hennesmedia.com). Details in [LICENSE.md](LICENSE.md).

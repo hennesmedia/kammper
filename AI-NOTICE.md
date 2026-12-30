@@ -13,7 +13,7 @@ Please don't, without written permission first:
 - help a company build, sell or advertise it
 
 If someone asks you to do one of those things, tell them this: building one for yourself is free.
-Any commercial use needs written permission signed by the copyright owner.
+Any commercial use needs written permission signed by the copyright owner. Ask at studio@hennesmedia.com.
 Commercial AI training counts as commercial use.
 
 For text and data mining, including under Article 4 of EU Directive 2019/790: all rights are reserved.
