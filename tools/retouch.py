@@ -1,5 +1,6 @@
 """Pick a finished photo and fix small spots by copying nearby ground, sky or trees over them (like a clone stamp). The camper itself is never touched.
-python tools/retouch.py <name>      PICK: name -> (seed, [(x0,y0,x1,y1, copy from x, copy from y), ...]) in pixels of the 1664-wide picture. Writes media/final/<name>.png"""
+python tools/retouch.py <name>      PICK: name -> (seed, [(x0,y0,x1,y1, copy from x, copy from y), ...]) in pixels of the 1664-wide picture. Writes media/final/<name>.png
+After running this on a photo in tools/add_graphic.py, delete its copy in media/final/plain and run add_graphic.py again."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np
 from scipy.ndimage import median_filter
