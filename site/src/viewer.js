@@ -30,7 +30,7 @@ export async function start(root, base = '') {
     if (sysG[id]) return sysG[id]; const g = new THREE.Group();
     const mk = (k) => new THREE.MeshStandardMaterial({ color: COL[k] ?? 0x999999, roughness: 0.45, metalness: k === 'frame' || k === 'steel' ? 0.5 : 0.05 });
     for (const [n, b] of Object.entries(sys[id].boxes)) {
-      if (['slide', 'sofa', 'appl', 'well'].includes(b.g)) continue; const [x0, x1, y0, y1, z0, z1] = b.q; let geo, rot = 0;
+      if (['slide', 'sofa', 'appl', 'well', 'cover'].includes(b.g)) continue; const [x0, x1, y0, y1, z0, z1] = b.q; let geo, rot = 0;
       if (b.g === 'tire') { geo = new THREE.CylinderGeometry(14 * IN, 14 * IN, (n.startsWith('Spare') ? z1 - z0 : y1 - y0) * IN, 48); if (!n.startsWith('Spare')) rot = Math.PI / 2; }
       else if (n.startsWith('Propane')) geo = new THREE.CapsuleGeometry((x1 - x0) / 2 * IN, (z1 - z0 - (x1 - x0)) * IN, 8, 32);
       else geo = new THREE.BoxGeometry((x1 - x0) * IN, (z1 - z0) * IN, (y1 - y0) * IN);

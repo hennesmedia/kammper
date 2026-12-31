@@ -55,7 +55,7 @@ def build(p):
     else:
         q=it("shower"); dx=q["x"][0]+8; run("Shower drain","gray",.95,[(dx,79,3),(dx,79,-1.5),(dx,70,-2.4),(bx-4,69,-3),(bx-4,69,-5)],"Gray tank|Frame rail, road side|Black tank|Kitchen sink drain")
     kx=G0+12; ky=77 if f else 77
-    run("Kitchen sink drain","gray",.95,[(kx,78,29),(kx,78,20.8),(G1-15.8,78,19.6 if not f else 18),(G1-15.8,78,8.2),(G1-15.8,73.4,7.4),(G1-15.8,71.9,-1.8),(bx-10,69,-3.1),(bx-10,69,-5)],"Sink|Gray tank|Frame rail, road side|Battery")
+    run("Kitchen sink drain","gray",.95,[(kx,78,29),(kx,78,20.8),(G1-15.8,78,19.6 if not f else 18),(G1-15.8,78,8.2),(G1-15.8,74.6,7.4),(G1-15.8,74,-1.9),(bx-10,69,-3.1),(bx-10,69,-5)],"Sink|Gray tank|Frame rail, road side|Battery")
     run("Black outlet","black",1.6,[(bx+4,66,-14.6),(bx+4,74,-15.9),(bx+4,91.5,-16.3)],"Black tank"); run("Gray outlet","gray",1.2,[(bx-4,66,-14.4),(bx-4,75,-15.7),(bx+4,83,-16)],"Gray tank|Black outlet|Black tank")
     # water: blue cold, red hot
     P=(hx-6,76); run("Tank to pump","fresh",.45,[(fx+20,62,-14),(fx+20,70,-14),(P[0]-2,70.6,-10.6),(P[0]-2,70.6,-2),(P[0]-2,74.5,1)],"Fresh tank|Water pump|Frame rail, road side")
@@ -63,7 +63,7 @@ def build(p):
     run("Hot to kitchen sink","hot",.4,[(hx+2,76.5,17+DZ),(hx-1.2,75.6,17+DZ),(hx-1.2,75.6,26.6),(G0+18,75.8,28),(G0+18,79,29.4)],"Water heater|Sink|Cooktop|Cold to kitchen sink|Kitchen sink drain")
     wy=22 if not s else 22
     run("Cold to bathroom","fresh",.4,[(P[0]+1,74.2,3),(P[0]+1,72.6,-1),(cw,60,-1.4),(cw,28,-1.4),(cw,12,-1.4),(cw,7,10),(cw,7,26)],"Water pump|Tank to pump|Tire cover door side|Kitchen sink drain"); run("Cold to toilet","fresh",.35,[(cw,30,-1.4),(tx-4,30,-1.2),(tx-4,20,-1.2),(tx-4,14,2)],"Cold to bathroom|Toilet|Bathroom sink drain|Toilet drop|Shower drain|Hot to bathroom")
-    run("Hot to bathroom","hot",.4,[(hx+1,75.6,17.5),(hx+1,75.6,12),(hx-.8,73.9,10),(hx-.8,72.4,-1),(hw,58,-1.4),(hw,12,-1.4),(hw,7,10),(hw,7,26)],"Water heater|Water pump|Cold to bathroom|Tire cover door side|Hot to kitchen sink|Kitchen sink drain|Cold to kitchen sink")
+    run("Hot to bathroom","hot",.4,[(hx+1,75.6,17.5),(hx+1,75.6,12),(hx-.1,74.2,10),(hx-.1,73.2,-1),(hw,58,-1.4),(hw,12,-1.4),(hw,7,10),(hw,7,26)],"Water heater|Water pump|Cold to bathroom|Tire cover door side|Hot to kitchen sink|Kitchen sink drain|Cold to kitchen sink")
     if not s:
         q=it("shower"); x=q["x"][0]+3; run("Cold to shower","fresh",.4,[(cw,58,-1.4),(x,62,-1),(x,89.2,-.9),(x,89.2,42)],"Cold to bathroom|Hot to bathroom|Shower drain|Kitchen sink drain|Tire cover road side"); run("Hot to shower","hot",.4,[(hw,56,-1.4),(x+2,60.4,-1),(x+2,89.2,-.9),(x+2,89.2,42)],"Hot to bathroom|Cold to bathroom|Shower drain|Cold to shower|Kitchen sink drain|Tire cover road side")
     run("City water inlet","fresh",.4,[(G1-15,92,24),(G1-15,87.5,24),(G1-15,87.5,7),(G1-15,79,7),(P[0]+2,78.7,6.8),(P[0]+2,78.5,5)],"Water pump|Tire cover road side|Cold to water heater|Kitchen sink drain|Water heater")
@@ -103,18 +103,25 @@ def outside(p,B,N,b,run,it,G0,G1,P,hw,cw,bx,fx,a0,a1,f,s):
     # hookup row, low: center 8 in above the floor (36 in off the ground), above the orange line. Slides: under the road-side sofa, far from the battery and inverter. Fixed bed: under the car charger, water caps at the back, 12 in+ from the heater door.
     cx={"50 amp":36,"Internet":42,"City":48,"Fill":54} if not f else {"City":93.5,"Fill":99.5,"Internet":105.5,"50 amp":111.5}
     for nm_,g_ in (("Fill","fresh"),("City","fresh"),("Internet","elec"),("50 amp","elec")): b(f"{nm_} cap box",g_,cx[nm_]-2.2,cx[nm_]+2.2,ys(cx[nm_])-1.6,ys(cx[nm_]),RZ-2.2,RZ+2.2)
-    fx0=cx["Fill"]; cx0=cx["City"]; tp=fx0+44 if not f else 114.0      # x where the fill drops to the tank top
-    run("City water inlet","fresh",.4,[(cx0,ys(cx0)-.7,RZ),(cx0,ys(cx0)-3,8.8),(cx0,69.6,8.8),(P[0]+2,69.6,8.8),(P[0]+2,76,8.8),(P[0]+2,76,5)],"City cap box|Water pump|Tire cover road side|Cold to water heater|Kitchen sink drain|Water heater")
-    run("Fresh water fill (drop)","fresh",.8,[(fx0,ys(fx0)-1.0,RZ),(fx0,ys(fx0)-4,7.8),(fx0,71,6.6),(tp,71,3.0),(tp,71,-3.1),(tp,66,-3.6),(tp,62.5,-5.4)],"Fill cap box|Fresh tank")
-    xv=96 if not f else 124; xe_=fx0-2 if not f else fx0-2
-    run("Fresh tank vent","fresh",.3,[(xv,60,-5),(xv,68,-3.5),(xv,68,10.6),(xe_,68,10.6),(xe_,ys(xe_)-.6,10.6),(xe_,ys(xe_)-.6,9.4)],"Fresh tank|Fill cap box")
+    # city water, fill and vent stay out of the room (the designer, 2026-12-30): along the wall (under the sofa, or under a low cover), across the back end of the kitchen, then low inside the cabinet
+    fx0=cx["Fill"]; cx0=cx["City"]; px=P[0]-6.6
+    if not f:
+        run("City water inlet","fresh",.4,[(cx0,ys(cx0)-.7,RZ),(cx0,86.6,8.8),(83.9,86.6,8.8),(83.9,74.4,8.8),(83.9,74.4,4.5),(px,74.4,4.5),(px+1.5,75,4)],"City cap box|Water pump")
+        run("Fresh water fill (drop)","fresh",.8,[(fx0,ys(fx0)-1.0,RZ),(fx0,88.2,7.8),(83.4,88.2,7.3),(83.4,77.6,7.0),(83.4,77.6,4.4),(91.5,77.6,3.0),(91.5,77.6,-3.05),(91.5,66,-3.4),(91.5,62.5,-5.4)],"Fill cap box|Fresh tank")
+        run("Fresh tank vent","fresh",.3,[(95,60,-5),(95,66,-3.5),(95,75.6,-3.2),(95,75.6,5),(82.7,75.6,5.4),(82.7,75.6,10.1),(82.7,88.5,10.2),(fx0-2,88.5,10.4),(fx0-2,ys(fx0-2)-.6,9.4)],"Fresh tank|Fill cap box")
+    else:
+        run("City water inlet","fresh",.4,[(cx0,ys(cx0)-.7,RZ),(cx0,74.4,8.8),(cx0,74.4,4.5),(px,74.4,4.5),(px+1.5,75,4)],"City cap box|Water pump")
+        run("Fresh water fill (drop)","fresh",.8,[(fx0,ys(fx0)-1.0,RZ),(fx0,77.6,7.0),(fx0,77.6,4.4),(108.8,77.6,3.0),(108.8,77.6,-3.05),(112.6,66,-3.4),(112.6,62.5,-5.4)],"Fill cap box|Fresh tank")
+        run("Fresh tank vent","fresh",.3,[(115.5,60,-5),(115.5,66,-3.5),(110.9,75.6,-3.2),(110.9,75.6,5),(fx0-2,75.6,5.4),(fx0-2,75.6,10.1),(fx0-2,ys(fx0-2)-.6,10.3),(fx0-2,ys(fx0-2)-.6,9.4)],"Fresh tank|Fill cap box")
+    if p["id"] in "LS": b("Pipe cover, wall","cover",45.5,84.4,85.8,89.6,6.1,11.4); b("Pipe cover, kitchen end","cover",82,84.4,72.6,79.1,.1,11.4); b("Pipe cover, over the tire","cover",82,84.4,79.2,85.7,6.1,11.4)      # no sofa on this side to hide them
+    if s: b("Pipe cover, warm air","cover",38.6,42.5,24.95,29.4,.1,7)      # between the sofa and the folding stool
     # b: heater's own vented door, 15 x 15, shares its top edge with the car charger door (z 28.6)
     b("Water heater vent collar","hot",G1-14,G1-1.5,90,ys(G1),7+DZ,19.5+DZ)
     # c: black tank rinse, 6 1/2 in ahead of the sewer outlet, low in the skirt and far from the fill
     xr=bx+10.5; b("Black rinse fitting","black",xr-1.5,xr+1.5,90.3,91.8,-13.5,-10.5); run("Black tank rinse","black",.4,[(xr,90.4,-12),(xr,70,-12)],"Black rinse fitting|Black tank")
     # d: 50 amp inlet behind its cap, cable to the breaker panel
     yw5=min(88.4,ys(cx["50 amp"])-.9)
-    run("Shore power cable","elec",.4,[(cx["50 amp"],ys(cx["50 amp"])-.6,RZ),(cx["50 amp"],yw5,13),(cx["50 amp"],yw5,50),(G1-5,yw5,50),(G1-5,88.4,53),(G1-5,88.4,62)],"50 amp cap box|Breaker panel")
+    run("Shore power cable","elec",.4,[(cx["50 amp"],ys(cx["50 amp"])-.6,RZ),(cx["50 amp"],yw5,13),(cx["50 amp"],yw5,50),*([(60,89.2,50)] if not f else []),(G1-5,yw5 if f else 88.4,50),(G1-5,88.4,53),(G1-5,88.4,62)],"50 amp cap box|Breaker panel")
     # f: sewer hose box, a sealed tube with its own door and drain; road side on all four layouts
     hc=9.25 if not f else 9.0; yE=ys(hc)-.2; yS=14 if not f else yE-49
     b("Sewer hose tube","hose",hc-2.75,hc+2.75,yS,yE,3.2,8.7); run("Sewer hose box drain","hose",.35,[(hc,yE-1.5,3.5),(hc,yE-1.5,-1),(hc,yE-1.5,-10.8)],"Sewer hose tube")
@@ -193,13 +200,13 @@ if __name__=="__main__":
         for i,a in enumerate(n):
             for c in n[i+1:]:
                 (g,q),(h,w)=B[a],B[c]
-                if frozenset((g,h)) in OKP: continue
+                if frozenset((g,h)) in OKP or "cover" in (g,h) and (a+c).count("cap box"): continue
                 o=[min(q[2*k+1],w[2*k+1])-max(q[2*k],w[2*k]) for k in range(3)]
                 if min(o)>.03: bad.append((a,c,[round(v,1) for v in o]))
         S={k:list(seg(v[2])) for k,v in N.items()}; nm=list(N)
         for a in nm:
             for c,(h,q) in B.items():
-                if c in N[a][3]: continue
+                if c in N[a][3] or h=="cover": continue
                 d,at=min((math.dist(t,[min(max(t[k],q[2*k]),q[2*k+1]) for k in range(3)]),t) for t in S[a])
                 if d<N[a][1]-.03: bad.append((a,c,round(N[a][1]-d,2),[round(v,1) for v in at]))
             for c in nm[nm.index(a)+1:]:
@@ -221,6 +228,12 @@ if __name__=="__main__":
                 if z<5 or not 1.2<x<p["length"]-1.2 or a in ("Furnace air in and exhaust","AC drain"): continue
                 o=abs(y-48); lim=min(hf(x),hf(x)-1.3*(z+r-(tp(x)-cz(x)))) if z+r>tp(x)-cz(x) else hf(x)
                 if o+r>lim+.05 or z+r>tp(x)+.05: bad.append((a,"OUTSIDE SKIN",round(o+r-lim,2),[round(v,1) for v in t])); break
+        # nothing may cross the open room: below the windows every pipe and wire has to be inside a piece of furniture, or within 3 in of a wall
+        room=[(*i["x"],*i["y"],99) for i in p["items"]]+[(*q[:4],q[5]) for h,q in B.values() if h in ("cover","well")]
+        inside=lambda x,y,z:any(q[0]-.8<=x<=q[1]+.8 and q[2]-.35<=y<=q[3]+.35 and z<=q[4] for q in room)
+        for a in nm:
+            hit=[t for t in S[a] if .3<=t[2]<=54 and 2<t[0]<p["nose_from"]-3 and abs(t[1]-48)<hf(t[0])-3 and not (inside(t[0],t[1]-N[a][1],t[2]) and inside(t[0],t[1]+N[a][1],t[2]))]
+            if hit: bad.append((a,"IN THE OPEN ROOM",len(hit)//2,"in, from",[round(v,1) for v in hit[0]],"to",[round(v,1) for v in hit[-1]]))
         up=[k for k in N if "drain" in k.lower() or "outlet" in k or "drop" in k for z in [[q[2] for q in N[k][2]]] if any(b>=a for a,b in zip(z,z[1:]))]
         gal=lambda k:round((lambda q:(q[1]-q[0])*(q[3]-q[2])*(q[5]-q[4])/231*.92)(B[k][1]))
         OUT[p["id"]]=dict(name=p["name"],parts=len(B),runs=len(N),clashes=bad,uphill_drains=up,gallons={k:gal(k+" tank") for k in ("Fresh","Gray","Black")},boxes={k:dict(g=g,q=q) for k,(g,q) in B.items()},pipes={k:dict(g=v[0],r=v[1],p=v[2]) for k,v in N.items()})

@@ -69,7 +69,7 @@ def make(p):
         elif k in ("fridge","pass"): pass
         elif hw: add(f"{i.get('label',k)}".capitalize(),box(x0,x1,y0,y1,*hw),"soft" if k in ("sofa","bench","ubench") else "wood")
     # every tank, box and pipe from the systems check
-    CM=dict(hose="black",cord="elec",vent="gray",chain="steel",hitch="steel",handle="steel",axle="frame",jack="frame",guard="steel",rail="frame",appl="steel",bath="steel",well="shell",tire="tire",steel="steel")
+    CM=dict(cover="wood",hose="black",cord="elec",vent="gray",chain="steel",hitch="steel",handle="steel",axle="frame",jack="frame",guard="steel",rail="frame",appl="steel",bath="steel",well="shell",tire="tire",steel="steel")
     for n,q in SY[p["id"]]["boxes"].items():
         if q["g"] in ("slide","sofa"): continue
         x0,x1,y0,y1,z0,z1=q["q"]

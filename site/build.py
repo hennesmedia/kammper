@@ -336,6 +336,23 @@ def graphics():
     return f'''<section class="sec art" id="graphics" data-pick><div class="wrap"><div class="grid" style="margin-bottom:1.8rem"><h2 class="half-l" data-r>Put your own mark on it</h2><p class="lead half-r" data-r style="--i:1">The sides are plain white, so they are ready for vinyl. Try one of our six drawings, or bring your own.</p></div><div class="seg" role="group" aria-label="Side graphic">{b}</div></div><div class="art-stage">{p}</div><p class="wrap small muted">Drawn at full size, 24 ft long. They are shown on a slide-out. Windows sit in different places on each camper and each side, so move the art to fit before you cut it.</p></section>'''
 
 
+# ------------------------------------------------------------------ inside choices (pictures from the light furniture study, media/options)
+CAB = {"kitchen-green": "Solid green", "kitchen-light": "Solid warm gray", "kitchen-oak": "Oak-look vinyl", "kitchen-print": "Printed vinyl"}
+BUNK = {"bunks-green": "Real wood", "bunks-oak": "Oak-look vinyl"}
+
+
+def inside():
+    def pick(d, label, alt, sizes):
+        b = "".join(f'<button type="button" data-g="{k}" aria-pressed="{str(i == 0).lower()}">{n}</button>' for i, (k, n) in enumerate(d.items()))
+        f = "".join(f'<figure data-art="{k}"{"" if i == 0 else " hidden"}>{pic("options/" + k, alt.format(n.lower()), sizes=sizes)}</figure>' for i, (k, n) in enumerate(d.items()))
+        return f'<div class="seg" role="group" aria-label="{label}">{b}</div>', f
+    kb, kf = pick(CAB, "Cabinet finish", "Travel trailer kitchen and sofa with cabinets in {}", "(max-width:1760px) 100vw, 1760px")
+    bb, bf = pick(BUNK, "Bunk rail finish", "Travel trailer bunk beds with rails in {} and an aluminum ladder", "(max-width:960px) 100vw, 58vw")
+    return f'''<section class="sec opts" id="inside"><div data-pick><div class="wrap"><div class="grid" style="margin-bottom:1.8rem"><h2 class="half-l" data-r>Choose your cabinets</h2><p class="lead half-r" data-r style="--i:1">Light fiberglass on an aluminum frame. Pick a solid color, or wrap the fronts in vinyl and change them later.</p></div>{kb}</div><div class="opt-stage">{kf}</div></div>
+<div class="wrap grid bunk" data-pick><div class="bunk-t"><h2>Then the bunks</h2><p style="margin:1rem 0 1.4rem">Aluminum frames, wood slats and a store-bought aluminum ladder. The rails can be real wood with cut-outs, or solid panels in oak-look vinyl.</p>{bb}</div><div class="bunk-p">{bf}</div></div>
+<p class="wrap small muted" style="margin-top:1.6rem">New ideas, drawn in the slide-out with the U sofa. They are not in the plans, drawings or weights yet.</p></section>'''
+
+
 # ------------------------------------------------------------------ all campers
 s = head("EV travel trailer floor plans: four family layouts | Kammper", "Compare four aerodynamic EV travel trailers with bunks: a fixed queen bed or a slide-out bed, with a U sofa, L sofa or long sofa. Free plans for each.", True, "campers.html", "U-lakepines",
          [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"Kammper {PL[k]['name']}"} for i, k in enumerate("RULS")]}])
@@ -348,7 +365,7 @@ for i, k in enumerate("RULS"):
 cmp_ = [("Sleeps", lambda k: INFO[k]["sl"].replace("Sleeps ", "")), ("Main bed", lambda k: "Queen, always made" if k == "R" else "Queen, slides out 53 in"), ("Seats", lambda k: dict(R="Dinette for four", U="Sofa on three sides", L="L-shaped sofa", S="Long sofa and an end seat")[k]),
         ("Bathroom", lambda k: "One wet room" if k == "S" else "Shower and toilet in separate rooms"), ("Body length", lambda k: ft(PL[k]["length"])), ("Ready to camp", lambda k: f"About {round(W[k]['loaded'], -1):,} lb"), ("Less gas than a box", lambda k: f"{M[k]['saves']['fuel_pct']}%")]
 s += f"""<section class="sec wrap"><h2 data-r style="margin-bottom:2rem">Side by side</h2><div class="tw" data-r><table><thead><tr><th></th>{"".join(f"<th>{PL[k]['name']}</th>" for k in "RULS")}</tr></thead><tbody>{"".join(f"<tr><th>{a}</th>{''.join(f'<td>{b(k)}</td>' for k in 'RULS')}</tr>" for a, b in cmp_)}</tbody></table></div></section>
-""" + viewer(h="Walk around all four") + graphics()
+""" + viewer(h="Walk around all four") + inside() + graphics()
 write("campers.html", s + foot("L-liveoak", "Travel trailer under live oaks at dusk with every light glowing"))
 
 # ------------------------------------------------------------------ savings
