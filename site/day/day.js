@@ -36,7 +36,7 @@
     const ca = w / g, ia = 2048 / 1142, tall = ca < 1, fx = tall ? Math.max(.62, ca / ia) : Math.min(1, ca / ia), fy = tall ? fx * ia / ca : Math.min(1, ia / ca), px = tall ? .3 : .5; gl.uniform4f(u.fit, fx, fy, (1 - fx) * px, 0); }      // the ground always shows; a wide window loses sky, a phone loses some of the sides and gets more sky
   const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } };
   function draw(ms) {
-    raf = 0; if (!seen || document.hidden) return;
+    raf = 0; if (!seen || document.hidden || document.querySelector('dialog.film[open]')) return;
     if (last && ms - last < 30) { raf = requestAnimationFrame(draw); return; }      // about 30 pictures a second is plenty
     const dt = last ? Math.min(100, ms - last) : 0, A = S[at], B = S[(at + 1) % S.length]; last = ms;
     if (!has(A) || !T.mask.tex) { raf = requestAnimationFrame(draw); return; }

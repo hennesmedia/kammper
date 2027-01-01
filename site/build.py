@@ -87,6 +87,13 @@ def day():
             '<button class="ctl" type="button" data-play aria-label="Pause the moving picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-play" d="M8 4.8v14.4L19.5 12z"/></svg></button><script src="BASEday/day.js" defer></script>')
 
 
+def film():
+    """The launch film: a button in the hero opens it over the whole screen, with sound. Without JavaScript the link opens the file. Keep the file under 24 MB: pub-online.sh shrinks bigger ones and drops their sound."""
+    shutil.copy(ME / "film/kammper-film.mp4", D / "video/kammper-film.mp4")
+    return ('<a class="btn play" href="BASEvideo/kammper-film.mp4" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Watch the launch video</a>',
+            '<dialog class="film" aria-label="The Kammper film"><video controls playsinline preload="none" width="1920" height="1080" src="BASEvideo/kammper-film.mp4"></video><button type="button" class="film-x" aria-label="Close the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>')
+
+
 def top(k, first=True):
     """The picture behind the words at the top: a wide one, and a tall one for phones."""
     n, tone, where = TOP[k]
@@ -142,6 +149,11 @@ IC = dict(
     weight=svg('<path d="M6 9h12l2 11H4z"/><circle cx="12" cy="6" r="2.6"/>'),
     fuel=svg('<path d="M12 3c4 5 6 7.600 6 11a6 6 0 0 1-12 0c0-3.400 2-6 6-11z"/>'),
     bike=svg('<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l4 8H6"/>'))
+
+
+def see(k):
+    """The button that opens a camper's own page."""
+    return "See the " + dict(R="fixed bed", U="U sofa", L="L sofa", S="long sofa")[k] + " camper"
 
 
 def btn(t, u, c=""):
@@ -316,12 +328,12 @@ faq = '<div class="faq">' + "".join(f"<details data-r><summary><h3>{a}</h3></sum
 s = head("EV travel trailer shaped to go farther | Kammper",
          f"An aerodynamic EV travel trailer design for families. In our computer test, an electric SUV or pickup tows it {FAR} farther on a charge. Four layouts, free plans.",
          ld=[{"@type": "WebSite", "name": "Kammper", "url": SET["url"].rstrip("/") + "/", "description": "An aerodynamic EV travel trailer design with free plans", "publisher": MAKER, "copyrightHolder": MAKER}, FQ])
-s += f"""<section class="hero day" data-tone="light" data-day="BASEday/">{day()}<div class="say"><h1 data-r>The camper that goes farther</h1><p class="lead" data-r style="--i:1">An EV travel trailer for families, shaped for the wind. In our computer test, an electric SUV or pickup tows it {FAR} farther on a charge than an ordinary trailer the same size.</p><div class="btns" data-r style="--i:2">{btn("See the campers", "campers.html")}{btn("Work out your savings", "#save", "alt")}</div></div></section>
+s += f"""<section class="hero day" data-tone="light" data-day="BASEday/">{day()}<div class="say"><div class="biglogo" aria-hidden="true">{LOGO}</div><h1 data-r>The camper that goes farther</h1><p class="lead" data-r style="--i:1">An EV travel trailer for families, shaped for the wind. In our computer test, an electric SUV or pickup tows it {FAR} farther on a charge than an ordinary trailer the same size.</p><div class="btns" data-r style="--i:2">{film()[0]}{btn("Work out your savings", "#save", "alt")}</div></div>{film()[1]}</section>
 <section class="sec wrap" id="save"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>See what the shape saves you</h2><p class="lead half-r" data-r style="--i:1">Same size and weight as an ordinary trailer. Only the shape is different. Pick what you drive.</p></div>{SA.tool()}<p class="small muted" style="margin-top:1.2rem">Estimates at 65 mph on flat road. <a class="txt" href="savings.html">How we worked it out, and every vehicle side by side</a></p></section>
 <section class="sec wrap"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>What the shape gives you</h2><p class="lead half-r" data-r style="--i:1">Kammper against an ordinary trailer of the same size and weight. All of it comes from our computer wind test, on flat road.</p></div>{SA.advantage()}</section>
 <section class="dark"><div class="wrap sec"><div class="grid" style="align-items:center"><div class="col-l" data-r><h2>Torque is easy. Air is the hard part.</h2><p class="lead" style="margin-top:1.4rem">An electric truck barely feels a trailer pulling away from a light. The long, steady stretch is what drains it.</p><p style="margin-top:1.2rem">At highway speed about {100 * EV0["air"] / EV0["hp"]:.0f}% of the work is pushing air. A boxy trailer makes that worse every mile, so the shape matters most on the longest days.</p></div><div class="col-r" data-r style="--i:1">{SA.curve()}</div></div></div><div class="clip" data-r>{pic("silverado-front", "Silverado EV towing the Kammper aerodynamic travel trailer on a desert road")}</div></section>
 <section class="dark" id="air"><div class="wrap sec"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>Watch the air go around it</h2><p class="lead half-r" data-r style="--i:1">Same SUV, same 65 mph, same size trailer. Pale lines are fast air. Blue is slow, tumbling air that pulls you back.</p></div>{smoke("T")}<div class="btns">{btn("See the whole wind test", "wind.html", "alt")}</div></div></section>
-<section class="sec wrap"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>Four campers, one shape</h2><p class="lead half-r" data-r style="--i:1">Each one has a kitchen, a shower, a toilet and two real bunks. Pick how you want to sleep and sit.</p></div><div class="four">{"".join(f'<a href="models/{INFO[k]["slug"]}.html" data-r style="--i:{i}"><div>{pic(INFO[k]["img"], PL[k]["name"] + " travel trailer at a campsite", sizes="(max-width:736px) 100vw, 48vw")}</div><h3>{PL[k]["name"]}</h3><p>{INFO[k]["tag"]}. {INFO[k]["sl"]}.</p></a>' for i, k in enumerate("URLS"))}</div><div class="btns" style="margin-top:2.4rem">{btn("Compare all four", "campers.html", "dark")}</div></section>
+<section class="sec wrap"><div class="grid" style="margin-bottom:2.4rem"><h2 class="half-l" data-r>Four campers, one shape</h2><p class="lead half-r" data-r style="--i:1">Each one has a kitchen, a shower, a toilet and two real bunks. Pick how you want to sleep and sit.</p></div><div class="four">{"".join(f'<a href="models/{INFO[k]["slug"]}.html" data-r style="--i:{i}"><div>{pic(INFO[k]["img"], PL[k]["name"] + " travel trailer at a campsite", sizes="(max-width:736px) 100vw, 48vw")}</div><h3>{PL[k]["name"]}</h3><p>{INFO[k]["tag"]}. {INFO[k]["sl"]}.</p><span class="btn">{see(k)}{ARROW}</span></a>' for i, k in enumerate("URLS"))}</div><div class="btns" style="margin-top:2.4rem">{btn("Compare all four", "campers.html", "dark")}</div></section>
 """
 CH = [("A nose that leans back", "Air climbs over it instead of hitting a wall. No front window to break."),
       ("A back that narrows", "The last few feet get lower and slimmer, so the air closes up behind. This is the Kamm tail in the name."),
@@ -371,7 +383,7 @@ s += f"""<section class="wrap" style="padding-block:clamp(2rem,6vw,5rem) calc(va
 for i, k in enumerate("RULS"):
     f = INFO[k]
     u = f"models/{f['slug']}.html"
-    s += f"""<article class="camper c{i}" id="{f['slug']}"><a class="big" href="{u}" aria-label="{PL[k]['name']} details">{pic(f['camp'][0][0], PL[k]['name'] + ' travel trailer at a campsite')}</a><div class="wrap grid body"><div class="col-l" data-r><h2>{PL[k]['name']}</h2><p class="lead" style="margin:1rem 0 1.4rem">{f['txt']}</p>{spec(k)}<div class="btns" style="margin-top:1.8rem">{btn("See this camper", u)}</div></div><figure class="col-r" data-r style="--i:1">{pic(k + '-in-roofoff', PL[k]['name'] + ' travel trailer floor plan with the roof lifted off', sizes="(max-width:960px) 100vw, 50vw")}</figure></div></article>
+    s += f"""<article class="camper c{i}" id="{f['slug']}"><a class="big" href="{u}" aria-label="{PL[k]['name']} details">{pic(f['camp'][0][0], PL[k]['name'] + ' travel trailer at a campsite')}</a><div class="wrap grid body"><div class="col-l" data-r><h2>{PL[k]['name']}</h2><p class="lead" style="margin:1rem 0 1.4rem">{f['txt']}</p>{spec(k)}<div class="btns" style="margin-top:1.8rem">{btn(see(k), u)}</div></div><figure class="col-r" data-r style="--i:1">{pic(k + '-in-roofoff', PL[k]['name'] + ' travel trailer floor plan with the roof lifted off', sizes="(max-width:960px) 100vw, 50vw")}</figure></div></article>
 """
 cmp_ = [("Sleeps", lambda k: INFO[k]["sl"].replace("Sleeps ", "")), ("Main bed", lambda k: "Queen, always made" if k == "R" else "Queen, slides out 53 in"), ("Seats", lambda k: dict(R="Dinette for four", U="Sofa on three sides", L="L-shaped sofa", S="Long sofa and an end seat")[k]),
         ("Bathroom", lambda k: "One wet room" if k == "S" else "Shower and toilet in separate rooms"), ("Body length", lambda k: ft(PL[k]["length"])), ("Ready to camp", lambda k: f"About {round(W[k]['loaded'], -1):,} lb"), ("Less gas than a box", lambda k: f"{M[k]['saves']['fuel_pct']}%")]

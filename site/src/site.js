@@ -158,3 +158,20 @@ if (v) {
   }, { rootMargin: '400px' });
   o.observe(v);
 }
+
+// the launch film: opens over the whole screen and plays with sound; Esc or the X closes it
+{ const go = document.querySelector('[data-film]'), box = document.querySelector('dialog.film');
+  if (go && box && box.showModal) { const v = box.querySelector('video');
+    go.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); box.showModal(); v.play().catch(() => {}); });
+    box.querySelector('.film-x').addEventListener('click', () => box.close());
+    box.addEventListener('close', () => { v.pause(); dispatchEvent(new Event('resize')); }); } }      // the resize wakes the lake picture again
+
+// home: the big logo shrinks, fades a little on the way, and lands on the small one in the menu bar
+{ const big = document.querySelector('.biglogo'), bar = document.querySelector('.top'), small = bar && bar.querySelector('.logo svg');
+  if (big && small) { let a, z, dist, raf = 0;
+    const put = () => { raf = 0; const p = Math.min(1, Math.max(0, scrollY / dist)), on = p >= 1; bar.classList.toggle('solid', on); big.style.visibility = on ? 'hidden' : '';
+      if (calm) { big.style.opacity = 1 - p; return; }
+      const k = 1 + (z.width / a.width - 1) * p; big.style.opacity = 1 - .5 * Math.sin(Math.PI * p);
+      big.style.transform = p ? `translate(${(z.left - a.left) * p}px,${(z.top - a.top) * p + Math.min(scrollY, dist)}px) scale(${k})` : ''; };
+    const size = () => { big.style.transform = ''; const b = big.getBoundingClientRect(); a = { left: b.left, top: b.top + scrollY, width: b.width, bottom: b.bottom + scrollY }; z = small.getBoundingClientRect(); dist = Math.max(80, a.bottom - z.bottom); put(); };      // the logo's foot climbs as fast as the page, so the words never run into it
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(put); }, { passive: true }); addEventListener('resize', size); document.fonts.ready.then(size); size(); } }
