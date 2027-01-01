@@ -46,7 +46,7 @@ def tool(btn=""):
 <label data-only="gas" hidden><span>Gas price</span><select data-price><option value="{GAS["us"]}">US average, ${GAS["us"]:.2f}</option>{st}</select></label>
 <label class="wide"><span>Miles towed in a year: <b data-mi>4,000</b></span><input type="range" data-miles min="500" max="15000" step="500" value="4000"></label></div>
 <div class="t-out" aria-live="polite"><p class="t-head" data-head>{b["range"] - a["range"]:.0f} more miles on every charge</p>
-<div class="bars two"><div class="bar" style="--c:#4f6b78;--w:{100 * a["range"] / b["range"]:.0f}%"><span>Ordinary trailer, same size</span><i data-a>{a["range"]:.0f} miles</i></div><div class="bar" style="--c:var(--accent);--w:100%"><span>Kammper</span><i data-b>{b["range"]:.0f} miles</i></div></div>
+<div class="bars two"><div class="bar" style="--c:#6b7074;--w:{100 * a["range"] / b["range"]:.0f}%"><span>Ordinary trailer, same size</span><i data-a>{a["range"]:.0f} miles</i></div><div class="bar" style="--c:var(--accent);--w:100%"><span>Kammper</span><i data-b>{b["range"]:.0f} miles</i></div></div>
 <dl class="t-facts"><div><dt data-f1>Saved in a year</dt><dd data-usd>${save:,.0f}</dd></div><div><dt data-f2>Charging stops on a 500 mile day</dt><dd data-stops>{b["stops"]}, not {a["stops"]}</dd></div><div><dt>Can it tow this?</dt><dd class="fit" data-fit>Yes, with about {(VE["silverado"]["tow"] - FULL) // 100 * 100:,.0f} lb to spare.</dd></div></dl></div></div>{btn}'''
 
 
@@ -59,7 +59,7 @@ def curve():
     ticks = "".join(f'<text x="{X(m)}" y="356" text-anchor="middle">{m}</text>' for m in (45, 55, 65, 75))
     dot = "".join(f'<circle class="pt" cx="{X(m):.1f}" cy="{Y(p):.1f}" r="13" fill="transparent"><title>{n}, {m} mph: {p:.0f} hp</title></circle>' for k, n in (("o", "Ordinary trailer"), ("k", "Kammper")) for m, p in pts[k][::5])
     o, k = pts["o"][-1][1], pts["k"][-1][1]
-    return f'''<figure class="chart"><svg viewBox="0 0 700 372" role="img" aria-label="Power needed to keep moving. At 45 mph the ordinary trailer needs {pts["o"][5][1]:.0f} horsepower and the Kammper {pts["k"][5][1]:.0f}. At 75 mph it is {o:.0f} against {k:.0f}." data-ui>{grid}{ticks}<path d="{d("o")}" fill="none" stroke="#7f9baa" stroke-width="3"/><path d="{d("k")}" fill="none" stroke="#ff8a47" stroke-width="3"/><text x="590" y="{Y(o) + 5}" class="lb">Ordinary</text><text x="590" y="{Y(k) + 5}" class="lb">Kammper</text>{dot}</svg><figcaption>Horsepower needed to hold a steady speed, by miles per hour. Electric pickup and a loaded slide-out trailer, flat road.</figcaption></figure>'''
+    return f'''<figure class="chart"><svg viewBox="0 0 700 372" role="img" aria-label="Power needed to keep moving. At 45 mph the ordinary trailer needs {pts["o"][5][1]:.0f} horsepower and the Kammper {pts["k"][5][1]:.0f}. At 75 mph it is {o:.0f} against {k:.0f}." data-ui>{grid}{ticks}<path d="{d("o")}" fill="none" stroke="#b9c0c4" stroke-width="3"/><path d="{d("k")}" fill="none" stroke="#d8702a" stroke-width="3"/><text x="590" y="{Y(o) + 5}" class="lb">Ordinary</text><text x="590" y="{Y(k) + 5}" class="lb">Kammper</text>{dot}</svg><figcaption>Horsepower needed to hold a steady speed, by miles per hour. Electric pickup and a loaded slide-out trailer, flat road.</figcaption></figure>'''
 
 
 def table():
